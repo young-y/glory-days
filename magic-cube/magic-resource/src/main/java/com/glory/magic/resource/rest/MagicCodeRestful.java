@@ -10,12 +10,11 @@ package com.glory.magic.resource.rest;
 
 import com.glory.foundation.basic.domain.GloryResponse;
 import com.glory.foundation.basic.formater.FormatHelper;
-import com.glory.magic.core.domain.code.MagicCodeBo;
-import com.glory.magic.core.domain.code.MagicCodeItemBo;
+import com.glory.magic.domain.code.MagicCodeBo;
+import com.glory.magic.domain.code.MagicCodeItemBo;
 import com.glory.magic.resource.domain.bo.MagicQueryRequest;
 import com.glory.magic.resource.domain.bo.MagicQueryResponse;
 import com.glory.magic.resource.service.MagicCodeService;
-import jakarta.annotation.Nonnull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;

@@ -9,9 +9,8 @@
 package com.glory.spark.core.snapshot.service.route.impl;
 
 
-import com.glory.foundation.client.service.router.AbstractRouteService;
-import com.glory.spark.core.domain.type.TaskStatus;
-import com.glory.spark.core.helper.SparkHelper;
+import com.glory.foundation.client.router.AbstractRouteService;
+import com.glory.foundation.client.router.ServiceRouter;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotBo;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotDetailBo;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotItemBo;
@@ -20,7 +19,8 @@ import com.glory.spark.core.snapshot.domain.rest.SnapshotResponse;
 import com.glory.spark.core.snapshot.service.SnapshotService;
 import com.glory.spark.core.snapshot.service.route.SnapshotRouteService;
 import jakarta.annotation.Nonnull;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.annotation.Resource;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 /**
@@ -31,16 +31,13 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class SnapshotRouteServiceImpl extends AbstractRouteService<SnapshotService> implements SnapshotRouteService {
-	private SparkHelper helper;
-
 	/**
-	 * @param snapshotId
-	 * @param includeDetail
-	 * @return
-	 */
+     * @param snapshotId
+     * @return
+     */
 	@Override
-	public SnapshotBo findById(@Nonnull Long snapshotId, boolean includeDetail) {
-		return select().findById(snapshotId, includeDetail);
+	public SnapshotBo findById(@Nonnull Long snapshotId) {
+		return select().findById(snapshotId);
 	}
 
 	/**
@@ -81,12 +78,11 @@ public class SnapshotRouteServiceImpl extends AbstractRouteService<SnapshotServi
 
 	/**
 	 * @param taskCode
-	 * @param status
 	 * @return
 	 */
 	@Override
-	public SnapshotResponse<SnapshotDetailBo> findByTaskCodeAndStatus(@Nonnull String taskCode, @Nonnull TaskStatus status) {
-		return select().findByTaskCodeAndStatus(taskCode, status);
+	public SnapshotResponse<SnapshotDetailBo> findByTaskCode(@Nonnull String taskCode) {
+		return select().findByTaskCode(taskCode);
 	}
 
 	/**
@@ -107,35 +103,9 @@ public class SnapshotRouteServiceImpl extends AbstractRouteService<SnapshotServi
 		return select().queryDetails(request);
 	}
 
-	/**
-	 * @param request
-	 * @return
-	 */
 	@Override
-	public SnapshotResponse<SnapshotItemBo> querySnapshotDetails(@Nonnull SnapshotRequest request) {
-		return select().querySnapshotDetails(request);
-	}
-
-	/**
-	 * @param targetAppName
-	 * @return
-	 */
-	@Override
-	protected boolean isLocalRouter(String targetAppName) {
-		return helper.isCurrentApp(targetAppName);
-	}
-
-
-	/**
-	 * @return
-	 */
-	@Override
-	public String targetAppName() {
-		return helper.getMasterAppName();
-	}
-
-	@Autowired
-	public void setHelper(SparkHelper helper) {
-		this.helper = helper;
+	@Resource(name = "sparkHelper")
+	public void setRouter(ServiceRouter router) {
+		this.router = router;
 	}
 }

@@ -9,7 +9,8 @@
 package com.glory.spark.core.compensate.service.local;
 
 
-import com.glory.foundation.client.service.router.LocalService;
+import com.glory.foundation.client.router.LocalService;
+import com.glory.spark.core.compensate.service.CompensateService;
 import com.glory.spark.core.compensate.service.CompensateTransmitService;
 
 /**

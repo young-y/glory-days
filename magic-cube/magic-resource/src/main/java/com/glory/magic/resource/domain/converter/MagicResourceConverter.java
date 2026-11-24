@@ -8,14 +8,14 @@
 
 package com.glory.magic.resource.domain.converter;
 
-import com.glory.foundation.basic.context.AppContext;
+import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.data.model.domain.converter.DomainConverter;
 import com.glory.foundation.data.model.domain.converter.DomainFactory;
-import com.glory.magic.core.domain.code.MagicCodeBo;
-import com.glory.magic.core.domain.code.MagicCodeItemBo;
-import com.glory.magic.core.domain.plan.MagicPlanFilterBo;
-import com.glory.magic.core.domain.plan.MagicPlanBo;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.code.MagicCodeBo;
+import com.glory.magic.domain.code.MagicCodeItemBo;
+import com.glory.magic.domain.plan.MagicPlanBo;
+import com.glory.magic.domain.plan.MagicPlanFilterBo;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
 import com.glory.magic.resource.domain.entity.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Bean;
@@ -58,7 +58,7 @@ public class MagicResourceConverter {
                     entity.setItems(list);
                 });
                 if (bo.getTenant() == null){
-                    entity.setTenant(AppContext.getTenantCode());
+                    entity.setTenant(ScopedContext.getTenantCode());
                 }
                 return entity;
             }
@@ -83,7 +83,7 @@ public class MagicResourceConverter {
                 MagicCodeItemEntity entity = new MagicCodeItemEntity();
                 BeanUtils.copyProperties(bo,entity,bo.getIgnorePropertiesInSync().toArray(String[]::new));
                 if (bo.getTenant() == null){
-                    entity.setTenant(AppContext.getTenantCode());
+                    entity.setTenant(ScopedContext.getTenantCode());
                 }
                 return entity;
             }
@@ -109,7 +109,7 @@ public class MagicResourceConverter {
                 MagicPlanRuleEntity entity = new MagicPlanRuleEntity();
                 BeanUtils.copyProperties(bo,entity);
                 if (bo.getTenant() == null){
-                    entity.setTenant(AppContext.getTenantCode());
+                    entity.setTenant(ScopedContext.getTenantCode());
                 }
                 return entity;
             }
@@ -158,7 +158,7 @@ public class MagicResourceConverter {
                     entity.setCodes(list);
                 });
                 if (bo.getTenant() == null){
-                    entity.setTenant(AppContext.getTenantCode());
+                    entity.setTenant(ScopedContext.getTenantCode());
                 }
                 return entity;
             }
@@ -183,7 +183,7 @@ public class MagicResourceConverter {
                 MagicPlanFilterEntity entity = new MagicPlanFilterEntity();
                 BeanUtils.copyProperties(bo,entity,bo.getIgnorePropertiesInSync().toArray(String[]::new));
                 if (bo.getTenant() == null){
-                    entity.setTenant(AppContext.getTenantCode());
+                    entity.setTenant(ScopedContext.getTenantCode());
                 }
                 return entity;
             }

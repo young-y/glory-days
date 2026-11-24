@@ -35,9 +35,9 @@ public class EffectiveTaskFilter implements TaskFilter {
     @Override
     public <T> boolean filter(SparkContext<T> context) {
         if (helper.isValidateCompensate()){
-            return context.getTaskDesc().isEffective(context.getProcessDate());
+            return context.getTaskSpec().isEffective(context.getProcessDate());
         }
-        return SourceFrom.Compensate == context.getSource() ||context.getTaskDesc().isEffective(context.getProcessDate());
+        return SourceFrom.Compensate == context.getSource() ||context.getTaskSpec().isEffective(context.getProcessDate());
     }
 
     @Autowired

@@ -9,10 +9,10 @@
 package com.glory.magic.core.helper;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.glory.magic.core.domain.code.MagicCodeBo;
-import com.glory.magic.core.domain.code.MagicCodeItemBo;
+import com.glory.magic.domain.code.MagicCodeBo;
+import com.glory.magic.domain.code.MagicCodeItemBo;
 import com.glory.magic.core.domain.node.ResultKeyNameStrategy;
-import com.glory.magic.core.domain.plan.MagicPlanBo;
+import com.glory.magic.domain.plan.MagicPlanBo;
 import jakarta.annotation.Nonnull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -31,10 +31,6 @@ import java.util.Map;
 public class MagicExplorer {
     private final Map<String, MagicPlanBo> planBoMap = new HashMap<>();
     private final Map<String, MagicCodeBo> codeBoMap = new HashMap<>();
-    @SuppressWarnings("rawtypes")
-    @Autowired
-    private Map<String, ResultKeyNameStrategy> keyNameStrategyMap;
-
     public void registerCodes(@Nonnull List<MagicCodeBo> codeBos) {
         codeBos.forEach(this::registerCode);
     }
@@ -89,9 +85,4 @@ public class MagicExplorer {
         return codeBo.findItem(itemValue, itemValue1);
     }
 
-    @SuppressWarnings("unchecked")
-    @JsonIgnore
-    public ResultKeyNameStrategy<String> getKeyNameStrategy(@Nonnull String nameStrategy) {
-        return keyNameStrategyMap.get(nameStrategy);
-    }
 }

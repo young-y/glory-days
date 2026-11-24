@@ -9,6 +9,7 @@
 package com.glory.spark.core.component.filter.strategy;
 
 
+import com.glory.spark.core.component.base.SparkTypeSupport;
 import com.glory.spark.core.component.base.TenantSupport;
 import com.glory.spark.core.context.SparkContext;
 import com.glory.spark.core.domain.type.RetryStrategy;
@@ -22,7 +23,7 @@ import org.springframework.stereotype.Component;
  *
  */
 
-public interface StrategyFilter extends TenantSupport {
+public interface StrategyFilter extends SparkTypeSupport {
 
     <T>boolean filter(SparkContext<T> context);
 
@@ -30,9 +31,11 @@ public interface StrategyFilter extends TenantSupport {
         return null;
     }
 
-    default boolean match(SparkContext<?> context){
+    @Override
+    default boolean accept(SparkContext<?> context) {
         RetryStrategy strategy = supportStrategy();
-        return  (null == strategy ||context.getRetryStrategy() == strategy) && TenantSupport.super.match(context);
+        return SparkTypeSupport.super.accept(context)
+                &&(null == strategy ||context.getRetryStrategy() == strategy);
     }
 
     @Component

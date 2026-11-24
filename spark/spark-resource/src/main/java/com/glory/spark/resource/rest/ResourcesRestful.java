@@ -9,13 +9,20 @@
 package com.glory.spark.resource.rest;
 
 
-import com.glory.spark.resource.domain.bo.*;
+import com.glory.foundation.basic.formater.FormatHelper;
+import com.glory.spark.domain.core.bo.SparkCodeBo;
+import com.glory.spark.domain.core.bo.SparkTypeBo;
+import com.glory.spark.domain.core.bo.TaskCodeBo;
+import com.glory.spark.resource.domain.bo.ResourceRequest;
+import com.glory.spark.resource.domain.bo.ResourceResponse;
 import com.glory.spark.resource.service.route.ResourcesRouteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * @author : YY
@@ -24,161 +31,141 @@ import java.util.List;
  *
  */
 @RestController
-@RequestMapping("/resources")
+@RequestMapping("/resource")
 public class ResourcesRestful {
 
 	private ResourcesRouteService service;
-	/**
-	 * @param sparkCodeDefinitionBo
-	 * @return
-	 */
-	@PostMapping("/sparkCode/save")
+
+	@PostMapping("/code/save")
 	@Transactional
-	public SparkCodeDefinitionBo saveSparkCodeDefinition(@RequestBody SparkCodeDefinitionBo sparkCodeDefinitionBo) {
-		return service.saveSparkCodeDefinition(sparkCodeDefinitionBo);
+	public SparkCodeBo saveSparkCode(@RequestBody SparkCodeBo sparkCodeBo) {
+		return service.saveSparkCode(sparkCodeBo);
 	}
 
-	/**
-	 * @param sparkCodeDefinitionBo
-	 * @return
-	 */
-	@PostMapping("/sparkCode/update")
+	@PostMapping("/code/delete/{listId}/{physics}")
 	@Transactional
-	public SparkCodeDefinitionBo updateSparkCodeDefinition(@RequestBody SparkCodeDefinitionBo sparkCodeDefinitionBo) {
-		return service.updateSparkCodeDefinition(sparkCodeDefinitionBo);
+	public ResourceResponse<SparkCodeBo> deleteSparkCode(@PathVariable("listId") Long listId, @PathVariable("physics") boolean physics) {
+		 return service.deleteSparkCode(listId,physics);
 	}
 
-	/**
-	 * @param listId
-	 * @return
-	 */
-	@PostMapping("/sparkCode/delete/{listId}/{relation}")
+	@GetMapping("/code/find/{listId}")
+	public SparkCodeBo findSparkCode(@PathVariable("listId") Long listId) {
+		return service.findSparkCode(listId);
+	}
+
+	@GetMapping("/code/findByType/{typeId}")
+	public List<SparkCodeBo> findSparkCodes(@PathVariable("typeId") Long typeId) {
+		return service.findSparkCodesByType(typeId);
+	}
+
+	@GetMapping("/code/findByCode/{code}")
+	public List<SparkCodeBo> findSparkCodes(@PathVariable("code") String code) {
+		return service.findSparkCodesByCode(code);
+	}
+	@GetMapping("/code/findCode/{code}/{type}")
+	public SparkCodeBo findSparkCode(@PathVariable("code") String code, @PathVariable("type") String type) {
+		return service.findSparkCode(code, type);
+	}
+	@PostMapping("/code/query")
+	public ResourceResponse<SparkCodeBo> querySparkCodes(@RequestBody ResourceRequest request) {
+		return service.querySparkCodes(request);
+	}
+
+	@PostMapping("/type/save")
 	@Transactional
-	public void deleteSparkCodeDefinition(@PathVariable("listId") Long listId, @PathVariable("relation") boolean relation) {
-		 service.deleteSparkCodeDefinition(listId,relation);
+	public SparkTypeBo saveSparkType(@RequestBody SparkTypeBo sparkTypeBo) {
+		return service.saveSparkType(sparkTypeBo);
 	}
 
-	/**
-	 * @param sparkTypeDefinitionBo
-	 * @return
-	 */
-	@PostMapping("/sparkType/save")
+	@PostMapping("/type/delete/{listId}/{physics}")
 	@Transactional
-	public SparkTypeDefinitionBo saveSparkTypeDefinition(@RequestBody SparkTypeDefinitionBo sparkTypeDefinitionBo) {
-		return service.saveSparkTypeDefinition(sparkTypeDefinitionBo);
+	public ResourceResponse<SparkTypeBo> deleteSparkType(@PathVariable("listId") Long listId, @PathVariable("physics") boolean physics) {
+		 return service.deleteSparkType(listId, physics);
 	}
 
-	/**
-	 * @param sparkTypeDefinitionBo
-	 * @return
-	 */
-	@PostMapping("/sparkType/update")
+	@GetMapping("/type/find/{listId}")
+	public SparkTypeBo findSparkType(@PathVariable("listId") Long listId) {
+		return service.findSparkType(listId);
+	}
+
+	@GetMapping("/type/findByType/{type}")
+	public SparkTypeBo findSparkType(@PathVariable("type") String type) {
+		return service.findSparkType(type);
+	}
+
+	@PostMapping("/type/query")
+	public ResourceResponse<SparkTypeBo> querySparkTypes(@RequestBody ResourceRequest request) {
+		return service.querySparkTypes(request);
+	}
+
+	@PostMapping("/task/save")
 	@Transactional
-	public SparkTypeDefinitionBo updateSparkTypeDefinition(@RequestBody SparkTypeDefinitionBo sparkTypeDefinitionBo) {
-		return service.updateSparkTypeDefinition(sparkTypeDefinitionBo);
+	public TaskCodeBo saveTaskCode(@RequestBody TaskCodeBo taskCodeBo) {
+		return service.saveTaskCode(taskCodeBo);
 	}
 
-	/**
-	 * @param listId
-	 * @return
-	 */
-	@PostMapping("/sparkType/delete/{listId}/{relation}")
+	@PostMapping("/task/delete/{listId}/{physics}")
 	@Transactional
-	public void deleteSparkTypeDefinition(@PathVariable("listId") Long listId,@PathVariable("relation") boolean relation) {
-		 service.deleteSparkTypeDefinition(listId,relation);
+	public ResourceResponse<TaskCodeBo> deleteTaskCode(@PathVariable("listId") Long listId, @PathVariable("physics") boolean physics) {
+		 return service.deleteTaskCode(listId,physics);
 	}
 
-	/**
-	 * @param taskCodeDefinitionBo
-	 * @return
-	 */
-	@PostMapping("/taskCode/save")
-	@Transactional
-	public TaskCodeDefinitionBo saveTaskCodeDefinition(@RequestBody TaskCodeDefinitionBo taskCodeDefinitionBo) {
-		return service.saveTaskCodeDefinition(taskCodeDefinitionBo);
+	@GetMapping("/task/find/{listId}")
+	public TaskCodeBo findTaskCode(@PathVariable("listId") Long listId) {
+		return service.findTaskCode(listId);
 	}
 
-	/**
-	 * @param taskCodeDefinitionBo
-	 * @return
-	 */
-	@PostMapping("/taskCode/update")
-	@Transactional
-	public TaskCodeDefinitionBo updateTaskCodeDefinition(@RequestBody TaskCodeDefinitionBo taskCodeDefinitionBo) {
-		return service.updateTaskCodeDefinition(taskCodeDefinitionBo);
+	@GetMapping("/task/findByCode/{codeId}")
+	public List<TaskCodeBo> findTaskCodeByCode(@PathVariable("codeId") Long codeId) {
+		return service.findTaskCodeByCode(codeId);
 	}
 
-	/**
-	 * @param listId
-	 * @return
-	 */
-	@PostMapping("/taskCode/delete/{listId}/{relation}")
-	@Transactional
-	public void deleteTaskCodeDefinition(@PathVariable("listId") Long listId,@PathVariable("relation") boolean relation) {
-		 service.deleteTaskCodeDefinition(listId,relation);
+	@GetMapping("/task/findByType/{typeId}")
+	public List<TaskCodeBo> findTaskCodeByType(@PathVariable("typeId") Long typeId) {
+		return service.findTaskCodeByType(typeId);
 	}
 
-	/**
-	 * @param sparkRelationBo
-	 * @return
-	 */
-	@PostMapping("/sparkRelation/save")
-	@Transactional
-	public SparkRelationBo saveSparkRelation(@RequestBody SparkRelationBo sparkRelationBo) {
-		return service.saveSparkRelation(sparkRelationBo);
+	@GetMapping("/task/findCode/{taskCode}")
+	public List<TaskCodeBo> findTaskCodeByCode(@PathVariable("taskCode") String taskCode) {
+		return service.findTaskCodeByCode(taskCode);
 	}
 
-	/**
-	 * @param ListId
-	 * @return
-	 */
-	@PostMapping("/sparkRelation/delete/{listId}")
-	@Transactional
-	public void deleteSparkRelation(@PathVariable("listId") Long ListId) {
-		 service.deleteSparkRelation(ListId);
+	@PostMapping("/task/query")
+	public ResourceResponse<TaskCodeBo> queryTaskCodes(@RequestBody ResourceRequest request) {
+		return service.queryTaskCodes(request);
 	}
 
-	/**
-	 * @param sparkTaskRelationBo
-	 * @return
-	 */
-	@PostMapping("/taskRelation/save")
-	@Transactional
-	public SparkTaskRelationBo saveSparkTaskRelation(@RequestBody SparkTaskRelationBo sparkTaskRelationBo) {
-		return service.saveSparkTaskRelation(sparkTaskRelationBo);
+
+	@PostMapping("/code/upload")
+	public ResourceResponse<SparkCodeBo> uploadSparkCode(@RequestParam("files") MultipartFile[] files) {
+		ResourceResponse<SparkCodeBo> response = new ResourceResponse<>();
+		Optional.ofNullable(files).ifPresent(fs->{
+			for (MultipartFile file : fs) {
+				List<SparkCodeBo> codes = FormatHelper.fromResourceList(file.getResource(), SparkCodeBo.class);
+				Optional.ofNullable(codes).ifPresent(cs->{
+					cs.forEach(code->{
+						response.addElement(service.saveSparkCode(code));
+					});
+				});
+			}
+		});
+		return response;
 	}
 
-	/**
-	 * @param ListId
-	 * @return
-	 */
-	@PostMapping("/taskRelation/delete/{listId}")
-	@Transactional
-	public void deleteSparkTaskRelation(@PathVariable("listId") Long ListId) {
-		 service.deleteSparkTaskRelation(ListId);
-	}
-
-	/**
-	 * @param request
-	 * @return
-	 */
-	@PostMapping("/sparkTypes/find")
-	public List<SparkTypeDescBo> findSparkTypes(@RequestBody ResourceRequest request) {
-		return service.findSparkTypes(request);
-	}
-
-	/**
-	 * @param request
-	 * @return
-	 */
-	@PostMapping("/taskCodes/find")
-	public List<SparkTaskDescBo> findTaskCodes(@RequestBody ResourceRequest request) {
-		return service.findTaskCodes(request);
-	}
-
-	@PostMapping("/sparkTasks/find")
-	public List<SparkTaskDescBo> findSparkTasks(@RequestBody ResourceRequest request) {
-		return service.findSparkTasks(request);
+	@PostMapping("/task/upload")
+	public ResourceResponse<TaskCodeBo> uploadTaskCode(@RequestParam("files") MultipartFile[] files) {
+		ResourceResponse<TaskCodeBo> response = new ResourceResponse<>();
+		Optional.ofNullable(files).ifPresent(fs->{
+			for (MultipartFile file : fs) {
+				List<TaskCodeBo> codes = FormatHelper.fromResourceList(file.getResource(), TaskCodeBo.class);
+				Optional.ofNullable(codes).ifPresent(cs->{
+					cs.forEach(code->{
+						response.addElement(service.saveTaskCode(code));
+					});
+				});
+			}
+		});
+		return response;
 	}
 
 	@Autowired

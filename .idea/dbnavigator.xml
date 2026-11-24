@@ -13,7 +13,23 @@
   </component>
   <component name="DBNavigator.Project.DatabaseConsoleManager">
     <connection id="fade2f58-f7e5-4d58-9994-9ed64d583034">
-      <console name="spark" type="STANDARD" schema="sparkdb" session="Main" />
+      <console name="Magic" type="STANDARD" schema="magic_cube" session="Main"><![CDATA[select * from DATABASECHANGELOG;
+
+delete from DATABASECHANGELOG where ORDEREXECUTED <20;]]></console>
+      <console name="spark" type="STANDARD" schema="sparkdb" session="Main"><![CDATA[select * from DATABASECHANGELOG;
+
+--delete from DATABASECHANGELOG d where d.ORDEREXECUTED <30;
+
+select * from T_SPARK_CODE_DEF;
+select * from T_SPARK_TYPE_DEF;
+select * from T_SPARK_TASK_DEF;
+
+select * from T_SPARK_CONTENT c where c.LIST_ID =14;
+select * from T_SPARK_CONTENT_TRACK k where k.CONTENT_ID=8;
+
+select * from T_SPARK_SNAPSHOT s where s.SPARK_CODE='sparkTest1';
+
+select * from T_SPARK_SNAPSHOT_DETAIL d where d.SNAPSHOT_ID=14;]]></console>
     </connection>
     <connection id="58d23711-ca24-4f97-a329-f2780be4acb3">
       <console name="Connection 1" type="STANDARD" schema="magic_cube" session="Main"><![CDATA[select * from DATABASECHANGELOG;
@@ -33,11 +49,16 @@ select * from T_MAGIC_CODE_ITEM where CODE_ID= 1;]]></console>
     <open-files />
   </component>
   <component name="DBNavigator.Project.DatasetFilterManager">
+    <filter-actions connection-id="fade2f58-f7e5-4d58-9994-9ed64d583034" dataset="sparkdb.T_SPARK_CONTENT" active-filter-id="" />
+    <filter-actions connection-id="fade2f58-f7e5-4d58-9994-9ed64d583034" dataset="magic_cube.DATABASECHANGELOG" active-filter-id="" />
     <filter-actions connection-id="58d23711-ca24-4f97-a329-f2780be4acb3" dataset="magic_cube.T_MAGIC_CODE_ITEM" active-filter-id="" />
     <filter-actions connection-id="58d23711-ca24-4f97-a329-f2780be4acb3" dataset="magic_cube.DATABASECHANGELOG" active-filter-id="" />
   </component>
   <component name="DBNavigator.Project.ExecutionManager">
     <retain-sticky-names value="false" />
+  </component>
+  <component name="DBNavigator.Project.FileConnectionMappingManager">
+    <mapping file-url="file://$APPLICATION_CONFIG_DIR$/consoles/db/30253a0b-741b-4741-a61c-d237a50ee8f5/console.sql" connection-id="fade2f58-f7e5-4d58-9994-9ed64d583034" session-id="MAIN" current-schema="sparkdb" />
   </component>
   <component name="DBNavigator.Project.MethodExecutionManager">
     <method-browser />

@@ -8,7 +8,9 @@
 
 package com.glory.magic.resource.service;
 
-import com.glory.magic.core.domain.plan.*;
+import com.glory.magic.domain.plan.MagicPlanBo;
+import com.glory.magic.domain.plan.MagicPlanFilterBo;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
 import com.glory.magic.resource.domain.bo.MagicQueryRequest;
 import com.glory.magic.resource.domain.bo.MagicQueryResponse;
 import jakarta.annotation.Nonnull;

@@ -18,7 +18,7 @@ import org.springframework.http.HttpMethod;
  * @descprition :
  *
  */
-
+@Deprecated(since = "springBoot4.2")
 public interface ClientService {
 
 	<T, S> T exchange(final HttpRequestWrapper<T, S> wrapper);

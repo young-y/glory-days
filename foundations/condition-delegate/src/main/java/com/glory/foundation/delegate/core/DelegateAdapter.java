@@ -16,9 +16,9 @@ import com.glory.foundation.delegate.domain.DelegateContext;
  * @date 2026/6/15
  * @description: TODO
  */
-public interface DelegateAdapter {
+public interface DelegateAdapter<T extends DelegateContext> {
 
-    boolean accept(DelegateContext context);
+    boolean accept(T context);
 
     default  boolean accept(DelegateWrapper object){
         return object.accept();

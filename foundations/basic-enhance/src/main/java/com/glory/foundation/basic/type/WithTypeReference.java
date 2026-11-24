@@ -1,19 +1,12 @@
-/*
- * Copyright (c) 2025. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
- * Morbi non lorem porttitor neque feugiat blandit. Ut vitae ipsum eget quam lacinia accumsan.
- * Etiam sed turpis ac ipsum condimentum fringilla. Maecenas magna.
- * Proin dapibus sapien vel ante. Aliquam erat volutpat. Pellentesque sagittis ligula eget metus.
- * Vestibulum commodo. Ut rhoncus gravida arcu.
- */
 
 package com.glory.foundation.basic.type;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.databind.BeanProperty;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.type.TypeFactory;
 import jakarta.annotation.Nonnull;
+import tools.jackson.databind.BeanProperty;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.type.TypeFactory;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -102,10 +95,10 @@ public class WithTypeReference {
 	@JsonIgnore
 	public JavaType getJavaType(){
 		if (Map.class.isAssignableFrom(rawClass)){
-			return TypeFactory.defaultInstance().constructMapType(Map.class,keyClass,elementClass);
+			return TypeFactory.createDefaultInstance().constructMapType(Map.class,keyClass,elementClass);
 		}else if (Collection.class.isAssignableFrom(rawClass)){
-			return TypeFactory.defaultInstance().constructCollectionType((Class<? extends Collection>) rawClass,elementClass);
+			return TypeFactory.createDefaultInstance().constructCollectionType((Class<? extends Collection>) rawClass,elementClass);
 		}
-		return TypeFactory.defaultInstance().constructType(rawClass);
+		return TypeFactory.createDefaultInstance().constructType(rawClass);
 	}
 }

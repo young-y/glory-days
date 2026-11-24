@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.29.xsd
+        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <changeSet id="T_MAGIC_SNAPSHOT_20261122" author="generated" runAlways="false" >
+        <preConditions onFail="WARN" onError="WARN">
+            <not>
+                <tableExists tableName="T_MAGIC_SNAPSHOT"/>
+            </not>
+        </preConditions>
+        <createTable tableName="T_MAGIC_SNAPSHOT">
+            <column name="LIST_ID" type="bigint"  remarks="code id" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true"  />
+            </column>
+            <column name="PLAN_ID" type="bigint" remarks="plan id"/>
+            <column name="RELATED_ID" type="bigint" remarks="related snapshot id"/>
+            <column name="PLAN_CODE" type="varchar(200)" remarks="plan code"/>
+            <column name="STATUS" type="int(4)" defaultValue="1" remarks=" status,1 success,0 failed,2,compensate">
+                <constraints nullable="false" />
+            </column>
+            <column name="REQUEST_CONTENT" type="json" remarks="magic request content"/>
+            <column name="RESULT_CONTENT" type="json" remarks="magic result content"/>
+            <column name="TRANSMIT_TIME" type="TIMESTAMP" remarks="magic transmit time"/>
+            <column name="MESSAGE" type="varchar(300)" remarks="exception message"/>
+            <column name="TENANT" type="varchar(200)" remarks="tenant code"/>
+            <column name="DYNAMIC_FIELDS" type="json"/>
+            <column name="CREATE_BY" type="bigint"/>
+            <column name="MODIFIED_BY" type="bigint"/>
+            <column name="CREATE_TIME" type="TIMESTAMP"/>
+            <column name="MODIFIED_TIME" type="TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="IDX_MAGIC_SNAPSHOT_FOR_20260922" author="generated">
+        <createIndex indexName="IDX_MAGIC_SNAPSHOT_PLAN_ID" tableName="T_MAGIC_SNAPSHOT">
+            <column name="PLAN_ID"/>
+        </createIndex>
+        <createIndex indexName="IDX_MAGIC_SNAPSHOT_PLAN_CODE" tableName="T_MAGIC_SNAPSHOT">
+            <column name="PLAN_CODE"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

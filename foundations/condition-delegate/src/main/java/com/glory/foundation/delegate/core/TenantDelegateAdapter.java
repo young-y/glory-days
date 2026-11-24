@@ -7,8 +7,9 @@
  */
 package com.glory.foundation.delegate.core;
 
-import com.glory.foundation.delegate.domain.DelegateWrapper;
+import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.delegate.domain.DelegateContext;
+import com.glory.foundation.delegate.domain.DelegateWrapper;
 import org.springframework.util.StringUtils;
 
 import java.util.List;
@@ -18,19 +19,19 @@ import java.util.List;
  * @date 2026/6/15
  * @description: TODO
  */
-public interface TenantDelegateAdapter extends DelegateAdapter{
+public interface TenantDelegateAdapter<T extends DelegateContext> extends DelegateAdapter<T>{
 
     default List<String> supportTenants(){
         return List.of();
     }
 
-    default String getCurrentTenant(){
-        return null;
-    }
-
     @Override
-    default boolean accept(DelegateContext context){
-        return accept(new DelegateWrapper(supportTenants(), StringUtils.hasLength(context.getTenant())?context.getTenant():getCurrentTenant()));
+    default boolean accept(T context){
+        String tenant = context.getTenant();
+        if (!StringUtils.hasLength( tenant)){
+            tenant = ScopedContext.getTenantCode();
+        }
+        return accept(new DelegateWrapper(supportTenants(), tenant));
     }
 
 }

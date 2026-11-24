@@ -10,13 +10,16 @@ package com.glory.spark.content.domain.converter;
 
 
 import com.glory.foundation.data.model.domain.converter.DomainConverter;
-import com.glory.spark.content.domain.bo.SparkContentBo;
-import com.glory.spark.content.domain.bo.SparkContentTrackBo;
+import com.glory.foundation.data.model.domain.converter.DomainFactory;
+import com.glory.spark.domain.content.bo.SparkContentBo;
+import com.glory.spark.domain.content.bo.SparkContentTrackBo;
 import com.glory.spark.content.domain.entity.SparkContentEntity;
 import com.glory.spark.content.domain.entity.SparkContentTrackEntity;
 import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.util.Optional;
 
 /**
  * @author : YY
@@ -34,6 +37,9 @@ public class ContentConverterConfig {
 			public SparkContentEntity convert(SparkContentBo bo) {
 				SparkContentEntity entity = new SparkContentEntity();
 				BeanUtils.copyProperties(bo,entity,entity.getIgnorePropertiesInSync().toArray(String[]::new));
+				Optional.ofNullable(bo.getTracks()).ifPresent(tracks -> {
+					entity.setTracks(tracks.stream().map(t->DomainFactory.convert(t, SparkContentTrackEntity.class)).toList());
+				});
 				return entity;
 
 			}
@@ -47,6 +53,9 @@ public class ContentConverterConfig {
 			public SparkContentBo convert(SparkContentEntity entity) {
 				SparkContentBo bo = new SparkContentBo();
 				BeanUtils.copyProperties(entity,bo);
+				Optional.ofNullable(entity.getTracks()).ifPresent(tracks -> {
+					bo.setTracks(tracks.stream().map(t->DomainFactory.convert(t, SparkContentTrackBo.class)).toList());
+				});
 				return bo;
 			}
 		};

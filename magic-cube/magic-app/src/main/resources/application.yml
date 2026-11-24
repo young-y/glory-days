@@ -8,7 +8,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/magic_cube?useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&allowMultiQueries=true&allowPublicKeyRetrieval=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
     username: root
-#     password: 123456
+#    password: 123456
     password: CRY:so6HrCyrplzCapyC8GqqfA==
     driver-class-name: com.mysql.cj.jdbc.Driver
   liquibase:
@@ -17,7 +17,7 @@ spring:
   jpa:
     hibernate:
 #      show-sql: true
-      dialect: org.hibernate.dialect.MySQL5Dialect
+      dialect: org.hibernate.dialect.MySQLDialect
 #      database: mysql
       ddl-auto: none
       naming:

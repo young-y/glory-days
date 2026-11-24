@@ -20,6 +20,7 @@ import java.io.IOException;
  *
  */
 
+@Deprecated
 public class SparkAppContextFilter implements Filter {
 
 	private SparkUserContextInitializer initializer;

@@ -14,18 +14,25 @@ spring:
   jpa:
     hibernate:
       ddl-auto: none
-      dialect: org.hibernate.dialect.MySQL5Dialect
-#      naming:
+      dialect: org.hibernate.dialect.MySQLDialect
+      naming:
 #        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImp
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
 #    show-sql: true
   Jackson:
     date-format: yyyy-MM-dd HH:mm:ss
+  threads:
+    virtual:
+      enabled: true
+  task:
+    execution:
+      thread-name-prefix: spark-virtual-
 
 
 server:
   port: 8080
   servlet:
-    context-path: /spark-demo
+    context-path: /spark
 spark:
   launcher:
     disabled: false
@@ -35,9 +42,9 @@ spark:
     deploy:
       master: true
   content:
-    app-name: spark1
+    app-name: spark-content
   resource:
-    app-name: sparkTest
+    app-name: spark-resource
   http:
     snapshot:
       save: /save
@@ -65,9 +72,9 @@ spark:
       find-content-id: /content/track/find/{contentId}/{status}
       query: /content/track/query
     host:
-      spark1: http://localhost:8080/spark-demo/test
-      sparkTest: http://localhost:8080/spark-demo/test
-      spark: http://localhost:8080/spark-demo
+      spark-content: http://localhost:8080/spark/test
+      spark-resource: http://localhost:8080/spark/test
+      spark: http://localhost:8080/spark
   service:
     snapshot:
       find-detail-id: true

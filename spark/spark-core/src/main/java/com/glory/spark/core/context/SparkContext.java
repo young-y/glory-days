@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+ * Copyright (c) 2025-2026. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
  * Morbi non lorem porttitor neque feugiat blandit. Ut vitae ipsum eget quam lacinia accumsan.
  * Etiam sed turpis ac ipsum condimentum fringilla. Maecenas magna.
  * Proin dapibus sapien vel ante. Aliquam erat volutpat. Pellentesque sagittis ligula eget metus.
@@ -10,24 +10,21 @@ package com.glory.spark.core.context;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.glory.foundation.basic.domain.PropertyDesc;
-import com.glory.spark.core.domain.SparkTaskDesc;
-import com.glory.spark.core.domain.SparkTypeDesc;
+import com.glory.foundation.delegate.domain.DelegateContext;
+import com.glory.spark.core.domain.SparkResult;
+import com.glory.spark.core.domain.SparkTaskSpec;
+import com.glory.spark.core.domain.SparkCodeSpec;
 import com.glory.spark.core.domain.type.ConditionMode;
 import com.glory.spark.core.domain.type.RetryStrategy;
 import com.glory.spark.core.domain.type.SourceFrom;
-import com.glory.spark.core.domain.type.TaskStatus;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotBo;
+import com.glory.spark.core.snapshot.listener.SnapshotListener;
 import jakarta.annotation.Nonnull;
-import org.springframework.beans.BeanUtils;
 import org.springframework.util.Assert;
 import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 /**spark flow context
  * @author : YY
@@ -37,7 +34,7 @@ import java.util.UUID;
  */
 
 @SuppressWarnings({"rawtypes","unchecked"})
-public class SparkContext <T> implements PropertyDesc {
+public class SparkContext <T> extends DelegateContext {
 
     private T context;//master object of flow context
     private Object refObj;//the second object
@@ -49,12 +46,20 @@ public class SparkContext <T> implements PropertyDesc {
     private SourceFrom source = SourceFrom.Online;//trigger source
     private RetryStrategy retryStrategy;//compensate category
     private LocalDateTime processDate;
-    private SparkTypeDesc typeDesc;
-    private SparkTaskDesc taskDesc;
-	private final Map<String,SparkTaskDesc> taskMap = new HashMap<>();
+    private SparkCodeSpec sparkCodeSpec;
+    private SparkTaskSpec taskSpec;
+	private final Map<String, SparkTaskSpec> taskMap = new HashMap<>();
     private final Map<String, Object> properties = new HashMap<>(8);
     private String exceptionStrategy ;
     private SnapshotBo snapshotBo;
+    @JsonIgnore
+    private transient SnapshotListener listener;
+    @JsonIgnore
+    private transient SparkResult result;
+    @JsonIgnore
+    private transient SparkCodeCallback codeCallback=(spec)->{};
+    @JsonIgnore
+    private transient SparkTaskCallback taskCallback = (spec)->{};
     public T getContext() {
         return context;
     }
@@ -68,9 +73,8 @@ public class SparkContext <T> implements PropertyDesc {
         return (O) refObj;
     }
 
-    public SparkContext<T> setRefObj(Object refObj) {
+    public void setRefObj(Object refObj) {
         this.refObj = refObj;
-        return this;
     }
 
     public String getSparkCode() {
@@ -106,10 +110,9 @@ public class SparkContext <T> implements PropertyDesc {
 		return serialId;
 	}
 
-	public SparkContext<T> setSerialId(String serialId) {
+	public void setSerialId(String serialId) {
 		this.serialId = serialId;
-		return this;
-	}
+    }
 
 	public SourceFrom getSource() {
         return source;
@@ -124,18 +127,16 @@ public class SparkContext <T> implements PropertyDesc {
         return retryStrategy;
     }
 
-    public SparkContext<T> setRetryStrategy(RetryStrategy retryStrategy) {
+    public void setRetryStrategy(RetryStrategy retryStrategy) {
         this.retryStrategy = retryStrategy;
-        return this;
     }
 
     public LocalDateTime getProcessDate() {
         return processDate;
     }
 
-    public SparkContext<T> setProcessDate(LocalDateTime processDate) {
+    public void setProcessDate(LocalDateTime processDate) {
         this.processDate = processDate;
-        return this;
     }
 
     public Map<String, Object> getProperties() {
@@ -158,53 +159,76 @@ public class SparkContext <T> implements PropertyDesc {
         return exceptionStrategy;
     }
 
-    public SparkContext<T> setExceptionStrategy(String exceptionStrategy) {
+    public void setExceptionStrategy(String exceptionStrategy) {
         this.exceptionStrategy = exceptionStrategy;
-        return this;
     }
 
-    public SparkTypeDesc getTypeDesc() {
-        return typeDesc;
+    public SnapshotListener getListener() {
+        return listener;
     }
 
-    public SparkContext<T> setTypeDesc(SparkTypeDesc typeDesc) {
-        this.typeDesc = typeDesc;
-        return this;
+    public void setListener(SnapshotListener listener) {
+        this.listener = listener;
     }
 
-    public SparkTaskDesc getTaskDesc() {
-        return taskDesc;
+    public SparkResult getResult() {
+        return result;
     }
 
-    public void setTaskDesc(SparkTaskDesc taskDesc) {
-		Optional.ofNullable(taskDesc).ifPresent(task->{
-			Assert.isTrue(!taskMap.containsKey(task.identity()),task.identity()+" Task has been exist");
+    public void setResult(SparkResult result) {
+        this.result = result;
+    }
+
+    public SparkCodeSpec getSparkCodeSpec() {
+        return sparkCodeSpec;
+    }
+
+    public void setSparkCodeSpec(SparkCodeSpec sparkCodeSpec) {
+        this.sparkCodeSpec = sparkCodeSpec;
+    }
+
+    @JsonIgnore
+    public List<SparkTaskSpec> getSparkTasks() {
+        return sparkCodeSpec.getTaskSpecs(this);
+    }
+
+    public SparkTaskSpec getTaskSpec() {
+        return taskSpec;
+    }
+
+    public void setTaskSpec(SparkTaskSpec taskSpec) {
+		Optional.ofNullable(taskSpec).ifPresent(task->{
+			Assert.isTrue(!taskMap.containsKey(task.identity())," Task[%s] has been exist".formatted(task.identity()));
 			taskMap.put(task.identity(),task);
-			this.taskDesc = task;
+			this.taskSpec = task;
 		});
 	}
 
-    public SnapshotBo getSnapshotInfo() {
+    public SnapshotBo getSnapshot() {
         return snapshotBo;
     }
 
-	@JsonIgnore
-	public void updateSnapshotStatus(){
-		updateSnapshotStatus(TaskStatus.Success,null);
-	}
-	@JsonIgnore
-	public void updateSnapshotStatus(TaskStatus status,String message){
-		Optional.ofNullable(snapshotBo).ifPresent(bo->{
-			bo.setStatus(status);
-			bo.setMessage(message);
-		});
-	}
-
-    public void setSnapshotInfo(SnapshotBo snapshotBo) {
+    public void setSnapshotBo(SnapshotBo snapshotBo) {
         this.snapshotBo = snapshotBo;
     }
 
-	public void addConditionMode(ConditionMode mode){
+    public SparkCodeCallback getCodeCallback() {
+        return codeCallback;
+    }
+
+    public void setCodeCallback(@Nonnull SparkCodeCallback codeCallback) {
+        this.codeCallback = codeCallback;
+    }
+
+    public SparkTaskCallback getTaskCallback() {
+        return taskCallback;
+    }
+
+    public void setTaskCallback(@Nonnull SparkTaskCallback taskCallback) {
+        this.taskCallback = taskCallback;
+    }
+
+    public void addConditionMode(ConditionMode mode){
 		this.conditionMode |= mode.getCode();
 	}
 
@@ -218,17 +242,39 @@ public class SparkContext <T> implements PropertyDesc {
 
 	public SparkContext<T> copy(){
         SparkContext<T> c = new SparkContext<>();
-        BeanUtils.copyProperties(this,c);
+//        BeanUtils.copyProperties(this,c);
+        c.setSnapshotBo(snapshotBo);
+        c.setTaskSpec(taskSpec);
+        c.setSource( source);
+        c.setSparkCodeSpec(sparkCodeSpec);
+        c.setType( type);
+        c.setSparkCode( sparkCode);
+        c.setTaskCode( taskCode);
+        c.setProperties( properties);
+        c.setExceptionStrategy( exceptionStrategy);
+        c.setRetryStrategy( retryStrategy);
+        c.setProcessDate( processDate);
+        c.setSerialId( serialId);
+        c.setRefObj( refObj);
+        c.setContext( context);
+        c.setCondition( getCondition());
+        c.conditionMode = conditionMode;
+        c.setTenant( getTenant());
+        c.taskMap.putAll(taskMap);
+        c.listener = listener;
+        c.setResult(result);
+        c.setCodeCallback(codeCallback);
+        c.setTaskCallback(taskCallback);
         return c;
     }
 
     @Override
     @JsonIgnore
     public Object getValue(String key) {
-        if (null != taskDesc && taskDesc.getProperties().containsKey(key)){
-            return taskDesc.getValue(key);
-        } else if (null != typeDesc && typeDesc.getProperties().containsKey(key)) {
-            return typeDesc.getValue(key);
+        if (null != taskSpec && taskSpec.getProperties().containsKey(key)){
+            return taskSpec.getValue(key);
+        } else if (null != sparkCodeSpec && sparkCodeSpec.getProperties().containsKey(key)) {
+            return sparkCodeSpec.getValue(key);
         }
         return properties.get(key);
     }

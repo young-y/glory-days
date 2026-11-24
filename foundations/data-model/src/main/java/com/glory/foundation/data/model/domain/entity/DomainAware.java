@@ -21,5 +21,5 @@ import java.io.Serializable;
  *
  */
 
-public interface DomainAware extends Serializable, PrimaryPropertySupport, PropertiesSyncAware, UniquePropertiesAware {
+public interface DomainAware extends Serializable, PrimaryPropertySupport, PropertiesSyncAware, UniquePropertiesAware , AuditSupport{
 }

@@ -11,7 +11,6 @@ package com.glory.spark.core.annotation;
 
 import com.glory.spark.core.context.SparkContext;
 import com.glory.spark.core.launcher.SparkLauncher;
-import org.apache.commons.lang3.ArrayUtils;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -95,7 +94,7 @@ public class SparkAspect {
 	}
 
 	private void initContext(SparkContext context,Spark spark,Object[] argus){
-		if (ArrayUtils.isNotEmpty(argus)){
+		if (null!=argus&&argus.length>0){
 			if (spark.contextWrapper() != ContextWrapper.Impl.class){
 				ContextWrapper wrapper = BeanUtils.instantiateClass(spark.contextWrapper());
 				context.setContext(wrapper.pack(argus));
@@ -114,6 +113,6 @@ public class SparkAspect {
 		if (StringUtils.hasLength(spark.condition())) {
 			return environment.getProperty(spark.condition(), Boolean.class, spark.ifMissing());
 		}
-		return false;
+		return spark.ifMissing();
 	}
 }

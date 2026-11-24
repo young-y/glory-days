@@ -15,7 +15,6 @@ import com.glory.spark.core.domain.type.RetryStrategy;
 import com.glory.spark.core.domain.type.SourceFrom;
 import com.glory.spark.core.domain.type.TaskStatus;
 import jakarta.annotation.Nonnull;
-import jakarta.persistence.Convert;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -37,15 +36,15 @@ public class SnapshotItemBo extends DomainBoWithDynamicFields {
 	private String taskCode;
 	private String appName;
 	private String contextPath;
-	@Convert(converter = SourceFrom.SourceFromConverter.class)
+//	@Convert(converter = SourceFrom.SourceFromConverter.class)
 	private SourceFrom source;
-	@Convert(converter = TaskStatus.TaskStatusConverter.class)
+//	@Convert(converter = TaskStatus.TaskStatusConverter.class)
 	private TaskStatus status;
 	private String traceId;
 	private Long relatedId;
 	private Long targetId;
 	private String massage;
-	@Convert(converter = RetryStrategy.RetryStrategyConverter.class)
+//	@Convert(converter = RetryStrategy.RetryStrategyConverter.class)
 	private RetryStrategy strategy;
 	private Integer retryIndex;
 	private LocalDateTime lastRetryTime;

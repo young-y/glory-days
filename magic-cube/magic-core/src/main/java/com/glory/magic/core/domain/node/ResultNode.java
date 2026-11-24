@@ -10,8 +10,10 @@ package com.glory.magic.core.domain.node;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.foundation.basic.domain.PropertyDescImpl;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
-import com.glory.magic.core.helper.MagicHelper;
+import com.glory.magic.domain.node.MagicNode;
+import com.glory.magic.domain.node.PathKey;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.utils.StringHelper;
 import jakarta.annotation.Nonnull;
 import org.springframework.util.Assert;
 import org.springframework.util.StringUtils;
@@ -133,7 +135,7 @@ public class ResultNode extends PropertyDescImpl {
 
     @JsonIgnore
     public String getNewOutput(String name){
-        return MagicHelper.replaceLastSection(rule.getOutput(),name);
+        return StringHelper.replaceLastSection(rule.getOutput(),name);
     }
 
     @JsonIgnore

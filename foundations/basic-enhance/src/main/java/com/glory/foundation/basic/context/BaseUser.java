@@ -11,6 +11,7 @@ package com.glory.foundation.basic.context;
 
 
 import com.glory.foundation.basic.domain.PropertyDesc;
+import com.glory.foundation.basic.domain.PropertyDescImpl;
 
 import java.util.HashMap;
 import java.util.Map; /**
@@ -20,11 +21,10 @@ import java.util.Map; /**
  *
  */
 
-public class BaseUser implements PropertyDesc {
+public class BaseUser extends PropertyDescImpl {
     private Long userId;
     private String name;
     private BaseTenant baseTenant;
-    private final Map<String,Object> properties = new HashMap<>();
 
     public Long getUserId() {
         return userId;
@@ -50,8 +50,4 @@ public class BaseUser implements PropertyDesc {
         this.baseTenant = baseTenant;
     }
 
-    @Override
-    public Object getValue(String key) {
-        return properties.get(key);
-    }
 }

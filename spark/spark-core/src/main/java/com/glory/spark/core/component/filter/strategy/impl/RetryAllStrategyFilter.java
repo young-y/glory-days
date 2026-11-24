@@ -11,9 +11,14 @@ package com.glory.spark.core.component.filter.strategy.impl;
 
 import com.glory.spark.core.component.filter.strategy.StrategyFilter;
 import com.glory.spark.core.context.SparkContext;
+import com.glory.spark.core.domain.SparkTaskSpec;
 import com.glory.spark.core.domain.type.RetryStrategy;
+import com.glory.spark.core.domain.type.TaskStatus;
+import com.glory.spark.core.snapshot.domain.bo.SnapshotDetailBo;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+
+import java.util.List;
 
 /**
  * @author : YY
@@ -31,7 +36,9 @@ public class RetryAllStrategyFilter implements StrategyFilter {
 	 */
 	@Override
 	public <T> boolean filter(SparkContext<T> context) {
-		return true;
+		List<SnapshotDetailBo> details = context.getSnapshot().getDetails();
+		return details.stream()
+				.anyMatch(d->d.getStatus() != TaskStatus.Compensate);
 	}
 
 	@Override

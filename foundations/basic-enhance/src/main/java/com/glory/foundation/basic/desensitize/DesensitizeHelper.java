@@ -10,10 +10,6 @@ package com.glory.foundation.basic.desensitize;
 
 
 import com.fasterxml.jackson.annotation.JsonFilter;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.introspect.Annotated;
-import com.fasterxml.jackson.databind.ser.impl.SimpleBeanPropertyFilter;
-import com.fasterxml.jackson.databind.ser.impl.SimpleFilterProvider;
 import com.glory.foundation.basic.crypto.CryptoHelper;
 import com.glory.foundation.basic.crypto.domain.CryptoWrapper;
 import com.glory.foundation.basic.desensitize.condition.DesensitizePredicate;
@@ -26,11 +22,18 @@ import jakarta.annotation.Nonnull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.introspect.Annotated;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.ser.std.SimpleBeanPropertyFilter;
+import tools.jackson.databind.ser.std.SimpleFilterProvider;
 
 import java.beans.PropertyDescriptor;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Method;
-import java.util.*;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 /**
  * @author : YY
@@ -145,9 +148,9 @@ public class DesensitizeHelper {
 
 	@Autowired
 	public void setFormater(ObjectFormater formater) {
-		desensitizeMapper = formater.provideNew();
-//		desensitizeMapper = provide.copy();
-		initDesensitize(desensitizeMapper);
+		JsonMapper.Builder builder = formater.provideNew();;
+		initDesensitize(builder);
+		desensitizeMapper = builder.build();
 	}
 	@Autowired
 	public void setRuleConfig(DesensitizeRuleConfig ruleConfig) {
@@ -159,13 +162,11 @@ public class DesensitizeHelper {
 		DesensitizeHelper.desensitizePredicate = desensitizePredicate;
 	}
 
-	private static void initDesensitize(ObjectMapper mapper){
+	private static void initDesensitize(JsonMapper.Builder builder){
 		SimpleBeanPropertyFilter filter = new DesensitizePropertyFilter();
-		mapper.setAnnotationIntrospector(new DesensitizeAnnotationIntrospector());
-		Map<Class<?>,Class<?>> mixins = new HashMap<>(8);
-		mixins.put(Object.class,DesensitizeFilterView.class);
-		mapper.setMixIns(mixins);
-		mapper.setFilterProvider(new SimpleFilterProvider()
+		builder.addMixIn(Object.class,DesensitizeFilterView.class);
+		builder.annotationIntrospector(new DesensitizeAnnotationIntrospector());
+		builder.filterProvider(new SimpleFilterProvider()
 				.addFilter("DESENSITIZE_FILTER_NAME",filter));
 	}
 

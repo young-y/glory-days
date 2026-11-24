@@ -9,7 +9,7 @@
 package com.glory.foundation.basic.crypto.annotation;
 
 
-import com.fasterxml.jackson.databind.JavaType;
+import tools.jackson.databind.JavaType;
 
 /**
  * @author : YY

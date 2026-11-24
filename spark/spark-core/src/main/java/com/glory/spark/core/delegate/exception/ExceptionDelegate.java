@@ -10,7 +10,7 @@ package com.glory.spark.core.delegate.exception;
 
 
 import com.glory.spark.core.component.exception.ExceptionCapture;
-import com.glory.spark.core.delegate.base.AbstractDelegate;
+import com.glory.foundation.delegate.delegate.AbstractDelegate;
 import com.glory.spark.core.exception.SparkException;
 import org.springframework.stereotype.Component;
 

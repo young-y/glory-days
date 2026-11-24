@@ -10,12 +10,10 @@ package com.glory.magic.app.rest;
 
 import com.glory.foundation.basic.domain.GloryResponse;
 import com.glory.foundation.basic.formater.FormatHelper;
-import com.glory.magic.app.domain.FamilyRequest;
 import com.glory.magic.app.domain.family.Family;
 import com.glory.magic.core.domain.magic.MagicRequest;
 import com.glory.magic.core.domain.magic.MagicResponse;
-import com.glory.magic.core.domain.node.MagicNode;
-import com.glory.magic.core.domain.node.ResultKeyNameStrategy;
+import com.glory.magic.domain.node.MagicNode;
 import com.glory.magic.core.helper.MagicHelper;
 import com.glory.magic.core.service.MagicService;
 import org.slf4j.Logger;
@@ -25,8 +23,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.Map;
 
 /**
  * @author YY

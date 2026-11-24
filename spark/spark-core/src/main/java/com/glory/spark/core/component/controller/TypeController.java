@@ -9,11 +9,16 @@
 package com.glory.spark.core.component.controller;
 
 
+import com.glory.foundation.basic.context.BaseContext;
+import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.domain.CompletableFutureWithScopedAdapter;
 import com.glory.spark.core.component.base.SparkTypeSupport;
 import com.glory.spark.core.context.SparkContext;
 import com.glory.spark.core.domain.SparkResult;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+
+import java.util.concurrent.Executor;
 
 /**
  * @author : YY
@@ -22,11 +27,18 @@ import org.springframework.stereotype.Component;
  *
  */
 
-public interface TypeController extends SparkTypeSupport {
+public interface TypeController extends SparkTypeSupport , CompletableFutureWithScopedAdapter {
 
     <T,E>SparkResult<E> process(SparkContext<T> context);
 
-    <T>void asyncProcess(SparkContext<T> context);
+    @SuppressWarnings("preview")
+    default <T>void asyncProcess(SparkContext<T> context){
+        BaseContext baseContext = ScopedContext.APP_BASE.get();
+        supplyAsyncWithRun(ScopedContext.APP_BASE,baseContext,()->process(context),getExecutor());
+
+    }
+
+    Executor getExecutor();
 
     @Component
     @Order(Integer.MAX_VALUE)
@@ -38,8 +50,8 @@ public interface TypeController extends SparkTypeSupport {
         }
 
         @Override
-        public <T> void asyncProcess(SparkContext<T> context) {
-
+        public Executor getExecutor() {
+            return null;
         }
     }
 }

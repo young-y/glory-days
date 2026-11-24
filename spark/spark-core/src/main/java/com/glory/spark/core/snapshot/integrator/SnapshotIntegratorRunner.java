@@ -12,7 +12,7 @@ package com.glory.spark.core.snapshot.integrator;
 import com.glory.foundation.data.model.domain.bo.DomainBo;
 import com.glory.spark.core.component.integrator.IntegratorRunner;
 import com.glory.spark.core.domain.SparkResult;
-import com.glory.spark.core.domain.SparkTaskDesc;
+import com.glory.spark.core.domain.SparkTaskSpec;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
@@ -31,24 +31,28 @@ import java.util.stream.Collectors;
  *
  */
 @Component
-@Order(999)
+@Order(99)
 public class SnapshotIntegratorRunner implements IntegratorRunner<DomainBo> {
-	private Logger logger = LoggerFactory.getLogger(getClass());
+	private final Logger logger = LoggerFactory.getLogger(getClass());
 	/**
 	 * @param result
 	 */
 	@Override
 	public void run(SparkResult<DomainBo> result) {
-		SparkTaskDesc taskDesc = result.getContext().getTaskDesc();
+		SparkTaskSpec taskDesc = result.getContext().getTaskSpec();
 		Optional.ofNullable(taskDesc.getDetail()).ifPresent(detailBo -> {
 			List<DomainBo> elements = result.getElements();
-			logger.debug(">> snapshot integrator runner task[{}] ",taskDesc.identity());
 			if (!CollectionUtils.isEmpty(elements)){
-				detailBo.setRelatedId(elements.getFirst().getPrimaryId());
+				detailBo.setTargetId(elements.getFirst().getPrimaryId());
+				logger.info(">> snapshot  task[{}] snapshot[{}-{}]"
+						,taskDesc.identity(),detailBo.getSnapshotId(),detailBo.getTargetId());
 				if (elements.size() >1){
 					Set<Long> elementIds = elements.stream().map(DomainBo::getPrimaryId).collect(Collectors.toSet());
 					detailBo.setFieldValue("relatedIds",elementIds);
 				}
+			}else {
+				logger.info(">> snapshot runner task[{}] snapshot[{}]"
+						,taskDesc.identity(),detailBo.getSnapshotId());
 			}
 		});
 

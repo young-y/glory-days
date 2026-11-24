@@ -9,7 +9,8 @@
 package com.glory.magic.core.module.delegate.exception;
 
 import com.glory.foundation.delegate.delegate.AbstractDelegate;
-import com.glory.magic.core.exception.MagicException;
+import com.glory.magic.core.domain.context.MagicContext;
+import com.glory.magic.domain.exception.MagicException;
 import com.glory.magic.core.module.component.exception.ExceptionHandler;
 import org.springframework.stereotype.Component;
 
@@ -22,7 +23,9 @@ import org.springframework.stereotype.Component;
 public class ExceptionHandlerDelegate extends AbstractDelegate<ExceptionHandler> {
 
     public void handler(MagicException e) {
-        delegates(e.delegate()).forEach(h->{
+        MagicContext context = new MagicContext();
+        context.setExceptionStrategy(e.getStrategy());
+        delegates(context).forEach(h->{
             if (e.isInterrupted()){
                 return;
             }

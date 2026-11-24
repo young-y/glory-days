@@ -9,7 +9,6 @@
 package com.glory.spark.core.snapshot.service;
 
 
-import com.glory.spark.core.domain.type.TaskStatus;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotBo;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotDetailBo;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotItemBo;
@@ -26,7 +25,7 @@ import jakarta.annotation.Nonnull;
 
 public interface SnapshotService {
 
-	SnapshotBo findById(@Nonnull Long snapshotId,boolean includeDetail);
+	SnapshotBo findById(@Nonnull Long snapshotId);
 
 	SnapshotBo saveAndUpdate(@Nonnull SnapshotBo bo);
 
@@ -36,7 +35,7 @@ public interface SnapshotService {
 
 	SnapshotResponse<SnapshotDetailBo> findBySnapshotId(@Nonnull Long snapshotId);
 
-	SnapshotResponse<SnapshotDetailBo> findByTaskCodeAndStatus(@Nonnull String taskCode, @Nonnull TaskStatus status);
+	SnapshotResponse<SnapshotDetailBo> findByTaskCode(@Nonnull String taskCode);
 
 //	SnapshotResponse<SnapshotDetailBo> findBySnapshotIdAndStatus(@Nonnull Long snapshotId, @Nonnull List<TaskStatus> statuses);
 
@@ -44,6 +43,7 @@ public interface SnapshotService {
 
 	SnapshotResponse<SnapshotDetailBo> queryDetails(@Nonnull SnapshotRequest request);
 
-	SnapshotResponse<SnapshotItemBo> querySnapshotDetails(@Nonnull SnapshotRequest request);
+//	SnapshotResponse<SnapshotItemBo> querySnapshotDetails(@Nonnull SnapshotRequest request);
 
+//	SnapshotResponse<SnapshotDetailBo> searchSnapshotDetails(@Nonnull SnapshotRequest request);
 }

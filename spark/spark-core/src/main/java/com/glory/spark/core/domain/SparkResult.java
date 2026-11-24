@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+ * Copyright (c) 2025-2026. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
  * Morbi non lorem porttitor neque feugiat blandit. Ut vitae ipsum eget quam lacinia accumsan.
  * Etiam sed turpis ac ipsum condimentum fringilla. Maecenas magna.
  * Proin dapibus sapien vel ante. Aliquam erat volutpat. Pellentesque sagittis ligula eget metus.
@@ -50,12 +50,11 @@ public class SparkResult<E> {
     }
 
     @JsonIgnore
-    public SparkResult<E> addElement(@Nonnull E element){
+    public void addElement(@Nonnull E element){
         if (null == elements){
             elements = new ArrayList<>();
         }
         elements.add(element);
-        return this;
     }
 
     @JsonIgnore
@@ -71,7 +70,9 @@ public class SparkResult<E> {
     }
 
     public SparkResult<E> setStatus(ResultStatus status) {
-        this.status = status;
+        if (this.status.getValue() > status.getValue()){
+            this.status = status;
+        }
         return this;
     }
 
@@ -88,12 +89,11 @@ public class SparkResult<E> {
     }
 
     @JsonIgnore
-    public SparkResult<E> addMessage(@Nonnull String msg){
+    public void addMessage(@Nonnull String msg){
         if (null==this.messages){
             this.messages = new ArrayList<>();
         }
         this.messages.add(msg);
-        return this;
     }
 
     @JsonIgnore
@@ -104,6 +104,7 @@ public class SparkResult<E> {
     @JsonIgnore
     public SparkResult<E> setContext(SparkContext context) {
         this.context = context;
+        this.context.setResult(this);
         return this;
     }
 

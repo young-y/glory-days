@@ -8,11 +8,10 @@
 
 package com.glory.magic.resource.service.impl;
 
-import com.glory.foundation.basic.context.AppContext;
-import com.glory.foundation.basic.domain.GloryResponse;
+import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.data.model.domain.converter.DomainFactory;
-import com.glory.magic.core.domain.code.MagicCodeBo;
-import com.glory.magic.core.domain.code.MagicCodeItemBo;
+import com.glory.magic.domain.code.MagicCodeBo;
+import com.glory.magic.domain.code.MagicCodeItemBo;
 import com.glory.magic.resource.domain.bo.MagicQueryRequest;
 import com.glory.magic.resource.domain.bo.MagicQueryResponse;
 import com.glory.magic.resource.domain.entity.MagicCodeEntity;
@@ -98,7 +97,7 @@ public class MagicCodeServiceImpl implements MagicCodeService {
     @Override
     @Cacheable(value = "magicCode", key = "#p0", unless = "#result ==null")
     public MagicCodeBo findCode(@Nonnull String codeName) {
-        MagicCodeEntity entity = codeRepository.findByNameAndTenant(codeName, AppContext.getTenantCode());
+        MagicCodeEntity entity = codeRepository.findByNameAndTenant(codeName, ScopedContext.getTenantCode());
         if (entity != null) {
             entity.setItems(itemRepository.findByCodeId(entity.getListId()));
             return DomainFactory.convert(entity, MagicCodeBo.class);

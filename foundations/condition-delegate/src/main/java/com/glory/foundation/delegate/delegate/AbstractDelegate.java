@@ -52,19 +52,19 @@ public class AbstractDelegate<S extends DelegateAdapter> implements GloryDelegat
     }
 
     @Override
-    public S delegate(DelegateContext context) {
+    public <T extends DelegateContext> S delegate(T context) {
         List<S> delegates = delegates(context);
         return CollectionUtils.isEmpty(delegates)?getDefaultSelector().get():delegates.getFirst();
     }
 
     @Override
-    public List<S> delegates(DelegateContext context) {
+    public <T extends DelegateContext> List<S> delegates(T context) {
         Assert.notEmpty(targets,"target delegate services is empty!");
         return getSelector().apply(targets,context);
     }
 
     @Override
-    public void run(ApplicationArguments args) throws Exception {
+    public void run(@Nonnull ApplicationArguments args) throws Exception {
         targets = applicationContext.getBeansOfType(getActualType())
                 .values()
                 .stream()

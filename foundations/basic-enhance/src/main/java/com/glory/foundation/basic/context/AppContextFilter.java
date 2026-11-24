@@ -18,12 +18,21 @@ import java.io.IOException;
  * @date 2026/9/28
  * @description: TODO
  */
+@SuppressWarnings("preview")
 public class AppContextFilter implements Filter {
     private AppContextInitializer initializer;
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
-        initializer.initialize( request);
-        chain.doFilter(request, response);
+        BaseContext context = initializer.initialize(request);
+        ScopedValue.where(ScopedContext.APP_BASE, context).run(()->{
+            try {
+                chain.doFilter(request, response);
+            }catch (Exception e){
+                throw new RuntimeException(e);
+            }finally {
+                AppContext.clear();
+            }
+        });
     }
 
     @Autowired

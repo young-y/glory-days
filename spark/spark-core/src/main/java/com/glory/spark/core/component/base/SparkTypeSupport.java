@@ -9,6 +9,9 @@
 package com.glory.spark.core.component.base;
 
 
+import com.glory.foundation.delegate.core.ConditionDelegateAdapter;
+import com.glory.foundation.delegate.domain.DelegateContext;
+import com.glory.foundation.delegate.domain.DelegateWrapper;
 import com.glory.spark.core.context.SparkContext;
 
 import java.util.List;
@@ -20,15 +23,16 @@ import java.util.List;
  *
  */
 
-public interface SparkTypeSupport extends SparkCodeSupport{
+public interface SparkTypeSupport extends ConditionDelegateAdapter<SparkContext<?>> {
 
     default List<String> supportTypes(){
         return List.of();
     }
 
     @Override
-    default boolean match(SparkContext<?> context){
-        return match(supportTypes(), context.getType())&&SparkCodeSupport.super.match(context);
+    default boolean accept(SparkContext<?> context) {
+        return ConditionDelegateAdapter.super.accept(context)
+                &&accept(new DelegateWrapper(supportTypes(), context.getType()));
     }
 
 }

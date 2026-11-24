@@ -11,7 +11,7 @@ package com.glory.spark.core.component.filter.strategy.impl;
 
 import com.glory.spark.core.component.filter.strategy.StrategyFilter;
 import com.glory.spark.core.context.SparkContext;
-import com.glory.spark.core.domain.SparkTaskDesc;
+import com.glory.spark.core.domain.SparkTaskSpec;
 import com.glory.spark.core.domain.type.RetryStrategy;
 import com.glory.spark.core.domain.type.TaskStatus;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotDetailBo;
@@ -36,11 +36,12 @@ public class RetryFailStrategyFilter implements StrategyFilter {
 	 */
 	@Override
 	public <T> boolean filter(SparkContext<T> context) {
-		List<SnapshotDetailBo> details = context.getSnapshotInfo().getDetails();
-		SparkTaskDesc taskDesc = context.getTaskDesc();
+		List<SnapshotDetailBo> details = context.getSnapshot().getDetails();
+		SparkTaskSpec taskDesc = context.getTaskSpec();
 		return details.stream()
 				.anyMatch(d->d.getStatus() == TaskStatus.Fail
 						&& d.getType().equals(taskDesc.getType())
+						&& d.getSparkCode().equals(taskDesc.getSparkCode())
 						&& d.getTaskCode().equals(taskDesc.getTaskCode()));
 	}
 

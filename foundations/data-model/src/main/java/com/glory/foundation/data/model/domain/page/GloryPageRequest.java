@@ -9,6 +9,9 @@
 package com.glory.foundation.data.model.domain.page;
 
 
+import com.glory.foundation.basic.context.ScopedContext;
+import org.springframework.util.StringUtils;
+
 /**
  * @author : YY
  * @date : 2025/11/18
@@ -18,6 +21,7 @@ package com.glory.foundation.data.model.domain.page;
 
 public class GloryPageRequest {
 
+	private String tenant;
 	protected Page page;
 
 	public Page getPage() {
@@ -26,5 +30,13 @@ public class GloryPageRequest {
 
 	public void setPage(Page page) {
 		this.page = page;
+	}
+
+	public String getTenant() {
+		return StringUtils.hasLength(tenant)?tenant: ScopedContext.getTenantCode();
+	}
+
+	public void setTenant(String tenant) {
+		this.tenant = tenant;
 	}
 }

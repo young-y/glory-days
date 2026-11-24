@@ -8,12 +8,13 @@
 
 package com.glory.foundation.basic.formater;
 
-
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.Nonnull;
 import org.springframework.util.StringUtils;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
+import java.io.File;
 import java.net.URL;
 import java.util.List;
 import java.util.Map;
@@ -30,7 +31,7 @@ import java.util.Set;
 public interface ObjectFormater {
 
 	ObjectMapper provide();
-	ObjectMapper provideNew();
+	JsonMapper.Builder provideNew();
 
 	default String toJson(Object obj) {
 		return toJson(obj, true);
@@ -39,14 +40,10 @@ public interface ObjectFormater {
 	default String toJson(Object obj, boolean trimEmptyJson) {
 		String json = null;
 		if (Objects.nonNull(obj)) {
-			try {
-				ObjectMapper mapper = provide();
-				json = mapper.writeValueAsString(obj);
-				if (trimEmptyJson && ("{}".equals(json) || "[]".equals(json))) {
-					return null;
-				}
-			} catch (Throwable t) {
-				throw new RuntimeException(t);
+			ObjectMapper mapper = provide();
+			json = mapper.writeValueAsString(obj);
+			if (trimEmptyJson && ("{}".equals(json) || "[]".equals(json))) {
+				return null;
 			}
 		}
 		return json;
@@ -130,7 +127,7 @@ public interface ObjectFormater {
 	default <T> T fromAsJavaType(@Nonnull ObjectMapper mapper, URL jsonUrl, JavaType type) {
 		if (null != jsonUrl){
 			try {
-				return mapper.readValue(jsonUrl, type);
+				return mapper.readValue(new File(jsonUrl.toURI()), type);
 			} catch (Throwable t) {
 				throw new RuntimeException(t);
 			}

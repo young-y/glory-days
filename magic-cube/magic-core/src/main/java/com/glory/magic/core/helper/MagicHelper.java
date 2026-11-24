@@ -8,17 +8,17 @@
 
 package com.glory.magic.core.helper;
 
-import com.fasterxml.jackson.databind.type.TypeFactory;
 import com.glory.foundation.basic.formater.DateFormater;
 import com.glory.foundation.basic.formater.ObjectFormater;
-import com.glory.magic.core.domain.node.MagicNode;
-import com.glory.magic.core.domain.node.PathKey;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.node.MagicNode;
+import com.glory.magic.domain.node.PathKey;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
 import jakarta.annotation.Nonnull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 import org.springframework.util.StringUtils;
+import tools.jackson.databind.type.TypeFactory;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -64,7 +64,7 @@ public class MagicHelper {
     }
 
     public static  <T> T mapToObj(@Nonnull Map<String, Object> map,@Nonnull Class<T> clazz) {
-        return objectFormater.fromAsJavaType(objectFormater.toJson(map),  TypeFactory.defaultInstance().constructType(clazz));
+        return objectFormater.fromAsJavaType(objectFormater.toJson(map),  TypeFactory.createDefaultInstance().constructType(clazz));
     }
 
     public static String toJson(Object obj){
@@ -137,52 +137,52 @@ public class MagicHelper {
      * @param input contain '-*' or end with '#*' or equals '*'
      * @return regular string
      */
-    public static String replaceRegular(String input){
-        if (StringUtils.hasLength(input)){
-            if (input.contains("-*")){
-                input = input.replace("-*", "-\\d+");
-            }
-            if (input.endsWith("#*")){
-                input = input.replace("#*", "#\\w+");
-            }
-            if (input.equals("*")){
-                input = "\\w+";
-            }
-        }
-        return input;
-    }
-    static Pattern pattern = Pattern.compile("(?<=\\$\\{).*?(?=})");
-    public static String dynamicRuleOutput(String output, MagicPlanRuleBo ruleBo, Map<String,Object> map){
-        Matcher matcher = pattern.matcher(output);
-        if (matcher.find()){
-            String var = matcher.group();
-            String attrKey = ruleBo.getString(var+"Key");
-            if (null != attrKey){//obtain condition key of node
-                Object o = map.get(attrKey);
-                if (null !=o){//replace new name
-                    String newKey = ruleBo.getString(var +"_"+ o);
-                    if (StringUtils.hasLength(newKey)){
-                        return output.replace("${"+var+"}",newKey);
-                    }
-                }
-            }
-        }
-        return output;
-    }
+//    public static String replaceRegular(String input){
+//        if (StringUtils.hasLength(input)){
+//            if (input.contains("-*")){
+//                input = input.replace("-*", "-\\d+");
+//            }
+//            if (input.endsWith("#*")){
+//                input = input.replace("#*", "#\\w+");
+//            }
+//            if (input.equals("*")){
+//                input = "\\w+";
+//            }
+//        }
+//        return input;
+//    }
+//    static Pattern pattern = Pattern.compile("(?<=\\$\\{).*?(?=})");
+//    public static String dynamicRuleOutput(String output, MagicPlanRuleBo ruleBo, Map<String,Object> map){
+//        Matcher matcher = pattern.matcher(output);
+//        if (matcher.find()){
+//            String var = matcher.group();
+//            String attrKey = ruleBo.getString(var+"Key");
+//            if (null != attrKey){//obtain condition key of node
+//                Object o = map.get(attrKey);
+//                if (null !=o){//replace new name
+//                    String newKey = ruleBo.getString(var +"_"+ o);
+//                    if (StringUtils.hasLength(newKey)){
+//                        return output.replace("${"+var+"}",newKey);
+//                    }
+//                }
+//            }
+//        }
+//        return output;
+//    }
 
-    public static String replaceLastSection( String str,String newSection){
-        if(!StringUtils.hasLength(newSection)){
-            return str;
-        }
-        if (str.endsWith(newSection)){
-            return str;
-        }
-        if (str.contains(PathKey.GAP_SEPARATOR)){//if contains # separator ,replace the last section
-            str = str.substring(0,str.lastIndexOf(PathKey.GAP_SEPARATOR));
-            str = str+PathKey.GAP_SEPARATOR+newSection;
-        }else {
-            str = newSection;
-        }
-        return str;
-    }
+//    public static String replaceLastSection( String str,String newSection){
+//        if(!StringUtils.hasLength(newSection)){
+//            return str;
+//        }
+//        if (str.endsWith(newSection)){
+//            return str;
+//        }
+//        if (str.contains(PathKey.GAP_SEPARATOR)){//if contains # separator ,replace the last section
+//            str = str.substring(0,str.lastIndexOf(PathKey.GAP_SEPARATOR));
+//            str = str+PathKey.GAP_SEPARATOR+newSection;
+//        }else {
+//            str = newSection;
+//        }
+//        return str;
+//    }
 }

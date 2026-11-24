@@ -9,9 +9,9 @@
 package com.glory.magic.core.domain.context;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.glory.magic.core.domain.node.MagicNode;
+import com.glory.magic.domain.node.MagicNode;
 import com.glory.magic.core.domain.node.ResultNode;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
 
 /**
  * @author YY

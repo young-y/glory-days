@@ -18,6 +18,9 @@
             <column name="CODE" type="varchar(200)" remarks="spark code">
                 <constraints nullable="false" />
             </column>
+            <column name="TYPE_ID" type="bigint" remarks="spark typeId">
+                <constraints nullable="false" />
+            </column>
             <column name="STATUS" type="int(4)" defaultValue="0" remarks=" config  status ,enabled or disabled">
                 <constraints nullable="false"/>
             </column>
@@ -38,14 +41,23 @@
         </createTable>
     </changeSet>
     <changeSet id="U_SPARK_CODE_DEF_202601" author="generated">
-        <addUniqueConstraint columnNames="CODE,TENANT" tableName="T_SPARK_CODE_DEF"
+        <addUniqueConstraint columnNames="TYPE_ID,CODE,TENANT" tableName="T_SPARK_CODE_DEF"
                              constraintName="U_SPARK_CODE_DEF_CODE_TENANT"/>
     </changeSet>
     <changeSet id="IDX_SPARK_CODE_DEF_202601" author="generated">
+        <createIndex tableName="T_SPARK_CODE_DEF" indexName="IDX_SPARK_CODE_DEF_CODE_TYPE_TENANT">
+            <column name="CODE"/>
+            <column name="TYPE_ID"/>
+            <column name="TENANT"/>
+        </createIndex>
         <createIndex tableName="T_SPARK_CODE_DEF" indexName="IDX_SPARK_CODE_DEF_CODE_TENANT">
             <column name="CODE"/>
             <column name="TENANT"/>
         </createIndex>
+    </changeSet>
+    <changeSet id="F_SPARK_CODE_DEF_202611" author="generated">
+        <addForeignKeyConstraint baseTableName="T_SPARK_CODE_DEF" baseColumnNames="TYPE_ID" constraintName="F_SPARK_CODE_DEF_TYPE_ID" referencedTableName="T_SPARK_TYPE_DEF"
+                                 referencedColumnNames="LIST_ID"/>
     </changeSet>
 
 </databaseChangeLog>

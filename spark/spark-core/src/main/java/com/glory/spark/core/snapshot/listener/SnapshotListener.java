@@ -10,7 +10,8 @@ package com.glory.spark.core.snapshot.listener;
 
 
 import com.glory.spark.core.context.SparkContext;
-import com.glory.spark.core.domain.SparkTaskDesc;
+import com.glory.spark.core.domain.SparkCodeSpec;
+import com.glory.spark.core.domain.SparkTaskSpec;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotBo;
 
 /**
@@ -27,10 +28,10 @@ public interface SnapshotListener {
 	default <T> void captureTask(SparkContext<T> context) {
 	}
 
-	default <T> void update(SnapshotBo bo) {
-	}
+	default <T> void updateCode(SparkCodeSpec taskDesc,Exception e) {
 
-	default void updateTask(SparkTaskDesc taskDesc) {
+	}
+	default void updateTask(SparkTaskSpec taskDesc,Exception e) {
 
 	}
 }

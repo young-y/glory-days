@@ -9,6 +9,7 @@
 package com.glory.spark.core.component.base;
 
 
+import com.glory.foundation.delegate.domain.DelegateWrapper;
 import com.glory.spark.core.context.SparkContext;
 
 import java.util.List;
@@ -20,13 +21,15 @@ import java.util.List;
  *
  */
 
-public interface TaskSupport extends SparkTypeSupport{
+public interface TaskSupport extends SparkCodeSupport{
     default List<String> supportTasks(){
         return List.of();
     }
 
-
-    default boolean match(SparkContext<?> context){
-        return  match(supportTasks(), context.getTaskCode()) &&SparkTypeSupport.super.match(context);
+    @Override
+    default boolean accept(SparkContext<?> context) {
+        return SparkCodeSupport.super.accept(context)
+                && accept(DelegateWrapper.create(supportTasks(),context.getTaskCode()));
     }
+
 }

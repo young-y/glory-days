@@ -9,11 +9,10 @@
 package com.glory.spark.core.compensate.rest;
 
 
-import com.glory.spark.core.compensate.model.CompensateItem;
-import com.glory.spark.core.compensate.model.CompensateItemRequest;
+import com.glory.spark.core.compensate.model.CompensateDetail;
 import com.glory.spark.core.compensate.model.CompensateRequest;
 import com.glory.spark.core.compensate.model.CompensateResponse;
-import com.glory.spark.core.compensate.service.route.CompensateProcessRouteService;
+import com.glory.spark.core.compensate.service.route.CompensateRouteService;
 import com.glory.spark.core.compensate.service.route.CompensateTransmitRouteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,7 +30,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("compensate")
 public class CompensateRestful {
 
-	private CompensateProcessRouteService processRouteService;
+	private CompensateRouteService routeService;
 	private CompensateTransmitRouteService transmitRouteService;
 
 	/**
@@ -50,8 +49,8 @@ public class CompensateRestful {
 	 * @return
 	 */
 	@PostMapping("/batch/process")
-	public CompensateResponse process(@RequestBody CompensateItemRequest request){
-		return processRouteService.process(request);
+	public CompensateResponse process(@RequestBody CompensateRequest request){
+		return routeService.process(request);
 	}
 
 	/**
@@ -60,13 +59,13 @@ public class CompensateRestful {
 	 * @return
 	 */
 	@PostMapping("/item/process")
-	public CompensateResponse process(@RequestBody CompensateItem item){
-		return processRouteService.process(item);
+	public CompensateResponse process(@RequestBody CompensateDetail item){
+		return routeService.process(item);
 	}
 
 	@Autowired
-	public void setProcessRouteService(CompensateProcessRouteService processRouteService) {
-		this.processRouteService = processRouteService;
+	public void setRouteService(CompensateRouteService routeService) {
+		this.routeService = routeService;
 	}
 
 	@Autowired

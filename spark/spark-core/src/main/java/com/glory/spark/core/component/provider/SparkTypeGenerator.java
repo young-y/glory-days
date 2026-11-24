@@ -10,7 +10,7 @@ package com.glory.spark.core.component.provider;
 
 
 import com.glory.spark.core.context.SparkContext;
-import com.glory.spark.core.domain.SparkTypeDesc;
+import com.glory.spark.core.domain.SparkCodeSpec;
 
 import java.util.List; /**
  * @author : YY
@@ -22,5 +22,5 @@ import java.util.List; /**
 public interface SparkTypeGenerator {
 
     @SuppressWarnings("rawtypes")
-	List<SparkTypeDesc> generate(SparkContext context);
+	List<SparkCodeSpec> generate(SparkContext context);
 }

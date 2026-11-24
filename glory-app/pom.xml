@@ -15,10 +15,10 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <spring.boot.version>3.5.6</spring.boot.version>
-        <persistence.version>3.1.0</persistence.version>
+        <spring.boot.version>4.1.2</spring.boot.version>
+        <persistence.version>3.2.0</persistence.version>
         <foundation.version>1.0-SNAPSHOT</foundation.version>
-        <mysql.version>8.0.33</mysql.version>
+        <mysql.version>9.1.0</mysql.version>
         <liquibase.core.version>4.29.0</liquibase.core.version>
     </properties>
 
@@ -46,12 +46,23 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>com.glory.foundation.basic</groupId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-cache</artifactId>
+            <version>${spring.boot.version}</version>
+            <exclusions>
+                <exclusion>
+                    <artifactId>spring-boot-starter-logging</artifactId>
+                    <groupId>org.springframework.boot</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>com.glory.foundation</groupId>
             <artifactId>basic-enhance</artifactId>
             <version>${foundation.version}</version>
         </dependency>
         <dependency>
-            <groupId>com.glory.foundation.data.model</groupId>
+            <groupId>com.glory.foundation</groupId>
             <artifactId>data-model</artifactId>
             <version>${foundation.version}</version>
         </dependency>
@@ -61,15 +72,39 @@
             <version>${persistence.version}</version>
         </dependency>
         <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope> runtime</scope>
             <version>${mysql.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.codehaus.groovy</groupId>
+            <groupId>org.apache.groovy</groupId>
             <artifactId>groovy</artifactId>
-            <version>3.0.21</version>
+            <version>6.0.0</version>
         </dependency>
     </dependencies>
-
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <release>21</release>
+                    <parameters>true</parameters>
+                    <compilerArgs>
+                        <arg>--enable-preview</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.0.0-M5</version>
+                <configuration>
+                    <argLine>--enable-preview</argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

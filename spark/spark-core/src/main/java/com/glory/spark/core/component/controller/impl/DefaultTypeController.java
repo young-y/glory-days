@@ -9,22 +9,28 @@
 package com.glory.spark.core.component.controller.impl;
 
 
+import com.glory.foundation.basic.context.BaseContext;
+import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.domain.AbstractExecutorAdapter;
 import com.glory.foundation.basic.domain.ResultStatus;
-import com.glory.spark.core.component.loader.SparkTaskGenerator;
+import com.glory.spark.core.component.controller.TypeController;
+import com.glory.spark.core.component.provider.SparkTaskGenerator;
 import com.glory.spark.core.context.SparkContext;
 import com.glory.spark.core.delegate.assembler.AssemblerDelegate;
 import com.glory.spark.core.delegate.filter.TaskFilterDelegate;
 import com.glory.spark.core.delegate.integrator.IntegratorDelegate;
-import com.glory.spark.core.delegate.loader.LoaderDelegate;
 import com.glory.spark.core.delegate.storage.StorageDelegate;
 import com.glory.spark.core.domain.SparkResult;
-import com.glory.spark.core.domain.SparkTaskDesc;
+import com.glory.spark.core.domain.SparkTaskSpec;
 import com.glory.spark.core.domain.type.TaskStatus;
 import com.glory.spark.core.exception.ExceptionManager;
 import com.glory.spark.core.snapshot.listener.SnapshotListener;
+import com.glory.spark.domain.core.bo.SparkCodeBo;
+import com.glory.spark.domain.core.service.SparkResourceService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.Assert;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
@@ -37,10 +43,9 @@ import java.util.concurrent.CompletableFuture;
  * @descprition :
  *
  */
-public class DefaultTypeController extends AbstractTypeController {
+public class DefaultTypeController extends AbstractExecutorAdapter implements TypeController {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
-    private LoaderDelegate loaderDelegate;
     private TaskFilterDelegate taskFilterDelegate;
     private AssemblerDelegate assemblerDelegate;
     private StorageDelegate storageDelegate;
@@ -48,20 +53,24 @@ public class DefaultTypeController extends AbstractTypeController {
     private ExceptionManager manager;
     private List<SnapshotListener> snapshotListeners;
 	private SparkTaskGenerator taskGenerator;
+    private SparkResourceService resourceService;
     @Override
+    @SuppressWarnings({"preview", "rawtypes", "unchecked"})
     public <T, E> SparkResult<E> process(SparkContext<T> context) {
-        List<SparkTaskDesc> list = loadSparkTasks(context);//load task information by sparkCode and type
-        SparkResult<E> result = SparkResult.Success(context);
+        List<SparkTaskSpec> list = loadSparkTasks(context);//load task information by sparkCode and type
+        SparkResult result = context.getResult();
         if (!CollectionUtils.isEmpty(list)){
-            for (SparkTaskDesc task:list){
+            for (SparkTaskSpec task:list){
                 if (task.isSync()){//sync task
                     doProcess(task, result);
                 }else {//async task,ignored result
-                    CompletableFuture.runAsync(()->  doProcess(task,result),executor);
+                    BaseContext baseContext = ScopedContext.APP_BASE.get();
+                    supplyAsyncWithRun(ScopedContext.APP_BASE,baseContext,()->doProcess(task,result),getExecutor());
                 }
             }
         }else {
-            logger.debug("Spark Type[{}] load task is empty.",context.getType());
+            logger.info("Spark task[{}-{}] load task is empty.",context.getType(),context.getSparkCode());
+            context.getSparkCodeSpec().getSnapshot().setMessage("Spark task[%s-%s] load task is empty.".formatted(context.getType(),context.getSparkCode()));
         }
         return result;
     }
@@ -71,43 +80,48 @@ public class DefaultTypeController extends AbstractTypeController {
      * @param task  task description
      * @param result type result
      * @param <T>  spark context parameter type
-     * @param <E>  result element type
      */
-    private <T, E> void doProcess(SparkTaskDesc task, SparkResult<E> result) {
+    @SuppressWarnings({"rawtypes","unchecked"})
+    private <T> void doProcess(SparkTaskSpec task, SparkResult result) {
         SparkContext<T> taskContext = task.copy();//clone a task level context
         try{
             if(taskFilterDelegate.filter(taskContext)){//task filter,eg:effective date,compensate status.
                 snapshotListener().captureTask(taskContext);//add a snapshot detail log
-                SparkResult<E> taskResult = assemblerDelegate.assemble(taskContext);//assemble format data
+                SparkResult taskResult = assemblerDelegate.assemble(taskContext);//assemble format data
                 if (null != taskResult && ResultStatus.Success == taskResult.getStatus()){//assemble success
                     taskResult.setContext(taskContext);
                     storageDelegate.stored(taskResult);//storage data
-					task.updateDetailStatus(TaskStatus.Success,null);
+//					task.updateDetailStatus(TaskStatus.Success,null);
                     try {
                         integratorDelegate.run(taskResult);//handle integration
-                    } catch (Exception e) {
+                    } catch (Exception e) {//Does not affect the result ，so does not throw an exception
                         logger.warn("Spark Integrator {} has exception:", task.identity(),e);
                         taskResult.addMessage(e.getMessage());
                     }
                     result.updateResult(taskResult);
                 }else {// set result status is success  and log message if assemble result is null or fail
-					task.updateDetailStatus(TaskStatus.Success,String.format("Task[%s] result is null.", task.identity()));
+//					task.updateDetailStatus(TaskStatus.Success,String.format("Task[%s] result is null.", task.identity()));
+                    task.getDetail().setMessage("Task[%s] result is null.".formatted(task.identity()));
                 }
             }
         }catch (Exception e){
             logger.warn("process {} has exception:", task.identity(),e);
-			task.updateDetailStatus(TaskStatus.Fail,e.getMessage());
+			taskContext.getListener().updateTask(task,e);
             manager.handle(taskContext,e);
-            result.setStatus(ResultStatus.Fail);
+//            result.setStatus(ResultStatus.Fail);
         }finally {
-			snapshotListener().updateTask(task);
+			snapshotListener().updateTask(task,null);
 		}
     }
 
-	private <T> List<SparkTaskDesc> loadSparkTasks(SparkContext<T> context){
+	private <T> List<SparkTaskSpec> loadSparkTasks(SparkContext<T> context){
 		if (!StringUtils.hasLength(context.getTaskCode())){
-			//if the taskCode has already been specified,there is no need load again.
-			return loaderDelegate.load(context);
+            if (!context.getSparkCodeSpec().hasSparkCode()){
+                SparkCodeBo sparkCode = resourceService.findBySparkCode(context.getSparkCode(), context.getType());
+                Assert.notNull(sparkCode, "Load SparkCode[%s-%s] can not be null.".formatted(context.getSparkCode(), context.getType()));
+                context.getSparkCodeSpec().setSparkCodeBo(sparkCode);
+            }
+            return context.getSparkTasks();
 		}
 		return taskGenerator.generate(context);
 	}
@@ -129,10 +143,7 @@ public class DefaultTypeController extends AbstractTypeController {
     public void setIntegratorDelegate(IntegratorDelegate integratorDelegate) {
         this.integratorDelegate = integratorDelegate;
     }
-    @Autowired
-    public void setLoaderDelegate(LoaderDelegate loaderDelegate) {
-        this.loaderDelegate = loaderDelegate;
-    }
+
     @Autowired
     public void setTaskFilterDelegate(TaskFilterDelegate taskFilterDelegate) {
         this.taskFilterDelegate = taskFilterDelegate;
@@ -151,4 +162,9 @@ public class DefaultTypeController extends AbstractTypeController {
 	public void setTaskGenerator(SparkTaskGenerator taskGenerator) {
 		this.taskGenerator = taskGenerator;
 	}
+
+    @Autowired
+    public void setResourceService(SparkResourceService resourceService) {
+        this.resourceService = resourceService;
+    }
 }

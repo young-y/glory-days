@@ -8,15 +8,15 @@
 
 package com.glory.magic.core.module.impl.strategy;
 
-import com.glory.magic.core.domain.code.MagicCodeItemBo;
+import com.glory.magic.domain.code.MagicCodeItemBo;
 import com.glory.magic.core.domain.context.MagicContext;
 import com.glory.magic.core.domain.context.RuntimeMetadata;
-import com.glory.magic.core.domain.node.MagicNode;
+import com.glory.magic.domain.node.MagicNode;
 import com.glory.magic.core.domain.node.ResultNode;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
-import com.glory.magic.core.exception.MagicException;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.exception.MagicException;
 import com.glory.magic.core.module.component.strategy.MagicStrategy;
-import com.glory.magic.core.service.resources.MagicResourceService;
+import com.glory.magic.domain.service.MagicResourceService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

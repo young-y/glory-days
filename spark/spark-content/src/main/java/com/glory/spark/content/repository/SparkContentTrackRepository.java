@@ -25,4 +25,5 @@ import java.util.List;
 @Repository
 public interface SparkContentTrackRepository extends JpaRepository<SparkContentTrackEntity,Long>, JpaSpecificationExecutor<SparkContentTrackEntity> {
 	List<SparkContentTrackEntity> findByContentIdAndStatus(Long contentId,Integer status);
+	List<SparkContentTrackEntity> findByContentId(Long contentId);
 }

@@ -100,4 +100,9 @@ public class MagicCodeEntity extends DomainEntityWithDynamicFields {
     public void setItems(List<MagicCodeItemEntity> items) {
         this.items = items;
     }
+
+    @Override
+    public Long getPrimaryId() {
+        return getListId();
+    }
 }

@@ -8,39 +8,31 @@
 
 package com.glory.spark.core;
 
-import com.glory.foundation.basic.context.AppContext;
-import com.glory.foundation.basic.context.GloryThreadContextHolder;
+import com.glory.foundation.basic.context.SpringYamlPropertySourceFactory;
 import com.glory.spark.core.component.controller.TypeController;
 import com.glory.spark.core.component.controller.impl.DefaultTypeController;
-import com.glory.spark.core.component.loader.SparkTaskGenerator;
+import com.glory.spark.core.component.provider.SparkTaskGenerator;
 import com.glory.spark.core.component.provider.SparkTypeGenerator;
-import com.glory.spark.core.domain.SparkTaskDesc;
-import com.glory.spark.core.domain.SparkTypeDesc;
-import com.glory.spark.core.filter.SparkAppContextFilter;
-import com.glory.spark.core.filter.SparkUserContextInitializer;
+import com.glory.spark.core.domain.SparkCodeSpec;
+import com.glory.spark.core.domain.SparkTaskSpec;
 import com.glory.spark.core.launcher.SparkLauncher;
 import com.glory.spark.core.launcher.impl.DefaultSparkLauncher;
+import com.glory.spark.core.service.impl.LocalSparkResourceServiceImpl;
+import com.glory.spark.core.service.impl.LocalStorageContentServiceImpl;
 import com.glory.spark.core.snapshot.listener.DefaultSnapshotListener;
-import com.glory.spark.core.snapshot.listener.NoneSnapshotListener;
 import com.glory.spark.core.snapshot.listener.SnapshotListener;
-import org.springframework.beans.factory.annotation.Value;
+import com.glory.spark.domain.content.service.StorageContentService;
+import com.glory.spark.domain.core.service.SparkResourceService;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.autoconfigure.domain.EntityScan;
-import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
-import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
-import org.springframework.util.StringUtils;
 
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
-import java.util.concurrent.Executor;
 
 /**
 * @date : 2025/11/5
@@ -53,36 +45,37 @@ import java.util.concurrent.Executor;
 @ComponentScan
 @EntityScan
 @EnableJpaRepositories
+@PropertySource(value = "classpath:spark-core.yml",factory = SpringYamlPropertySourceFactory.class)
 public class SparkConfiguration {
 
-    @Value("${spark.executor.max-pool-size:50}")
-    private int maxPoolSize;
-    @Value("${spark.executor.core-pool-size:20}")
-    private int corePoolSize;
-    @Value("${spark.executor.queue-capacity:20}")
-    private int queueCapacity;
+//    @Value("${spark.executor.max-pool-size:50}")
+//    private int maxPoolSize;
+//    @Value("${spark.executor.core-pool-size:20}")
+//    private int corePoolSize;
+//    @Value("${spark.executor.queue-capacity:20}")
+//    private int queueCapacity;
 
-    @Bean("sparkExecutor")
-    @ConditionalOnMissingBean(name = "sparkExecutor")
-    public Executor sparkExecutor(){
-        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
-        executor.setCorePoolSize(corePoolSize);
-        executor.setMaxPoolSize(maxPoolSize);
-        executor.setQueueCapacity(queueCapacity);
-        executor.setThreadNamePrefix("spark-");
-        executor.setTaskDecorator((r)->{
-            Map<String, Object> contextMap = GloryThreadContextHolder.getContextMap();
-            return ()->{
-                try{
-                    GloryThreadContextHolder.setMap(contextMap);
-                    r.run();
-                }finally {
-                    GloryThreadContextHolder.clear();
-                }
-            };
-        });
-        return executor;
-    }
+//    @Bean("sparkExecutor")
+//    @ConditionalOnMissingBean(name = "sparkExecutor")
+//    public Executor sparkExecutor(){
+//        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+//        executor.setCorePoolSize(corePoolSize);
+//        executor.setMaxPoolSize(maxPoolSize);
+//        executor.setQueueCapacity(queueCapacity);
+//        executor.setThreadNamePrefix("spark-");
+//        executor.setTaskDecorator((r)->{
+//            Map<String, Object> contextMap = GloryThreadContextHolder.getContextMap();
+//            return ()->{
+//                try{
+//                    GloryThreadContextHolder.setMap(contextMap);
+//                    r.run();
+//                }finally {
+//                    GloryThreadContextHolder.clear();
+//                }
+//            };
+//        });
+//        return executor;
+//    }
 
     @Bean
     @ConditionalOnMissingBean
@@ -92,17 +85,10 @@ public class SparkConfiguration {
 
     @Bean
     @ConditionalOnMissingBean
-	@Order(999)
+	@Order(9)
     public SnapshotListener snapshotListener(){
         return new DefaultSnapshotListener();
     }
-
-	@Bean
-	@ConditionalOnProperty(name = "spark.snapshot.disabled",havingValue = "true",matchIfMissing = false)
-	@Order(1)
-	public SnapshotListener noneSnapshotListener() {
-		return new NoneSnapshotListener();
-	}
 
 	@Bean
     @Order(9999)
@@ -114,12 +100,9 @@ public class SparkConfiguration {
     @ConditionalOnMissingBean
     public SparkTypeGenerator sparkTypeGenerator(){
         return (context)->{
-            SparkTypeDesc desc = new SparkTypeDesc();
+            SparkCodeSpec desc = new SparkCodeSpec();
             desc.setSparkCode(context.getSparkCode());
-            Optional.ofNullable(context.getType()).ifPresent(desc::setType);
-            if (!StringUtils.hasLength(desc.getType())){
-                desc.setType(context.getSparkCode());
-            }
+            desc.setType(context.getType());
             desc.setContext(context);
             return List.of(desc);
         };
@@ -128,7 +111,7 @@ public class SparkConfiguration {
 	@ConditionalOnMissingBean
 	public SparkTaskGenerator sparkTaskGenerator(){
 		return context -> {
-			SparkTaskDesc desc = new SparkTaskDesc();
+			SparkTaskSpec desc = new SparkTaskSpec();
 			desc.setSparkCode(context.getSparkCode());
 			desc.setType(context.getType());
 			desc.setTaskCode(context.getTaskCode());
@@ -138,29 +121,14 @@ public class SparkConfiguration {
 	}
 
     @Bean
-    @ConditionalOnProperty(name = "spark.app-context.filter.enabled",havingValue = "true",matchIfMissing = true)
-    public FilterRegistrationBean<SparkAppContextFilter> sparkAppContextFilterBean(SparkAppContextFilter defaultSparkAppContextFilter) {
-        FilterRegistrationBean<SparkAppContextFilter> filter = new FilterRegistrationBean<>();
-        filter.setName("sparkAppContextFilter");
-        filter.setFilter(defaultSparkAppContextFilter);
-        filter.setOrder(100);
-        return filter;
+    @ConditionalOnMissingBean
+    public SparkResourceService sparkResourceService(){
+        return new LocalSparkResourceServiceImpl();
     }
-
-	@Bean
-	@ConditionalOnProperty(name = "spark.app-context.filter.enabled",havingValue = "true",matchIfMissing = true)
-	public SparkAppContextFilter defaultSparkAppContextFilter(){
-		return new SparkAppContextFilter();
-	}
 
     @Bean
     @ConditionalOnMissingBean
-    public SparkUserContextInitializer  sparkUserContextInitializer(){
-        return (request)->{
-			AppContext.setUserId(100L);
-			AppContext.setTenantCode("SPARK");
-			AppContext.setTraceId(UUID.randomUUID().toString());
-        };
+    public StorageContentService storageContentService(){
+        return new LocalStorageContentServiceImpl();
     }
-
 }

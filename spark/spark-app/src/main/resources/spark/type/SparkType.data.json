@@ -1,0 +1,20 @@
+[
+  {
+    "listId":1,
+    "name": "Letter",
+    "type": "Letter",
+    "sync": 1
+  },
+  {
+    "listId":2,
+    "name": "SMS",
+    "type": "SMS",
+    "sync": 1
+  },
+  {
+    "listId": 3,
+    "name": "Email",
+    "type": "Email",
+    "sync": 1
+  }
+]

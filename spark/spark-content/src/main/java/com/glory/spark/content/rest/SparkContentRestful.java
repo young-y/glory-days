@@ -11,6 +11,8 @@ package com.glory.spark.content.rest;
 
 import com.glory.spark.content.domain.bo.*;
 import com.glory.spark.content.service.route.SparkContentRouteService;
+import com.glory.spark.domain.content.bo.SparkContentBo;
+import com.glory.spark.domain.content.bo.SparkContentTrackBo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
@@ -39,14 +41,14 @@ public class SparkContentRestful {
 		return routeService.findById(listId);
 	}
 
-	@GetMapping("/findBySparkCode/{sparkCode}/{status}")
-	public List<SparkContentBo> findBySparkCode(@PathVariable("sparkCode") String sparkCode,@PathVariable("status") Integer status) {
-		return routeService.findBySparkCode(sparkCode, status);
+	@GetMapping("/findByCode/{sparkCode}")
+	public List<SparkContentBo> findBySparkCode(@PathVariable("sparkCode") String sparkCode) {
+		return routeService.findBySparkCode(sparkCode);
 	}
 
-	@GetMapping("/findByTaskCode/{taskCode}/{status}")
-	public List<SparkContentBo> findByTaskCode(@PathVariable("taskCode") String taskCode, @PathVariable("status") Integer status) {
-		return routeService.findByTaskCode(taskCode, status);
+	@GetMapping("/findByTask/{taskCode}")
+	public List<SparkContentBo> findByTaskCode(@PathVariable("taskCode") String taskCode) {
+		return routeService.findByTaskCode(taskCode);
 	}
 
 	@PostMapping("/query")
@@ -65,16 +67,15 @@ public class SparkContentRestful {
 		return routeService.findByTrackId(trackId);
 	}
 
-	@GetMapping("/track/find/{contentId}/{status}")
-	public List<SparkContentTrackBo> findByContentId(@PathVariable("contentId") Long contentId,@PathVariable("status") Integer status) {
-		return routeService.findByContentId(contentId, status);
+	@GetMapping("/track/findByContent/{contentId}")
+	public List<SparkContentTrackBo> findByContentId(@PathVariable("contentId") Long contentId) {
+		return routeService.findByContentId(contentId);
 	}
 
 	@PostMapping("/track/query")
-	public SparkContentResponse<SparkContentTrackBo> queryTracks(@RequestBody SparkContentTrackRequest request) {
+	public SparkContentResponse<SparkContentTrackBo> queryTracks(@RequestBody SparkContentRequest request) {
 		return routeService.queryTracks(request);
 	}
-
 
 	@Autowired
 	public void setRouteService(SparkContentRouteService routeService) {

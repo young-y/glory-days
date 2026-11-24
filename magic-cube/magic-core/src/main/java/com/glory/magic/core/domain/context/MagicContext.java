@@ -9,21 +9,20 @@
 package com.glory.magic.core.domain.context;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.glory.foundation.basic.context.AppContext;
+import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.delegate.domain.DelegateContext;
-import com.glory.magic.core.domain.magic.MagicRequest;
-import com.glory.magic.core.domain.node.MagicNode;
+import com.glory.magic.core.domain.node.CacheEventStorage;
 import com.glory.magic.core.domain.node.ResultKey;
 import com.glory.magic.core.domain.node.ResultNode;
 import com.glory.magic.core.domain.node.ResultSet;
-import com.glory.magic.core.domain.plan.MagicPlanBo;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
-import com.glory.magic.core.domain.type.RuleType;
+import com.glory.magic.domain.node.MagicNode;
+import com.glory.magic.domain.plan.MagicPlanBo;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.type.RuleType;
 import jakarta.annotation.Nonnull;
 import org.springframework.util.CollectionUtils;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.function.Consumer;
 
 /**
@@ -41,10 +40,10 @@ public class MagicContext extends DelegateContext  {
     private String tenant;
     private MagicPlanRuleBo defaultRule;
     private String exceptionStrategy;
-
+    private final CacheEventStorage storage = new CacheEventStorage();
 
     public String getPlanCode() {
-        return planCode;
+        return null==plan?planCode: plan.getPlanCode();
     }
 
     public void setPlanCode(String planCode) {
@@ -95,15 +94,8 @@ public class MagicContext extends DelegateContext  {
         this.result = result;
     }
 
-    public <T,R> void initRequest(@Nonnull MagicRequest<T> request){
-        setPlanCode(request.getPlanCode());
-        setProperties(request.getProperties());
-        setTenant(request.getTenant());
-        setDefaultRule(request.getDefaultRule());
-        Optional.ofNullable(request.getExceptionStrategy()).ifPresent(this::setExceptionStrategy);
-    }
     public String getTenant() {
-        return null==tenant? AppContext.getTenantCode():tenant;
+        return null==tenant? ScopedContext.getTenantCode():tenant;
     }
 
     public void setTenant(String tenant) {
@@ -168,24 +160,26 @@ public class MagicContext extends DelegateContext  {
     }
 
     @JsonIgnore
-    public void publishCacheEvent(Consumer<ResultNode> transmit){
-        result.publishCacheEvent(this,transmit);
+    public void publishCacheEvent( Consumer<ResultNode> transmit){
+        storage.publishCacheEvent(this,transmit );
     }
 
     @JsonIgnore
     public void consumeCacheEvent(ResultNode node){
-        result.consumeCacheEvent(node);
+        storage.consumeCacheEvent(node);
+    }
+
+    public MagicContext getPublishCacheEventContext(@Nonnull String cacheEvent,String input){
+        return storage.getPublishCacheEventContext(cacheEvent,input);
+    }
+
+    public List<MagicContext> getPublishCacheEventContexts(@Nonnull String cacheEventKey){
+        return storage.getPublishCacheEventContexts(cacheEventKey);
     }
     @Deprecated
     public static MagicContext create(MagicNode node){
         MagicContext context = new MagicContext();
         context.setNode(node);
-        return context;
-    }
-
-    public static MagicContext create(MagicPlanBo plan){
-        MagicContext context = new MagicContext();
-        context.setPlan(plan);
         return context;
     }
 

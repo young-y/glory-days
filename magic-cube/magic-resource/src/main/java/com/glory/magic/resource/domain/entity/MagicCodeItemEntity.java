@@ -115,4 +115,9 @@ public class MagicCodeItemEntity extends DomainEntityWithDynamicFields {
     public void setDescription(String description) {
         this.description = description;
     }
+
+    @Override
+    public Long getPrimaryId() {
+        return getListId();
+    }
 }

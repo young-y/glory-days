@@ -9,9 +9,9 @@
 package com.glory.spark.core.delegate.filter;
 
 
+import com.glory.foundation.delegate.delegate.AbstractDelegate;
 import com.glory.spark.core.component.filter.type.TypeFilter;
 import com.glory.spark.core.context.SparkContext;
-import com.glory.spark.core.delegate.base.AbstractDelegate;
 import org.springframework.stereotype.Component;
 
 /**

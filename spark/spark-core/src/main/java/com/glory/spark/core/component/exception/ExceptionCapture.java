@@ -9,6 +9,9 @@
 package com.glory.spark.core.component.exception;
 
 
+import com.glory.foundation.delegate.core.TenantDelegateAdapter;
+import com.glory.foundation.delegate.domain.DelegateWrapper;
+import com.glory.spark.core.component.base.SparkTypeSupport;
 import com.glory.spark.core.component.base.TenantSupport;
 import com.glory.spark.core.context.SparkContext;
 import com.glory.spark.core.exception.SparkException;
@@ -24,7 +27,7 @@ import java.util.List;
  *
  */
 
-public interface ExceptionCapture extends TenantSupport {
+public interface ExceptionCapture extends SparkTypeSupport {
 
     void handle(SparkException exception);
 
@@ -32,9 +35,11 @@ public interface ExceptionCapture extends TenantSupport {
         return List.of();
     }
 
-    default boolean match(SparkContext<?> context){
-        return  match(supportTenants(),null)
-                && match(supportStrategies(), context.getExceptionStrategy());
+
+    @Override
+    default boolean accept(SparkContext<?> context) {
+        return SparkTypeSupport.super.accept(context)
+                && accept(DelegateWrapper.create(supportStrategies(),context.getExceptionStrategy()));
     }
 
     @Component

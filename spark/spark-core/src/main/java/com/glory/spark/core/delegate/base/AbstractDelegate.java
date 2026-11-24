@@ -34,7 +34,7 @@ import static com.glory.spark.core.context.SparkConstant.MISS_DEFAULT_ORDER;
  * @descprition :
  *
  */
-
+@Deprecated
 public abstract class AbstractDelegate<S extends Selector>  implements ApplicationContextAware, ApplicationRunner, SparkDelegate<S> {
 
     protected List<S> targets;

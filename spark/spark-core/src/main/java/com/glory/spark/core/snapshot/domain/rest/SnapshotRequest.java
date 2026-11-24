@@ -10,14 +10,15 @@ package com.glory.spark.core.snapshot.domain.rest;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.data.model.domain.page.GloryPageRequest;
 import com.glory.spark.core.domain.type.RetryStrategy;
 import com.glory.spark.core.domain.type.SourceFrom;
 import com.glory.spark.core.domain.type.TaskStatus;
-import jakarta.persistence.Convert;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.util.CollectionUtils;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -33,12 +34,9 @@ public class SnapshotRequest extends GloryPageRequest {
 	private Long snapshotId;
 	private String sparkCode;
 	private String appName;
-	@Convert(converter = TaskStatus.TaskStatusConverter.class)
 	private TaskStatus status;
 	private List<Integer> statuses;
-	@Convert(converter = SourceFrom.SourceFromConverter.class)
 	private SourceFrom source;
-	@Convert(converter = RetryStrategy.RetryStrategyConverter.class)
 	private RetryStrategy strategy;
 	private String serialId;
 	private String tenant;
@@ -47,6 +45,7 @@ public class SnapshotRequest extends GloryPageRequest {
 	private Long detailId;
 	private LocalDateTime startTime;
 	private LocalDateTime endTime;
+	private boolean full;
 
 	public SnapshotRequest() {
 	}
@@ -116,7 +115,7 @@ public class SnapshotRequest extends GloryPageRequest {
 	}
 
 	public String getTenant() {
-		return tenant;
+		return StringUtils.hasLength(tenant)?tenant: ScopedContext.getTenantCode();
 	}
 
 	public void setTenant(String tenant) {
@@ -161,6 +160,19 @@ public class SnapshotRequest extends GloryPageRequest {
 
 	public void setEndTime(LocalDateTime endTime) {
 		this.endTime = endTime;
+	}
+
+	public boolean isFull() {
+		return full;
+	}
+
+	public void setFull(boolean full) {
+		this.full = full;
+	}
+
+	@JsonIgnore
+	public boolean hasSnapshotCondition(){
+		return StringUtils.hasLength(sparkCode) || StringUtils.hasLength(appName) || startTime != null || endTime != null;
 	}
 
 	@JsonIgnore

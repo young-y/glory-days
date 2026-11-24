@@ -61,7 +61,7 @@ public class DesensitizeRestful {
         object.setCarMap1(collect);
         Map<String,String> collect1 = collect.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().getName()));
         object.setCarMap2(collect1);
-        object.setEmail("123456@qq.com");
+        object.setEmail("123456qq.com");
         object.setPhone("12345678901");
         return object;
     }

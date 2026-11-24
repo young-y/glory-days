@@ -78,7 +78,8 @@ public class WithTypeObject {
 	}
 
 	private boolean validate(@Nonnull Class<?> clazz) {
-		return whiteList.contains(clazz)||clazz.getAnnotation(WithTypeSupport.class)!=null;
+		boolean conSub = Map.class.isAssignableFrom(clazz) || Collection.class.isAssignableFrom(clazz);
+		return conSub||whiteList.contains(clazz)||clazz.getAnnotation(WithTypeSupport.class)!=null;
 	}
 
 	@SuppressWarnings("unchecked")

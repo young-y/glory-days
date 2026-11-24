@@ -33,6 +33,7 @@ import java.util.List;
  * @descprition :
  *	This is an abstract class that provides some basic function for the Request class.
  */
+@Deprecated(since = "springBoot4.2")
 public abstract class AbstractClientService implements ClientService {
 
 	protected Logger logger = LoggerFactory.getLogger(getClass());

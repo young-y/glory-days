@@ -8,11 +8,7 @@
 
 package com.glory.magic.core.domain.magic;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.foundation.basic.domain.GloryResponse;
-import com.glory.magic.core.helper.MagicHelper;
-import jakarta.annotation.Nonnull;
-import org.springframework.util.CollectionUtils;
 
 import java.util.Map;
 
@@ -34,13 +30,13 @@ public class MagicResponse<R> extends GloryResponse<R> {
         this.planCode = planCode;
     }
 
-    @JsonIgnore
-    public R getSpecifiedTypeResult(@Nonnull Class<R> resultType){
-        if (!CollectionUtils.isEmpty(resultMapData)){
-            return MagicHelper.mapToObj(resultMapData, resultType);
-        }
-        return null;
-    }
+//    @JsonIgnore
+//    public R getSpecifiedTypeResult(@Nonnull Class<R> resultType){
+//        if (!CollectionUtils.isEmpty(resultMapData)){
+//            return MagicHelper.mapToObj(resultMapData, resultType);
+//        }
+//        return null;
+//    }
 
     public Map<String, Object> getResultMapData() {
         return resultMapData;

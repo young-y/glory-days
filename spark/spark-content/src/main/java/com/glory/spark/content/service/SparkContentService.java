@@ -10,6 +10,8 @@ package com.glory.spark.content.service;
 
 
 import com.glory.spark.content.domain.bo.*;
+import com.glory.spark.domain.content.bo.SparkContentBo;
+import com.glory.spark.domain.content.bo.SparkContentTrackBo;
 
 import java.util.List;
 
@@ -26,9 +28,9 @@ public interface SparkContentService {
 
 	SparkContentBo findById(Long listId);
 
-	List<SparkContentBo> findBySparkCode(String sparkCode,Integer status);
+	List<SparkContentBo> findBySparkCode(String sparkCode);
 
-	List<SparkContentBo> findByTaskCode(String taskCode,Integer status);
+	List<SparkContentBo> findByTaskCode(String taskCode);
 
 	SparkContentResponse<SparkContentBo> queryContents(SparkContentRequest request);
 
@@ -36,8 +38,8 @@ public interface SparkContentService {
 
 	SparkContentTrackBo findByTrackId(Long trackId);
 
-	List<SparkContentTrackBo> findByContentId(Long contentId,Integer status);
+	List<SparkContentTrackBo> findByContentId(Long contentId);
 
-	SparkContentResponse<SparkContentTrackBo> queryTracks(SparkContentTrackRequest request);
+	SparkContentResponse<SparkContentTrackBo> queryTracks(SparkContentRequest request);
 
 }

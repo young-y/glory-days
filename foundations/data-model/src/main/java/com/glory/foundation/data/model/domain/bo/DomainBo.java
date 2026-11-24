@@ -34,12 +34,12 @@ public abstract class DomainBo implements Serializable, PropertiesSyncAware, Pri
     private LocalDateTime modifiedTime;
 	@JsonIgnore
 	protected final transient Set<String> ignoredProperties = new HashSet<>(8);
-	{
-		ignoredProperties.add("createBy");
-		ignoredProperties.add("modifiedBy");
-		ignoredProperties.add("createTime");
-		ignoredProperties.add("modifiedTime");
-	}
+//	{
+//		ignoredProperties.add("createBy");
+//		ignoredProperties.add("modifiedBy");
+//		ignoredProperties.add("createTime");
+//		ignoredProperties.add("modifiedTime");
+//	}
 
     public long getCreateBy() {
         return createBy;

@@ -17,6 +17,7 @@ import com.glory.foundation.client.service.wrapper.HttpRequestWrapper;
  * @descprition :
  * enrich operation for specific {@link HttpRequestWrapper},eg:authorization and specific http header
  */
+@Deprecated(since = "springBoot4.2")
 @FunctionalInterface
 public interface HttpRequestEnricher {
 

@@ -8,7 +8,9 @@
 
 package com.glory.magic.core.module.component.engine;
 
-import com.glory.magic.core.domain.context.MagicContext;
+import com.glory.foundation.basic.context.BaseContext;
+import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.domain.CompletableFutureWithScopedAdapter;
 import com.glory.magic.core.domain.magic.MagicRequest;
 import com.glory.magic.core.domain.magic.MagicResponse;
 import jakarta.annotation.Nonnull;
@@ -22,7 +24,7 @@ import java.util.concurrent.Executor;
  * @date 2026/9/15
  * @description: TODO
  */
-public interface MagicEngine {
+public interface MagicEngine extends CompletableFutureWithScopedAdapter {
 
     <T,R>MagicResponse<R> execute(@Nonnull MagicRequest<T> request);
 
@@ -30,8 +32,11 @@ public interface MagicEngine {
         return execute(MagicRequest.create(planCode,data));
     }
 
+    @SuppressWarnings("preview")
     default <T,R>void executeAsync(@Nonnull MagicRequest<T> request,MagicCallback<MagicResponse<R>> callback){
-        CompletableFuture<MagicResponse<R>> future = CompletableFuture.supplyAsync(() -> execute(request), getExecutor());
+        BaseContext baseContext = ScopedContext.APP_BASE.get();
+        CompletableFuture<MagicResponse<R>> future = supplyAsyncWithCall(ScopedContext.APP_BASE, baseContext
+                ,()-> execute(request), getExecutor());
         Optional.ofNullable(callback).ifPresent(c -> future.thenAccept(c::callback));
     }
 

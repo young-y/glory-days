@@ -60,8 +60,12 @@ public class SnapshotDetailEntity extends DomainEntityWithDynamicFields {
 	@Column(name = "RETRY_INDEX")
 	private int retryIndex = 0;
 	@Column(name = "LAST_RETRY_TIME")
-	@Temporal(TemporalType.TIMESTAMP)
+//	@Temporal(TemporalType.TIMESTAMP)
 	private LocalDateTime lastRetryTime;
+	@ManyToOne
+	@JoinColumn(name = "SNAPSHOT_ID")
+	@Transient
+	private SnapshotEntity snapshot;
 
 	public Long getDetailId() {
 		return detailId;
@@ -183,4 +187,16 @@ public class SnapshotDetailEntity extends DomainEntityWithDynamicFields {
 		this.lastRetryTime = lastRetryTime;
 	}
 
+	public SnapshotEntity getSnapshot() {
+		return snapshot;
+	}
+
+	public void setSnapshot(SnapshotEntity snapshot) {
+		this.snapshot = snapshot;
+	}
+
+	@Override
+	public Long getPrimaryId() {
+		return getDetailId();
+	}
 }

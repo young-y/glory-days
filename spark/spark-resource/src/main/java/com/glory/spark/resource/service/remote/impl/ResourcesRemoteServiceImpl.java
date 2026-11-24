@@ -9,14 +9,20 @@
 package com.glory.spark.resource.service.remote.impl;
 
 
-import com.glory.foundation.client.service.impl.AbstractClientService;
-import com.glory.foundation.client.service.wrapper.HttpRequestWrapper;
-import com.glory.foundation.client.service.wrapper.UrlWrapper;
-import com.glory.spark.resource.domain.bo.*;
+import com.glory.foundation.client.restclient.domain.HttpRequestSpec;
+import com.glory.foundation.client.restclient.domain.HttpURISpec;
+import com.glory.foundation.client.restclient.service.AbstractRestClientService;
+import com.glory.spark.domain.core.bo.SparkCodeBo;
+import com.glory.spark.domain.core.bo.SparkTypeBo;
+import com.glory.spark.domain.core.bo.TaskCodeBo;
+import com.glory.spark.resource.domain.bo.ResourceRequest;
+import com.glory.spark.resource.domain.bo.ResourceResponse;
 import com.glory.spark.resource.helper.ResourceHelper;
 import com.glory.spark.resource.service.remote.ResourcesRemoteService;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -28,290 +34,303 @@ import java.util.List;
  *
  */
 @Service
-public class ResourcesRemoteServiceImpl extends AbstractClientService implements ResourcesRemoteService {
+public class ResourcesRemoteServiceImpl extends AbstractRestClientService implements ResourcesRemoteService {
 	private static  final String SPARK_HTTP_HOST = "spark.http.host.";
 	private ResourceHelper helper;
 	// sparkCode
-	@Value("${spark.http.resource.save.spark-code:/resources/sparkCode/save}")
-	private String saveSparkCodeDefinition;
-	@Value("${spark.http.resource.update.spark-code:/resources/sparkCode/update}")
-	private String updateSparkCodeDefinition;
-	@Value("${spark.http.resource.delete.spark-code:/resources/sparkCode/delete/{listId}/{relation}}")
-	private String deleteSparkCodeDefinition;
+	@Value("${spark.http.resource.code.save}")
+	private String saveSparkCode;
+	@Value("${spark.http.resource.code.delete}")
+	private String deleteSparkCode;
+	@Value("${spark.http.resource.code.findById}")
+	private String findCodeById;
+	@Value("${spark.http.resource.code.findByCode}")
+	private String findCodeByCode;
+	@Value("${spark.http.resource.code.findByType}")
+	private String findCodeByType;
+	@Value("${spark.http.resource.code.findCode}")
+	private String findCode;
+	@Value("${spark.http.resource.code.query}")
+	private String codeQuery;
 	// query
-	@Value("${spark.http.resource.find.spark-types:/resources/sparkTypes/find}")
+	@Value("${spark.http.resource.find.types}")
 	private String findSparkTypes;
-	@Value("${spark.http.resource.find.task-codes:/resources/taskCodes/find}")
+	@Value("${spark.http.resource.find.codes")
 	private String findTaskCodes;
-	@Value("${spark.http.resource.find.task-codes:/resources/sparkCodes/find}")
+	@Value("${spark.http.resource.find.codes}")
 	private String findSparkTasks;
 	//sparkType
-	@Value("${spark.http.resource.save.spark-type:/resources/sparkType/save}")
-	private String saveSparkTypeDefinition;
-	@Value("${spark.http.resource.update.spark-type:/resources/sparkType/update}")
-	private String updateSparkTypeDefinition;
-	@Value("${spark.http.resource.delete.spark-type:/resources/sparkType/delete/{listId}/{relation}}")
-	private String deleteSparkTypeDefinition;
+	@Value("${spark.http.resource.type.save}")
+	private String saveSparkType;
+	@Value("${spark.http.resource.type.delete}")
+	private String deleteSparkType;
+	@Value("${spark.http.resource.type.query}")
+	private String typeQuery;
+	@Value("${spark.http.resource.type.findByType}")
+	private String findTypeByType;
+	@Value("${spark.http.resource.type.findById}")
+	private String findTypeById;
 	//taskCode
-	@Value("${spark.http.resource.save.task-code:/resources/taskCode/save}")
-	private String saveTaskCodeDefinition;
-	@Value("${spark.http.resource.update.task-code:/resources/taskCode/update}")
-	private String updateTaskCodeDefinition;
-	@Value("${spark.http.resource.delete.task-code:/resources/taskCode/delete/{listId}/{relation}}")
-	private String deleteTaskCodeDefinition;
-	// spark relation
-	@Value("${spark.http.resource.save.spark-relation:/resources/sparkRelation/save}")
-	private String saveSparkRelation;
-	@Value("${spark.http.resource.delete.spark-relation:/resources/sparkRelation/delete/{listId}}")
-	private String deleteSparkRelation;
-	// task relation
-	@Value("${spark.http.resource.save.task-relation:/resources/taskRelation/save}")
-	private String saveTaskRelation;
-	@Value("${spark.http.resource.delete.task-relation:/resources/taskRelation/delete/{listId}}")
-	private String deleteTaskRelation;
+	@Value("${spark.http.resource.task.save}")
+	private String saveTaskCode;
+	@Value("${spark.http.resource.task.delete}")
+	private String deleteTaskCode;
+	@Value("${spark.http.resource.task.findById}")
+	private String findTaskById;
+	@Value("${spark.http.resource.task.findByCode}")
+	private String findTaskByCode;
+	@Value("${spark.http.resource.task.findByType}")
+	private String findTaskByType;
+	@Value("${spark.http.resource.task.findCode}")
+	private String findTaskCode;
+	@Value("${spark.http.resource.task.query}")
+	private String taskQuery;
+
 	/**
-	 * @param sparkCodeDefinitionBo
+	 * @param sparkCodeBo
 	 * @return
 	 */
 	@Override
-	public SparkCodeDefinitionBo saveSparkCodeDefinition(SparkCodeDefinitionBo sparkCodeDefinitionBo) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(saveSparkCodeDefinition);
-		HttpRequestWrapper<SparkCodeDefinitionBo, SparkCodeDefinitionBo> wrapper =
-				HttpRequestWrapper.create(sparkCodeDefinitionBo,SparkCodeDefinitionBo.class)
-						.setUrlWrapper(urlWrapper);
-		return post(wrapper);
+	public SparkCodeBo saveSparkCode(@NonNull SparkCodeBo sparkCodeBo) {
+		HttpRequestSpec<SparkCodeBo> requestSpec = HttpRequestSpec.Builder.POST()
+				.request(sparkCodeBo)
+				.httpUri(HttpURISpec.Builder.http()
+						.environment(environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(saveSparkCode)
+						.build())
+				.build(SparkCodeBo.class);
+		return exchange(requestSpec);
+	}
+
+	@Override
+	public SparkCodeBo findSparkCode(@NonNull Long listId) {
+		HttpRequestSpec<SparkCodeBo> requestSpec = HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment(environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findCodeById)
+						.uriVariable("listId", listId)
+						.build())
+				.build(SparkCodeBo.class);
+		return exchange(requestSpec);
+	}
+
+	@Override
+	public SparkCodeBo findSparkCode(@NonNull String code, @NonNull String type) {
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findCode)
+						.uriVariable("code", code)
+						.uriVariable("type", type)
+						.build())
+				.build(SparkCodeBo.class));
+	}
+
+	@Override
+	public List<SparkCodeBo> findSparkCodesByType(@NonNull Long typeId) {
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment(environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findCodeByType)
+						.uriVariable("typeId", typeId)
+						.build())
+				.build(new ParameterizedTypeReference<List<SparkCodeBo>>(){}));
+	}
+
+	@Override
+	public List<SparkCodeBo> findSparkCodesByCode(@NonNull String code) {
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findCodeByCode)
+						.uriVariable("code", code)
+						.build())
+				.build(new ParameterizedTypeReference<List<SparkCodeBo>>(){}));
+	}
+
+	@Override
+	public ResourceResponse<SparkCodeBo> querySparkCodes(@NonNull ResourceRequest request) {
+		return exchange(HttpRequestSpec.Builder.POST()
+				.request( request)
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(codeQuery)
+						.build())
+				.build(new ParameterizedTypeReference<ResourceResponse<SparkCodeBo>>(){}));
+	}
+
+	@Override
+	public ResourceResponse<SparkCodeBo> deleteSparkCode(@NonNull Long listId, boolean physics) {
+		return exchange(HttpRequestSpec.Builder.POST()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(deleteSparkCode)
+						.uriVariable("listId", listId)
+						.uriVariable("physics", physics)
+						.build())
+				.build(new ParameterizedTypeReference<ResourceResponse<SparkCodeBo>>() {}));
 	}
 
 	/**
-	 * @param sparkCodeDefinitionBo
+	 * @param sparkTypeBo
 	 * @return
 	 */
 	@Override
-	public SparkCodeDefinitionBo updateSparkCodeDefinition(SparkCodeDefinitionBo sparkCodeDefinitionBo) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(updateSparkCodeDefinition);
-		HttpRequestWrapper<SparkCodeDefinitionBo, SparkCodeDefinitionBo> wrapper =
-				HttpRequestWrapper.create(sparkCodeDefinitionBo,SparkCodeDefinitionBo.class)
-						.setUrlWrapper(urlWrapper);
-		return post(wrapper);
+	public SparkTypeBo saveSparkType(@NonNull SparkTypeBo sparkTypeBo) {
+		return exchange(HttpRequestSpec.Builder.POST()
+				.request(sparkTypeBo)
+				.httpUri(HttpURISpec.Builder.http()
+						.environment(environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(saveSparkType)
+						.build())
+				.build(SparkTypeBo.class));
+	}
+
+	@Override
+	public SparkTypeBo findSparkType(@NonNull Long listId) {
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findTypeById)
+						.uriVariable("listId", listId)
+						.build())
+				.build(SparkTypeBo.class));
+	}
+
+	@Override
+	public SparkTypeBo findSparkType(@NonNull String type) {
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findTypeByType)
+						.uriVariable("type", type)
+//						.uriVariable("tenant", tenant)
+						.build())
+				.build(SparkTypeBo.class));
+	}
+
+	@Override
+	public ResourceResponse<SparkTypeBo> querySparkTypes(@NonNull ResourceRequest request) {
+		return exchange(HttpRequestSpec.Builder.POST()
+				.request( request)
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(typeQuery)
+						.build())
+				.build(new ParameterizedTypeReference<ResourceResponse<SparkTypeBo>>(){}));
+	}
+
+	@Override
+	public ResourceResponse<SparkTypeBo> deleteSparkType(@NonNull Long listId, boolean physics) {
+		return exchange(HttpRequestSpec.Builder.POST()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment(environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(deleteSparkType)
+						.uriVariable("listId", listId)
+						.uriVariable("physics", physics)
+						.build())
+				.build(new ParameterizedTypeReference<ResourceResponse<SparkTypeBo>>() {}));
 	}
 
 	/**
-	 * @param listId
+	 * @param taskCodeBo
 	 * @return
 	 */
 	@Override
-	public void deleteSparkCodeDefinition(Long listId,boolean deleteRelation) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(deleteSparkCodeDefinition)
-				.addUriVariable("listId", listId)
-				.addUriVariable("relation", deleteRelation);
-		HttpRequestWrapper<Void, Object> wrapper =
-				HttpRequestWrapper.create(null,Void.class)
-						.setUrlWrapper(urlWrapper);
-		 post(wrapper);
-	}
-
-	/**
-	 * @param sparkTypeDefinitionBo
-	 * @return
-	 */
-	@Override
-	public SparkTypeDefinitionBo saveSparkTypeDefinition(SparkTypeDefinitionBo sparkTypeDefinitionBo) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(saveSparkTypeDefinition);
-		HttpRequestWrapper<SparkTypeDefinitionBo, SparkTypeDefinitionBo> wrapper =
-				HttpRequestWrapper.create(sparkTypeDefinitionBo,SparkTypeDefinitionBo.class)
-				.setUrlWrapper(urlWrapper);
-		return post(wrapper);
-	}
-
-	/**
-	 * @param sparkTypeDefinitionBo
-	 * @return
-	 */
-	@Override
-	public SparkTypeDefinitionBo updateSparkTypeDefinition(SparkTypeDefinitionBo sparkTypeDefinitionBo) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(updateSparkTypeDefinition);
-		HttpRequestWrapper<SparkTypeDefinitionBo, SparkTypeDefinitionBo> wrapper =
-				HttpRequestWrapper.create(sparkTypeDefinitionBo,SparkTypeDefinitionBo.class)
-				.setUrlWrapper(urlWrapper);
-		return post( wrapper);
-	}
-
-	/**
-	 * @param listId
-	 * @return
-	 */
-	@Override
-	public void deleteSparkTypeDefinition(Long listId, boolean deleteRelation) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(deleteSparkTypeDefinition)
-				.addUriVariable("listId", listId)
-				.addUriVariable("relation", deleteRelation);
-		HttpRequestWrapper<Void, Object> wrapper =
-				HttpRequestWrapper.create(null,Void.class)
-				.setUrlWrapper(urlWrapper);
-		 post( wrapper);
-	}
-
-	/**
-	 * @param taskCodeDefinitionBo
-	 * @return
-	 */
-	@Override
-	public TaskCodeDefinitionBo saveTaskCodeDefinition(TaskCodeDefinitionBo taskCodeDefinitionBo) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(saveTaskCodeDefinition);
-		HttpRequestWrapper<TaskCodeDefinitionBo, TaskCodeDefinitionBo> wrapper =
-				HttpRequestWrapper.create(taskCodeDefinitionBo,TaskCodeDefinitionBo.class)
-				.setUrlWrapper(urlWrapper);
-		return post( wrapper);
-	}
-
-	/**
-	 * @param taskCodeDefinitionBo
-	 * @return
-	 */
-	@Override
-	public TaskCodeDefinitionBo updateTaskCodeDefinition(TaskCodeDefinitionBo taskCodeDefinitionBo) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(updateTaskCodeDefinition);
-		HttpRequestWrapper<TaskCodeDefinitionBo, TaskCodeDefinitionBo> wrapper =
-				HttpRequestWrapper.create(taskCodeDefinitionBo,TaskCodeDefinitionBo.class)
-				.setUrlWrapper(urlWrapper);
-		return post( wrapper);
-	}
-
-	/**
-	 * @param listId
-	 * @return
-	 */
-	@Override
-	public void deleteTaskCodeDefinition(Long listId, boolean deleteTaskRelation) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(deleteTaskCodeDefinition)
-				.addUriVariable("listId", listId)
-				.addUriVariable("relation", deleteTaskRelation);
-		HttpRequestWrapper<Void, Object> wrapper =
-				HttpRequestWrapper.create(null,Void.class)
-				.setUrlWrapper(urlWrapper);
-		 post(wrapper);
-	}
-
-	/**
-	 * @param sparkRelationBo
-	 * @return
-	 */
-	@Override
-	public SparkRelationBo saveSparkRelation(SparkRelationBo sparkRelationBo) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(saveSparkRelation);
-		HttpRequestWrapper<SparkRelationBo, SparkRelationBo> wrapper =
-				HttpRequestWrapper.create(sparkRelationBo,SparkRelationBo.class)
-				.setUrlWrapper(urlWrapper);
-		return post(wrapper);
-	}
-
-
-	/**
-	 * @param listId
-	 * @return
-	 */
-	@Override
-	public void deleteSparkRelation(Long listId) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(deleteSparkRelation)
-				.addUriVariable("listId", listId);
-		HttpRequestWrapper<Void, Object> wrapper =
-				HttpRequestWrapper.create(null,Void.class)
-				.setUrlWrapper(urlWrapper);
-		 post(wrapper);
-	}
-
-	/**
-	 * @param sparkTaskRelationBo
-	 * @return
-	 */
-	@Override
-	public SparkTaskRelationBo saveSparkTaskRelation(SparkTaskRelationBo sparkTaskRelationBo) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(saveTaskRelation);
-		HttpRequestWrapper<SparkTaskRelationBo, SparkTaskRelationBo> wrapper =
-				HttpRequestWrapper.create(sparkTaskRelationBo,SparkTaskRelationBo.class)
-				.setUrlWrapper(urlWrapper);
-		return post( wrapper);
-	}
-
-	/**
-	 * @param listId
-	 * @return
-	 */
-	@Override
-	public void deleteSparkTaskRelation(Long listId) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(deleteTaskRelation)
-				.addUriVariable("listId", listId);
-		HttpRequestWrapper<Void, Object> wrapper =
-				HttpRequestWrapper.create(null,Void.class)
-				.setUrlWrapper(urlWrapper);
-		 post( wrapper);
-	}
-
-	/**
-	 * @param request
-	 * @return
-	 */
-	@Override
-	public List<SparkTypeDescBo> findSparkTypes(ResourceRequest request) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(findSparkTypes);
-		HttpRequestWrapper<List, ResourceRequest> wrapper =
-				HttpRequestWrapper.create(request,List.class)
-				.setUrlWrapper(urlWrapper);
-		return post( wrapper);
-	}
-
-	/**
-	 * @param request
-	 * @return
-	 */
-	@Override
-	public List<SparkTaskDescBo> findTaskCodes(ResourceRequest request) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(findTaskCodes);
-		HttpRequestWrapper<List, ResourceRequest> wrapper =
-				HttpRequestWrapper.create(request,List.class)
-				.setUrlWrapper(urlWrapper);
-		return post( wrapper);
+	public TaskCodeBo saveTaskCode(@NonNull TaskCodeBo taskCodeBo) {
+		return exchange(HttpRequestSpec.Builder.POST()
+				.request(taskCodeBo)
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(saveTaskCode)
+						.build())
+				.build(TaskCodeBo.class));
 	}
 
 	@Override
-	public List<SparkTaskDescBo> findSparkTasks(ResourceRequest request) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getResourceAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(findSparkTasks);
-		HttpRequestWrapper<List, ResourceRequest> wrapper =
-				HttpRequestWrapper.create(request,List.class)
-						.setUrlWrapper(urlWrapper);
-		return post( wrapper);
+	public TaskCodeBo findTaskCode(@NonNull Long listId) {
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findTaskById)
+						.uriVariable("listId", listId)
+						.build())
+				.build(TaskCodeBo.class));
+	}
+
+
+	@Override
+	public List<TaskCodeBo> findTaskCodeByCode(@NonNull Long codeId) {
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findTaskByCode)
+						.uriVariable("codeId", codeId)
+						.build())
+				.build(new ParameterizedTypeReference<List<TaskCodeBo>>(){}));
+	}
+
+	@Override
+	public List<TaskCodeBo> findTaskCodeByType(@NonNull Long typeId) {
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findTaskByType)
+						.uriVariable("typeId", typeId)
+						.build())
+				.build(new ParameterizedTypeReference<List<TaskCodeBo>>(){}));
+	}
+
+	@Override
+	public ResourceResponse<TaskCodeBo> queryTaskCodes(@NonNull ResourceRequest request) {
+		return exchange(HttpRequestSpec.Builder.POST()
+				.request( request)
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(taskQuery)
+						.build())
+				.build(new ParameterizedTypeReference<ResourceResponse<TaskCodeBo>>(){}));
+	}
+
+	@Override
+	public ResourceResponse<TaskCodeBo> deleteTaskCode(@NonNull Long listId, boolean physics) {
+		return exchange(HttpRequestSpec.Builder.POST()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(deleteTaskCode)
+						.uriVariable("listId", listId)
+						.uriVariable("physics", physics)
+						.build())
+				.build(new ParameterizedTypeReference<ResourceResponse<TaskCodeBo>>() {}));
+	}
+
+	@Override
+	public List<TaskCodeBo> findTaskCodeByCode(@NonNull String code) {
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findTaskCode)
+						.build())
+				.build(new ParameterizedTypeReference<List<TaskCodeBo>>(){}));
 	}
 
 	@Autowired

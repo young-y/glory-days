@@ -9,7 +9,8 @@
 package com.glory.spark.core.helper;
 
 
-import jakarta.annotation.Nonnull;
+import com.glory.foundation.client.router.ServiceRouter;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
@@ -25,8 +26,8 @@ import java.util.UUID;
  *
  */
 
-@Component
-public class SparkHelper {
+@Component("sparkHelper")
+public class SparkHelper implements ServiceRouter {
     @Value("${spring.application.name}")
     private String appName;//current app name
     @Value("${server.servlet.context-path:}")
@@ -44,9 +45,9 @@ public class SparkHelper {
     private boolean validateCompensate;
 	@Autowired
 	private Environment environment;
-    public String getAppName() {
-        return appName;
-    }
+//    public String getAppName() {
+//        return appName;
+//    }
 
     public String getContextPath() {
         return contextPath;
@@ -73,14 +74,10 @@ public class SparkHelper {
 		return contentAppName;
 	}
 
-	/**
-	 *
-	 * @param appName
-	 * @return
-	 */
-	public boolean isCurrentApp(@Nonnull String appName){
-		return appName.equalsIgnoreCase(getAppName());
-	}
+
+//	public boolean isCurrentApp(@Nonnull String appName){
+//		return appName.equalsIgnoreCase(getAppName());
+//	}
 
     public boolean isValidateCompensate() {
         return validateCompensate;
@@ -88,5 +85,30 @@ public class SparkHelper {
 
     public String nextSerialId(){
         return UUID.randomUUID().toString();
+    }
+
+    @Override
+    public boolean isRemoter() {
+        return appName.equalsIgnoreCase(masterAppName);
+    }
+
+    @Override
+    public boolean isCurrentApp(@NonNull String routeAppName) {
+        return appName.equalsIgnoreCase(routeAppName);
+    }
+
+    @Override
+    public String targetAppName() {
+        if (deployMaster){//the master app name can't empty when deploy is master mode
+            Assert.hasLength(masterAppName,"At master mode,the masterAppName can't empty.");
+        }else {
+            return appName;//when distributed, the master is current app
+        }
+        return masterAppName;
+    }
+
+    @Override
+    public String appName() {
+        return appName;
     }
 }

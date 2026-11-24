@@ -1,0 +1,14 @@
+
+spark:
+  http:
+    content:
+      save: /content/save
+      find: /content/find/{listId}
+      findByCode: /content/findByCode/{sparkCode}
+      findByTask: /content/findByTask/{taskCode}
+      query: /content/query
+    track:
+      save: /content/track/save
+      find: /content/track/find/{listId}
+      query: /content/track/query
+      findByContent: /content/track/findByContent/{contentId}

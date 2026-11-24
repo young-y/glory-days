@@ -10,9 +10,10 @@ package com.glory.magic.resource.rest;
 
 import com.glory.foundation.basic.domain.GloryResponse;
 import com.glory.foundation.basic.formater.FormatHelper;
-import com.glory.magic.core.domain.plan.MagicPlanBo;
-import com.glory.magic.core.domain.plan.MagicPlanFilterBo;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.plan.MagicPlanBo;
+import com.glory.magic.domain.plan.MagicPlanFilterBo;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.type.RuleType;
 import com.glory.magic.resource.domain.bo.MagicQueryRequest;
 import com.glory.magic.resource.domain.bo.MagicQueryResponse;
 import com.glory.magic.resource.service.MagicPlanService;
@@ -100,7 +101,7 @@ public class MagicPlanRestful {
      * planId:planId
      * planCode:planCode
      * strategy: rule  strategy
-     * ruleType: {@link com.glory.magic.core.domain.type.RuleType} 0:normal or 1:dynamic
+     * ruleType: {@link RuleType} 0:normal or 1:dynamic
      * enabled: 0 disabled or 1 enabled
      * tenant: tenantCode
      */

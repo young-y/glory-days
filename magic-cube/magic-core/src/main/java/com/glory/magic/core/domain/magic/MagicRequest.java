@@ -8,9 +8,11 @@
 
 package com.glory.magic.core.domain.magic;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.foundation.basic.domain.GloryRequest;
-import com.glory.magic.core.domain.plan.MagicPlanBo;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.plan.MagicPlanBo;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.snapshot.MagicSnapshotBo;
 
 /**
  * @author YY
@@ -24,6 +26,8 @@ public class MagicRequest <T> extends GloryRequest<T> {
     private boolean withDefaultRule= false;
     private String exceptionStrategy;
     private String keyNameStrategy;
+    @JsonIgnore
+    private transient MagicSnapshotBo snapshot;
 
     public String getPlanCode() {
         return planCode;
@@ -80,6 +84,14 @@ public class MagicRequest <T> extends GloryRequest<T> {
 
     public void setKeyNameStrategy(String keyNameStrategy) {
         this.keyNameStrategy = keyNameStrategy;
+    }
+
+    public MagicSnapshotBo getSnapshot() {
+        return snapshot;
+    }
+
+    public void setSnapshot(MagicSnapshotBo snapshot) {
+        this.snapshot = snapshot;
     }
 
     public static <T> MagicRequest<T> create(String planCode, T data){

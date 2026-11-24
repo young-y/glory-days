@@ -8,9 +8,8 @@
 
 package com.glory.magic.resource.service;
 
-import com.glory.foundation.basic.domain.GloryResponse;
-import com.glory.magic.core.domain.code.MagicCodeBo;
-import com.glory.magic.core.domain.code.MagicCodeItemBo;
+import com.glory.magic.domain.code.MagicCodeBo;
+import com.glory.magic.domain.code.MagicCodeItemBo;
 import com.glory.magic.resource.domain.bo.MagicQueryRequest;
 import com.glory.magic.resource.domain.bo.MagicQueryResponse;
 import jakarta.annotation.Nonnull;

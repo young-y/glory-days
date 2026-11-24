@@ -9,7 +9,6 @@
 package com.glory.magic.app.function;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.text.WordUtils;
 
 import java.util.HashMap;
 import java.util.List;
@@ -24,8 +23,6 @@ import java.util.regex.Pattern;
  */
 public class StringTest {
     public static void main(String[] args) {
-        System.out.println(WordUtils.capitalize("helLo world"));
-        System.out.println(WordUtils.capitalizeFully("helLo world"));
         System.out.println(StringUtils.capitalize("helLo world"));
 //        System.out.println(StringUtils.to("helLo world"));
         String str = "members-\\d+#${name}-\\d+#\\w+";

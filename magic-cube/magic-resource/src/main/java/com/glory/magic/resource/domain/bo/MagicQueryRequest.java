@@ -9,10 +9,10 @@
 package com.glory.magic.resource.domain.bo;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.glory.foundation.basic.context.AppContext;
+import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.basic.domain.BooleanEnum;
 import com.glory.foundation.data.model.domain.page.GloryPageRequest;
-import com.glory.magic.core.domain.type.RuleType;
+import com.glory.magic.domain.type.RuleType;
 import jakarta.persistence.Convert;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -95,7 +95,7 @@ public class MagicQueryRequest extends GloryPageRequest {
     }
 
     public String getTenant() {
-        return null==tenant?AppContext.getTenantCode():tenant;
+        return null==tenant? ScopedContext.getTenantCode():tenant;
     }
 
     public void setTenant(String tenant) {

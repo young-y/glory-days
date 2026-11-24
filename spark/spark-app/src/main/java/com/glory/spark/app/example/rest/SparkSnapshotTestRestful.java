@@ -9,7 +9,6 @@
 package com.glory.spark.app.example.rest;
 
 
-import com.glory.spark.core.domain.type.TaskStatus;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotBo;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotDetailBo;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotItemBo;
@@ -28,7 +27,7 @@ import java.util.UUID;
  * @author : YY
  * @date : 2025/11/5
  * @descprition :
- *
+ *用来模拟远程服务端，模拟远程服务调用
  */
 
 @RestController
@@ -39,45 +38,38 @@ public class SparkSnapshotTestRestful {
 	@Autowired
 	private SnapshotLocalService service;
 
-	@GetMapping("/{snapshotId}/{includeDetail}")
-	public SnapshotBo findById(@PathVariable("snapshotId") Long snapshotId, @PathVariable("includeDetail") boolean includeDetail){
-		logger.info("Test  findById {} {}",snapshotId,includeDetail);
-		return service.findById(snapshotId,includeDetail);
+	@GetMapping("/find/{snapshotId}")
+	public SnapshotBo findById(@PathVariable("snapshotId") Long snapshotId){
+		return service.findById(snapshotId);
 	}
 
 	@PostMapping("/save")
 	public SnapshotBo saveAndUpdate(@RequestBody SnapshotBo bo){
-		logger.info(">> Test  saveAndUpdate snapshot sparkCode={}",bo.getSparkCode());
 		return service.saveAndUpdate(bo);
 	}
 
 	@PostMapping("/query")
 	public SnapshotResponse<SnapshotBo> querySnapshots(@RequestBody SnapshotRequest request){
-		logger.info(">> Test  querySnapshots snapshot sparkCode={}",request.getSparkCode());
 		return service.querySnapshots(request);
 	}
 
-	@GetMapping("/detail/{detailId}")
+	@GetMapping("/detail/find/{detailId}")
 	public SnapshotDetailBo findByDetailId(@PathVariable("detailId") Long detailId){
-		logger.info(">> Test  findByDetailId .....");
 		return service.findByDetailId(detailId);
 	}
 
-	@GetMapping("/detail/all/{snapshotId}")
+	@GetMapping("/detail/findBySnapshot/{snapshotId}")
 	public SnapshotResponse<SnapshotDetailBo> findBySnapshotId(@PathVariable("snapshotId") Long snapshotId){
-		logger.info(">> Test  findBySnapshotId .....");
 		return service.findBySnapshotId(snapshotId);
 	}
 
-	@GetMapping("/detail/{taskCode}/{status}")
-	public SnapshotResponse<SnapshotDetailBo> findByTaskCodeAndStatus(@PathVariable("taskCode") String taskCode, @PathVariable("status") Integer status){
-		logger.info(">> Test  findByTaskCodeAndStatus .....");
-		return service.findByTaskCodeAndStatus(taskCode, TaskStatus.fromPersistableValue(status));
+	@GetMapping("/detail/findByCode/{taskCode}")
+	public SnapshotResponse<SnapshotDetailBo> findByTaskCode(@PathVariable("taskCode") String taskCode){
+		return service.findByTaskCode(taskCode);
 	}
 
 	@PostMapping("/detail/save")
 	public SnapshotDetailBo saveAndUpdate(@RequestBody SnapshotDetailBo detailBo){
-		logger.info(">> Test  saveAndUpdate .....");
 		if (!StringUtils.hasLength(detailBo.getTraceId())){
 			detailBo.setTraceId(UUID.randomUUID().toString());
 		}
@@ -86,14 +78,7 @@ public class SparkSnapshotTestRestful {
 
 	@PostMapping("/detail/query")
 	public SnapshotResponse<SnapshotDetailBo> queryDetails(@RequestBody SnapshotRequest request){
-		logger.info(">> Test  queryDetails .....");
 		return service.queryDetails(request);
-	}
-
-	@PostMapping("/item/query")
-	public SnapshotResponse<SnapshotItemBo> querySnapshotDetails(@RequestBody SnapshotRequest request){
-		logger.info(">> Test  querySnapshotDetails .....");
-		return service.querySnapshotDetails(request);
 	}
 
 }

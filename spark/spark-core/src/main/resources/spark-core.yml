@@ -1,0 +1,20 @@
+
+spark:
+  http:
+    compensate:
+      process: /compensate/item/process
+      transmit: /compensate/transmit
+      batch: /compensate/batch/process
+    snapshot:
+      find: /snapshot/find/{snapshotId}
+      save: /snapshot/save
+      query: /snapshot/query
+      detail:
+        find: /snapshot/detail/find/{detailId}
+        save: /snapshot/detail/save
+        query: /snapshot/detail/query
+        findBySnapshot: /snapshot/detail/findBySnapshot/{snapshotId}
+        findByCode: /snapshot/detail/findByCode/{taskCode}
+  storage:
+    content:
+      enabled: true

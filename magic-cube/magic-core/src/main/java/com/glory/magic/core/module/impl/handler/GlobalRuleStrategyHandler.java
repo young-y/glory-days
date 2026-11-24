@@ -11,9 +11,13 @@ package com.glory.magic.core.module.impl.handler;
 import com.glory.magic.core.domain.context.MagicContext;
 import com.glory.magic.core.module.component.handler.MagicHandler;
 import com.glory.magic.core.module.delegate.processor.MagicProcessorDelegate;
+import com.glory.magic.domain.type.RuleType;
+import jakarta.annotation.Nonnull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+
+import java.util.function.Consumer;
 
 /**
  * @author YY
@@ -28,6 +32,13 @@ public class GlobalRuleStrategyHandler implements MagicHandler {
     private MagicProcessorDelegate magicProcessorDelegate;
     @Override
     public void handle(MagicContext context) {
-        context.getPlan().processGlobalRules(context,c->magicProcessorDelegate.process(c));
+        processGlobalRules(context,c->magicProcessorDelegate.process(c));
+    }
+
+    private void processGlobalRules(@Nonnull MagicContext context, @Nonnull Consumer<MagicContext> consumer) {
+        context.getPlan().findRulesByType(RuleType.GLOBAL).forEach(rule->{
+            MagicContext ruleContext = context.copyRule(rule);
+            consumer.accept(ruleContext);
+        });
     }
 }

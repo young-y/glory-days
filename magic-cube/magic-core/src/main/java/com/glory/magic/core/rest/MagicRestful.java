@@ -10,13 +10,11 @@ package com.glory.magic.core.rest;
 
 import com.glory.foundation.basic.domain.GloryResponse;
 import com.glory.foundation.basic.formater.FormatHelper;
-import com.glory.magic.core.domain.code.MagicCodeBo;
+import com.glory.magic.domain.code.MagicCodeBo;
 import com.glory.magic.core.domain.magic.MagicRequest;
-import com.glory.magic.core.domain.magic.MagicResponse;
-import com.glory.magic.core.domain.plan.MagicPlanBo;
-import com.glory.magic.core.module.component.engine.MagicEngine;
+import com.glory.magic.domain.plan.MagicPlanBo;
 import com.glory.magic.core.service.MagicService;
-import com.glory.magic.core.service.resources.MagicResourceService;
+import com.glory.magic.domain.service.MagicResourceService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

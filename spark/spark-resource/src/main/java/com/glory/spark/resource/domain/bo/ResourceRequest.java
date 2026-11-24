@@ -10,13 +10,11 @@ package com.glory.spark.resource.domain.bo;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.glory.foundation.basic.context.AppContext;
+import com.glory.foundation.basic.domain.BooleanEnum;
 import com.glory.foundation.data.model.domain.page.GloryPageRequest;
-import com.glory.spark.resource.domain.type.ActivityStatus;
-import jakarta.persistence.Convert;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.util.CollectionUtils;
-import org.springframework.util.StringUtils;
 
 /**
  * @author : YY
@@ -26,18 +24,20 @@ import org.springframework.util.StringUtils;
  */
 
 public class ResourceRequest extends GloryPageRequest {
-	private String code;
+	private String sparkCode;
+	private String name;
 	private String type;
-	@Convert(converter = ActivityStatus.ActivityStatusConverter.class)
-	private ActivityStatus status = ActivityStatus.Enabled;
-	private String tenant;
+	private String taskCode;
+	private BooleanEnum status = BooleanEnum.True;
+	private String templateCode;
+	private boolean full = false;
 
-	public String getCode() {
-		return code;
+	public String getSparkCode() {
+		return sparkCode;
 	}
 
-	public void setCode(String code) {
-		this.code = code;
+	public void setSparkCode(String sparkCode) {
+		this.sparkCode = sparkCode;
 	}
 
 	public String getType() {
@@ -48,28 +48,52 @@ public class ResourceRequest extends GloryPageRequest {
 		this.type = type;
 	}
 
-	public ActivityStatus getStatus() {
+	public String getTaskCode() {
+		return taskCode;
+	}
+
+	public void setTaskCode(String taskCode) {
+		this.taskCode = taskCode;
+	}
+
+	public BooleanEnum getStatus() {
 		return status;
 	}
 
-	public void setStatus(ActivityStatus status) {
+	public void setStatus(BooleanEnum status) {
 		this.status = status;
 	}
 
-	public String getTenant() {
-		return StringUtils.hasLength(tenant)?tenant: AppContext.getTenantCode();
+	public String getName() {
+		return name;
 	}
 
-	public void setTenant(String tenant) {
-		this.tenant = tenant;
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getTemplateCode() {
+		return templateCode;
+	}
+
+	public void setTemplateCode(String templateCode) {
+		this.templateCode = templateCode;
 	}
 
 	@JsonIgnore
-	public org.springframework.data.domain.PageRequest createPageRequest() {
+	public PageRequest createPageRequest() {
 		if (CollectionUtils.isEmpty(getPage().getSortProperties())) {
-			return org.springframework.data.domain.PageRequest.of(getPage().getNumber(), getPage().getSize());
+			return PageRequest.of(getPage().getNumber(), getPage().getSize());
 		} else {
-			return org.springframework.data.domain.PageRequest.of(getPage().getNumber(), getPage().getSize(), getPage().isDesc() ? Sort.Direction.DESC : Sort.Direction.ASC, getPage().getSortProperties().toArray(String[]::new));
+			return PageRequest.of(getPage().getNumber(), getPage().getSize(), getPage().isDesc() ? Sort.Direction.DESC : Sort.Direction.ASC, getPage().getSortProperties().toArray(String[]::new));
 		}
 	}
+
+    public boolean isFull() {
+        return full;
+    }
+
+    public void setFull(boolean full) {
+        this.full = full;
+    }
 }

@@ -9,6 +9,7 @@
 package com.glory.magic.core.domain.node;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.glory.magic.domain.node.PathKey;
 import jakarta.annotation.Nonnull;
 
 /**
@@ -50,7 +51,6 @@ public class ResultKey {
     public void setNext(ResultKey next) {
         this.next = next;
     }
-
 
     public static ResultKey create(String path){
         return new ResultKey(path);

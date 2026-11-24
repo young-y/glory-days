@@ -1,0 +1,31 @@
+
+spark:
+  http:
+    resource:
+      code:
+        save: /resource/code/save
+        delete: /resource/code/delete/{listId}/{physics}
+        findById: /resource/code/find/{listId}
+        findByType: /resource/code/findByType/{typeId}
+        findByCode: /resource/code/findByCode/{code}
+        findCode: /resource/code/findCode/{code}/{type}
+        query: /resource/code/query
+      type:
+        save: /resource/type/save
+        delete: /resource/type/delete/{listId}/{physics}
+        findById: /resource/type/find/{listId}
+        findByType: /resource/type/findByType/{type}
+        query: /resource/type/query
+      task:
+        save: /resource/task/save
+        delete: /resource/task/delete/{listId}/{physics}
+        findById: /resource/task/find/{listId}
+        findByCode: /resource/task/findByCode/{codeId}
+        findByType: /resource/task/findByType/{typeId}
+        findCode: /resource/task/findCode/{taskCode}/
+        query: /resource/task/query
+      find:
+        codes: /resource/find/codes
+        types: /resource/find/types
+        tasks: /resource/find/tasks
+

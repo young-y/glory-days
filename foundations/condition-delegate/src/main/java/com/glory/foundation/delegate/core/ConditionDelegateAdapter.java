@@ -18,14 +18,14 @@ import java.util.List;
  * @date 2026/6/15
  * @description: TODO
  */
-public interface ConditionDelegateAdapter extends TenantDelegateAdapter{
+public interface ConditionDelegateAdapter<T extends DelegateContext>  extends TenantDelegateAdapter<T>{
 
     default List<String> supportConditions(){
         return List.of();
     }
 
     @Override
-    default boolean accept(DelegateContext context) {
+    default boolean accept(T context) {
         return accept(new DelegateWrapper(supportConditions(),context.getCondition()))
                 &&TenantDelegateAdapter.super.accept(context);
     }

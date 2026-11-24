@@ -26,7 +26,6 @@ public interface SnapshotDetailRepository extends JpaRepository<SnapshotDetailEn
 
 	List<SnapshotDetailEntity> findBySnapshotId(Long snapshotId);
 
-	List<SnapshotDetailEntity> findByTaskCodeAndStatus(String taskCode, TaskStatus status);
+	List<SnapshotDetailEntity> findByTaskCodeAndTenant(String taskCode, String tenant);
 
-//	List<SnapshotDetailEntity> findBySnapshotIdAndInStatuses(Long snapshotId, List<TaskStatus> statuses);
 }

@@ -8,16 +8,14 @@
 
 package com.glory.foundation.basic.desensitize.jackson;
 
-
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.BeanProperty;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.ser.ContextualSerializer;
 import com.glory.foundation.basic.crypto.domain.CryptoWrapper;
 import com.glory.foundation.basic.desensitize.Desensitize;
 import com.glory.foundation.basic.desensitize.DesensitizeHelper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.BeanProperty;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueSerializer;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -29,17 +27,7 @@ import java.util.Objects;
  *
  */
 
-public class DesensitizeSerializer extends JsonSerializer<String> implements ContextualSerializer {
-	/**
-	 * @param value
-	 * @param gen
-	 * @param serializers
-	 * @throws IOException
-	 */
-	@Override
-	public void serialize(String value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
-
-	}
+public class DesensitizeSerializer extends ValueSerializer<String> {
 
 	/**
 	 * @param prov     Serializer provider to use for accessing config, other serializers
@@ -48,10 +36,9 @@ public class DesensitizeSerializer extends JsonSerializer<String> implements Con
 	 *                 Should be available; but there may be cases where caller cannot provide it and
 	 *                 null is passed instead (in which case impls usually pass 'this' serializer as is)
 	 * @return
-	 * @throws JsonMappingException
 	 */
 	@Override
-	public JsonSerializer<?> createContextual(SerializerProvider prov, BeanProperty property) throws JsonMappingException {
+	public ValueSerializer<?> createContextual(SerializationContext prov, BeanProperty property)  {
 		if (Objects.isNull(property)) {
 			return prov.findNullValueSerializer(null);
 		}
@@ -62,25 +49,28 @@ public class DesensitizeSerializer extends JsonSerializer<String> implements Con
 			context.setName(property.getName());
 			return new DesensitizeAnnotationSerializer(context);
 		}
-		return prov.findValueSerializer(property.getType(), property);
+		return prov.findPrimaryPropertySerializer(property.getType(), property);
 	}
 
-	public static class DesensitizeAnnotationSerializer extends JsonSerializer<Object> {
+	@Override
+	public void serialize(String value, tools.jackson.core.JsonGenerator gen, SerializationContext ctxt) throws JacksonException {
+
+	}
+
+	public static class DesensitizeAnnotationSerializer extends ValueSerializer<Object> {
 		private final CryptoWrapper wrapper;
 
 		public DesensitizeAnnotationSerializer(CryptoWrapper wrapper) {
 			this.wrapper = wrapper;
 		}
 
-
 		@Override
-		public void serialize(Object value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+		public void serialize(Object value, JsonGenerator gen, SerializationContext ctxt) throws JacksonException {
 			if (value instanceof String){
 				wrapper.setText((String) value);
 				value= DesensitizeHelper.desensitize(wrapper);
 			}
-			serializers.findPrimaryPropertySerializer(wrapper.getJavaType(),null).serialize(value,gen,serializers);
+			ctxt.findPrimaryPropertySerializer(wrapper.getJavaType(),null).serialize(value,gen,ctxt);
 		}
-
 	}
 }

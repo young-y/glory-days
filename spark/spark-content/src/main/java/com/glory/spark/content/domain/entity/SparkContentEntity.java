@@ -45,7 +45,7 @@ public class SparkContentEntity extends DomainEntityWithDynamicFields {
 	@Column(name = "TEMPLATE_CODE")
 	private String templateCode;//Content Template Corresponding to the Content
 	@Column(name = "CATEGORY")
-	private int category;//the business category,eg:Email,SMS...
+	private String category;//the business category,eg:Email,SMS...
 	@Column(name = "NAME")
 	private String name;
 	@Column(name = "DESCRIPTION")
@@ -129,11 +129,11 @@ public class SparkContentEntity extends DomainEntityWithDynamicFields {
 		this.templateCode = templateCode;
 	}
 
-	public int getCategory() {
+	public String getCategory() {
 		return category;
 	}
 
-	public void setCategory(int category) {
+	public void setCategory(String category) {
 		this.category = category;
 	}
 
@@ -227,5 +227,10 @@ public class SparkContentEntity extends DomainEntityWithDynamicFields {
 		}
 		this.tracks.add(track);
 		return this;
+	}
+
+	@Override
+	public Long getPrimaryId() {
+		return getListId();
 	}
 }

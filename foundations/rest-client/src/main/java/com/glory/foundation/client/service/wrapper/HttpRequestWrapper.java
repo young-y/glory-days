@@ -14,6 +14,7 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.util.Assert;
+import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.LinkedHashMap;
@@ -25,7 +26,7 @@ import java.util.Map;
  * @descprition :
  *
  */
-
+@Deprecated(since = "springBoot4.2")
 public class HttpRequestWrapper<T, S> {
 
 	private HttpMethod method = HttpMethod.POST;
@@ -37,7 +38,9 @@ public class HttpRequestWrapper<T, S> {
 	private T result;
 	private boolean logging = Boolean.TRUE;//write log or not
 	private HttpEntity<S> httpEntity;
+	@Deprecated(since = "SpringBoot 4.2.0", forRemoval = true)
 	private RestTemplate restTemplate;
+	private RestClient restClient;
 	private final Map<String, Object> properties = new LinkedHashMap<>(8);
 
 	public HttpMethod getMethod() {
@@ -72,6 +75,15 @@ public class HttpRequestWrapper<T, S> {
 
 	public HttpRequestWrapper<T,S> setRestTemplate(RestTemplate restTemplate) {
 		this.restTemplate = restTemplate;
+		return this;
+	}
+
+	public RestClient getRestClient() {
+		return restClient;
+	}
+
+	public HttpRequestWrapper<T,S> setRestClient(RestClient restClient) {
+		this.restClient = restClient;
 		return this;
 	}
 

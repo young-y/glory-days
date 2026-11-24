@@ -4,12 +4,11 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.glory</groupId>
+        <groupId>com.glory.spark</groupId>
         <artifactId>spark</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <groupId>com.glory.spark</groupId>
     <artifactId>spark-core</artifactId>
 
     <dependencies>
@@ -22,7 +21,7 @@
             <artifactId>jakarta.persistence-api</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.glory.foundation.basic</groupId>
+            <groupId>com.glory.foundation</groupId>
             <artifactId>basic-enhance</artifactId>
         </dependency>
         <dependency>
@@ -30,16 +29,20 @@
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.glory.foundation.data.model</groupId>
+            <groupId>com.glory.foundation</groupId>
             <artifactId>data-model</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.glory.foundation.client</groupId>
+            <groupId>com.glory.foundation</groupId>
+            <artifactId>condition-delegate</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.glory.foundation</groupId>
             <artifactId>rest-client</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-lang3</artifactId>
+            <groupId>com.glory.spark</groupId>
+            <artifactId>spark-domain</artifactId>
         </dependency>
     </dependencies>
 </project>

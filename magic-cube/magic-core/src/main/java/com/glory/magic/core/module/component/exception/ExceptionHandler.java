@@ -8,10 +8,9 @@
 
 package com.glory.magic.core.module.component.exception;
 
-import com.glory.foundation.delegate.domain.DelegateContext;
 import com.glory.foundation.delegate.domain.DelegateWrapper;
 import com.glory.magic.core.domain.context.MagicContext;
-import com.glory.magic.core.exception.MagicException;
+import com.glory.magic.domain.exception.MagicException;
 import com.glory.magic.core.module.component.MagicAdapter;
 import jakarta.annotation.Nonnull;
 
@@ -29,11 +28,9 @@ public interface ExceptionHandler extends MagicAdapter {
     List<String> supportStrategies();
 
     @Override
-    default boolean accept(DelegateContext context) {
-        if (context instanceof MagicContext) {
-            return MagicAdapter.super.accept(context)
-                    && accept(new DelegateWrapper(supportStrategies(),((MagicContext) context).getExceptionStrategy()));
-        }
-        return false;
+    default boolean accept(MagicContext context) {
+        return MagicAdapter.super.accept(context)
+                && accept(new DelegateWrapper(supportStrategies(),context.getExceptionStrategy()));
+
     }
 }

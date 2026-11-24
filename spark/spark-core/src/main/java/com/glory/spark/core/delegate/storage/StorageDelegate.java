@@ -9,8 +9,8 @@
 package com.glory.spark.core.delegate.storage;
 
 
+import com.glory.foundation.delegate.delegate.AbstractDelegate;
 import com.glory.spark.core.component.storage.StorageHandler;
-import com.glory.spark.core.delegate.base.AbstractDelegate;
 import com.glory.spark.core.domain.SparkResult;
 import org.springframework.stereotype.Component;
 

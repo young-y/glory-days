@@ -26,6 +26,7 @@ import java.util.List;
 
 public class SparkContentRequest extends GloryPageRequest {
 	private Long listId;
+	private Long trackId;
 	private String sparkCode;
 	private String taskCode;
 	private String type;
@@ -36,8 +37,10 @@ public class SparkContentRequest extends GloryPageRequest {
 	private LocalDateTime expireDate;
 	private Integer module;
 	private List<Integer> modules;
-	private String tenant;
+	private LocalDateTime trackDate;
+	private Integer category;
 	private String templateCode;
+	private boolean full = false;
 
 	public Long getListId() {
 		return listId;
@@ -127,12 +130,28 @@ public class SparkContentRequest extends GloryPageRequest {
 		this.modules = modules;
 	}
 
-	public String getTenant() {
-		return tenant;
+	public Long getTrackId() {
+		return trackId;
 	}
 
-	public void setTenant(String tenant) {
-		this.tenant = tenant;
+	public void setTrackId(Long trackId) {
+		this.trackId = trackId;
+	}
+
+	public LocalDateTime getTrackDate() {
+		return trackDate;
+	}
+
+	public void setTrackDate(LocalDateTime trackDate) {
+		this.trackDate = trackDate;
+	}
+
+	public Integer getCategory() {
+		return category;
+	}
+
+	public void setCategory(Integer category) {
+		this.category = category;
 	}
 
 	public String getTemplateCode() {
@@ -141,6 +160,14 @@ public class SparkContentRequest extends GloryPageRequest {
 
 	public void setTemplateCode(String templateCode) {
 		this.templateCode = templateCode;
+	}
+
+	public boolean isFull() {
+		return full;
+	}
+
+	public void setFull(boolean full) {
+		this.full = full;
 	}
 
 	@JsonIgnore

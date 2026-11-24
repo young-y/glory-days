@@ -8,14 +8,13 @@
 
 package com.glory.magic.core.service.resources.impl;
 
-import com.glory.magic.core.domain.code.MagicCodeBo;
-import com.glory.magic.core.domain.code.MagicCodeItemBo;
-import com.glory.magic.core.domain.plan.MagicPlanBo;
+import com.glory.magic.domain.code.MagicCodeBo;
+import com.glory.magic.domain.code.MagicCodeItemBo;
+import com.glory.magic.domain.plan.MagicPlanBo;
 import com.glory.magic.core.helper.MagicExplorer;
-import com.glory.magic.core.service.resources.MagicResourceService;
+import com.glory.magic.domain.service.MagicResourceService;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Resource;
-import org.springframework.cache.annotation.Cacheable;
 
 /**
  * @author YY

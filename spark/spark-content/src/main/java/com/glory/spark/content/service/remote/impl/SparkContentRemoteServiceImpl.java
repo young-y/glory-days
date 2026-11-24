@@ -9,14 +9,17 @@
 package com.glory.spark.content.service.remote.impl;
 
 
-import com.glory.foundation.client.service.impl.AbstractClientService;
-import com.glory.foundation.client.service.wrapper.HttpRequestWrapper;
-import com.glory.foundation.client.service.wrapper.UrlWrapper;
+import com.glory.foundation.client.restclient.domain.HttpRequestSpec;
+import com.glory.foundation.client.restclient.domain.HttpURISpec;
+import com.glory.foundation.client.restclient.service.AbstractRestClientService;
 import com.glory.spark.content.domain.bo.*;
 import com.glory.spark.content.helper.ContentHelper;
 import com.glory.spark.content.service.remote.SparkContentRemoteService;
+import com.glory.spark.domain.content.bo.SparkContentBo;
+import com.glory.spark.domain.content.bo.SparkContentTrackBo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -29,24 +32,24 @@ import java.util.List;
  */
 @SuppressWarnings("rawtypes")
 @Service
-public class SparkContentRemoteServiceImpl extends AbstractClientService implements SparkContentRemoteService {
-	@Value("${spark.http.content.save:/content/save}")
+public class SparkContentRemoteServiceImpl extends AbstractRestClientService implements SparkContentRemoteService {
+	@Value("${spark.http.content.save}")
 	private String saveContent;
-	@Value("${spark.http.content.find:/content/find/{listId}}")
+	@Value("${spark.http.content.find}")
 	private String findContent;
-	@Value("${spark.http.content.find-spark-status:/content/findBySparkCode/{sparkCode}/{status}}")
-	private String findSparkAndStatus;
-	@Value("${spark.http.content.find-task-status:/content/findByTaskCode/{taskCode}/{status}}")
-	private String findTaskAndStatus;
-	@Value("${spark.http.content.query:/content/query}")
+	@Value("${spark.http.content.findByCode}")
+	private String findContentByCode;
+	@Value("${spark.http.content.findByTask}")
+	private String findContentByTask;
+	@Value("${spark.http.content.query}")
 	private String queryContents;
-	@Value("${spark.http.track.save:/content/track/save}")
+	@Value("${spark.http.track.save}")
 	private String saveTrack;
-	@Value("${spark.http.track.find:/content/track/find/{trackId}}")
+	@Value("${spark.http.track.find}")
 	private String findTrack;
-	@Value("${spark.http.track.find-content-id:/content/track/find/{contentId}/{status}}")
-	private String findTracksByContentId;
-	@Value("${spark.http.track.query:/content/track/query}")
+	@Value("${spark.http.track.findByContent}")
+	private String findTracksByContent;
+	@Value("${spark.http.track.query}")
 	private String queryTracks;
 	private static  final String SPARK_HTTP_HOST = "spark.http.host.";
 	@Autowired
@@ -59,12 +62,14 @@ public class SparkContentRemoteServiceImpl extends AbstractClientService impleme
 	 */
 	@Override
 	public SparkContentBo saveAndUpdate(SparkContentBo contentBo) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getContentAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(saveContent);
-		HttpRequestWrapper<SparkContentBo,SparkContentBo> wrapper = HttpRequestWrapper.create(contentBo,SparkContentBo.class)
-				.setUrlWrapper(urlWrapper);
-		return post(wrapper);
+		return exchange(HttpRequestSpec.Builder.POST()
+				.request(contentBo)
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(saveContent)
+						.build())
+				.build(SparkContentBo.class));
 	}
 
 	/**
@@ -73,47 +78,46 @@ public class SparkContentRemoteServiceImpl extends AbstractClientService impleme
 	 */
 	@Override
 	public SparkContentBo findById(Long listId) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getContentAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(findContent)
-				.addUriVariable("listId",listId);
-		HttpRequestWrapper<SparkContentBo,Object> wrapper = HttpRequestWrapper.create(null,SparkContentBo.class)
-				.setUrlWrapper(urlWrapper);
-		return get(wrapper);
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findContent)
+						.uriVariable("listId",listId)
+						.build())
+				.build(SparkContentBo.class));
 	}
 
 	/**
 	 * @param sparkCode
-	 * @param status
 	 * @return
 	 */
 	@Override
-	public List<SparkContentBo> findBySparkCode(String sparkCode, Integer status) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getContentAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(findSparkAndStatus)
-				.addUriVariable("sparkCode",sparkCode)
-				.addUriVariable("status",status);
-		HttpRequestWrapper<List,Object> wrapper = HttpRequestWrapper.create(null,List.class)
-				.setUrlWrapper(urlWrapper);
-		return get(wrapper);
+	public List<SparkContentBo> findBySparkCode(String sparkCode) {
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findContentByCode)
+						.uriVariable("sparkCode",sparkCode)
+						.build())
+				.build(new ParameterizedTypeReference<List<SparkContentBo>>(){}));
 	}
 
 	/**
 	 * @param taskCode
-	 * @param status
 	 * @return
 	 */
 	@Override
-	public List<SparkContentBo> findByTaskCode(String taskCode, Integer status) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getContentAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(findTaskAndStatus)
-				.addUriVariable("taskCode",taskCode)
-				.addUriVariable("status",status);
-		HttpRequestWrapper<List,Object> wrapper = HttpRequestWrapper.create(null,List.class)
-				.setUrlWrapper(urlWrapper);
-		return get(wrapper);
+	public List<SparkContentBo> findByTaskCode(String taskCode) {
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findContentByTask)
+						.uriVariable("taskCode",taskCode)
+						.build())
+				.build(new ParameterizedTypeReference<List<SparkContentBo>>(){}));
 	}
 
 	/**
@@ -122,12 +126,14 @@ public class SparkContentRemoteServiceImpl extends AbstractClientService impleme
 	 */
 	@Override
 	public SparkContentResponse<SparkContentBo> queryContents(SparkContentRequest request) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getContentAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(queryContents);
-		HttpRequestWrapper<SparkContentResponse,SparkContentRequest> wrapper = HttpRequestWrapper.create(request,SparkContentResponse.class)
-				.setUrlWrapper(urlWrapper);
-		return post(wrapper);
+		return exchange(HttpRequestSpec.Builder.POST()
+				.request(request)
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(queryContents)
+						.build())
+				.build(new ParameterizedTypeReference<SparkContentResponse<SparkContentBo>>(){}));
 	}
 
 	/**
@@ -136,12 +142,14 @@ public class SparkContentRemoteServiceImpl extends AbstractClientService impleme
 	 */
 	@Override
 	public SparkContentTrackBo saveAndUpdate(SparkContentTrackBo trackBo) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getContentAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(saveTrack);
-		HttpRequestWrapper<SparkContentTrackBo,SparkContentTrackBo> wrapper = HttpRequestWrapper.create(trackBo,SparkContentTrackBo.class)
-				.setUrlWrapper(urlWrapper);
-		return post(wrapper);
+		return exchange(HttpRequestSpec.Builder.POST()
+				.request(trackBo)
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(saveTrack)
+						.build())
+				.build(SparkContentTrackBo.class));
 	}
 
 	/**
@@ -150,30 +158,30 @@ public class SparkContentRemoteServiceImpl extends AbstractClientService impleme
 	 */
 	@Override
 	public SparkContentTrackBo findByTrackId(Long trackId) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getContentAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(findTrack)
-				.addUriVariable("trackId",trackId);
-		HttpRequestWrapper<SparkContentTrackBo,Object> wrapper = HttpRequestWrapper.create(null,SparkContentTrackBo.class)
-				.setUrlWrapper(urlWrapper);
-		return get(wrapper);
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findTrack)
+						.uriVariable("trackId",trackId)
+						.build())
+				.build(SparkContentTrackBo.class));
 	}
 
 	/**
 	 * @param contentId
-	 * @param status
 	 * @return
 	 */
 	@Override
-	public List<SparkContentTrackBo> findByContentId(Long contentId, Integer status) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getContentAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(findTracksByContentId)
-				.addUriVariable("contentId",contentId)
-				.addUriVariable("status",status);
-		HttpRequestWrapper<List,Object> wrapper = HttpRequestWrapper.create(null,List.class)
-				.setUrlWrapper(urlWrapper);
-		return get(wrapper);
+	public List<SparkContentTrackBo> findByContentId(Long contentId) {
+		return exchange(HttpRequestSpec.Builder.GET()
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(findTracksByContent)
+						.uriVariable("contentId",contentId)
+						.build())
+				.build(new ParameterizedTypeReference<List<SparkContentTrackBo>>(){}));
 	}
 
 	/**
@@ -181,12 +189,14 @@ public class SparkContentRemoteServiceImpl extends AbstractClientService impleme
 	 * @return
 	 */
 	@Override
-	public SparkContentResponse<SparkContentTrackBo> queryTracks(SparkContentTrackRequest request) {
-		UrlWrapper urlWrapper = UrlWrapper.createByAppName(helper.getContentAppName())
-				.setHostKey(SPARK_HTTP_HOST)
-				.setUri(queryTracks);
-		HttpRequestWrapper<SparkContentResponse,SparkContentTrackRequest> wrapper = HttpRequestWrapper.create(request,SparkContentResponse.class)
-				.setUrlWrapper(urlWrapper);
-		return post(wrapper);
+	public SparkContentResponse<SparkContentTrackBo> queryTracks(SparkContentRequest request) {
+		return exchange(HttpRequestSpec.Builder.POST()
+				.request( request)
+				.httpUri(HttpURISpec.Builder.http()
+						.environment( environment)
+						.host(buildKey(SPARK_HTTP_HOST, helper.targetAppName()), helper.targetAppName())
+						.path(queryTracks)
+						.build())
+				.build(new ParameterizedTypeReference<SparkContentResponse<SparkContentTrackBo>>(){}));
 	}
 }

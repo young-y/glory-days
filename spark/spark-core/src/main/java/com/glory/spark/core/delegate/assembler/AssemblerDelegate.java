@@ -9,9 +9,9 @@
 package com.glory.spark.core.delegate.assembler;
 
 
+import com.glory.foundation.delegate.delegate.AbstractDelegate;
 import com.glory.spark.core.component.assembler.TaskAssembler;
 import com.glory.spark.core.context.SparkContext;
-import com.glory.spark.core.delegate.base.AbstractDelegate;
 import com.glory.spark.core.domain.SparkResult;
 import org.springframework.stereotype.Component;
 

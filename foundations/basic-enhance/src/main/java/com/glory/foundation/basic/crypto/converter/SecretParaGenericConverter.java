@@ -44,6 +44,8 @@ public class SecretParaGenericConverter implements GenericConverter {
 		Secret secret = targetType.getAnnotation(Secret.class);
 		if (source instanceof String text &&null != secret){
 			CryptoWrapper wrapper = CryptoWrapper.of(secret,text);
+			wrapper.setWithPrefix(secret.withPrefix());
+			wrapper.setPrefixStr(secret.prefix());
 			return CryptoHelper.decrypt(wrapper);
 		}
 		return source;

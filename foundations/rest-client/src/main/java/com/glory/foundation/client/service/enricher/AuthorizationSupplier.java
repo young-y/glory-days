@@ -18,6 +18,7 @@ import com.glory.foundation.client.service.wrapper.HttpRequestWrapper;
  * @descprition :
  *	provide token to http request,{@linkplain AuthentificationEnricher}
  */
+@Deprecated(since = "springBoot4.2")
 @FunctionalInterface
 public interface AuthorizationSupplier {
 

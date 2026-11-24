@@ -26,6 +26,7 @@ public class GloryResponse <E>{
     private Integer status = ResultStatus.Success.getValue();
     private List<E> elements;
     private List<String> messages;
+    private String tenant;
 
     public Integer getStatus() {
         return status;
@@ -33,6 +34,14 @@ public class GloryResponse <E>{
 
     public void setStatus(Integer status) {
         this.status = status;
+    }
+
+    public String getTenant() {
+        return tenant;
+    }
+
+    public void setTenant(String tenant) {
+        this.tenant = tenant;
     }
 
     public List<E> getElements() {
@@ -43,7 +52,7 @@ public class GloryResponse <E>{
         if (null == this.elements) {
             this.elements = new ArrayList<>();
         }
-        Optional.of(elements).ifPresent(this.elements::addAll);
+        Optional.ofNullable(elements).ifPresent(this.elements::addAll);
     }
 
     @JsonIgnore
@@ -57,7 +66,7 @@ public class GloryResponse <E>{
 
     @JsonIgnore
     public E getElement(){
-        if (CollectionUtils.isEmpty(this.elements)){
+        if (!CollectionUtils.isEmpty(this.elements)){
             return this.elements.getFirst();
         }
         return null;
@@ -88,12 +97,11 @@ public class GloryResponse <E>{
     }
 
     @JsonIgnore
-    public GloryResponse<E> addMessage(@Nonnull String message) {
+    public void addMessage(@Nonnull String message) {
         if (null == this.messages) {
             this.messages = new ArrayList<>();
         }
         this.messages.add(message);
-        return this;
     }
 
     public static <T> GloryResponse<T> Success(){

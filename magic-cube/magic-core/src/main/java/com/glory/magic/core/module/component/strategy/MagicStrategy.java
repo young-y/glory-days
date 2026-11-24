@@ -8,13 +8,12 @@
 
 package com.glory.magic.core.module.component.strategy;
 
-import com.glory.foundation.delegate.domain.DelegateContext;
 import com.glory.foundation.delegate.domain.DelegateWrapper;
 import com.glory.magic.core.domain.context.MagicContext;
 import com.glory.magic.core.domain.context.RuntimeMetadata;
-import com.glory.magic.core.domain.node.MagicNode;
+import com.glory.magic.domain.node.MagicNode;
 import com.glory.magic.core.domain.node.ResultNode;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
 import com.glory.magic.core.module.component.MagicAdapter;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -61,12 +60,9 @@ public interface MagicStrategy extends MagicAdapter {
     List<String> supportStrategies();
 
     @Override
-    default boolean accept(DelegateContext context) {
-        if (context instanceof MagicContext) {
-            return MagicAdapter.super.accept(context)
-                    && accept(new DelegateWrapper(supportStrategies(),((MagicContext) context).getRule().getStrategy()));
-        }
-        return false;
+    default boolean accept(MagicContext context) {
+        return MagicAdapter.super.accept(context)
+                && accept(new DelegateWrapper(supportStrategies(),context.getRule().getStrategy()));
     }
 
     @Component

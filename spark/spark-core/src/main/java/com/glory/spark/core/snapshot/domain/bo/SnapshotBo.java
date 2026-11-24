@@ -38,15 +38,16 @@ public class SnapshotBo extends DomainBoWithDynamicFields {
     private String contextPath;
 	private String tenant;
     private LocalDateTime processDate;
-    @Convert(converter = SourceFrom.SourceFromConverter.class)
+//    @Convert(converter = SourceFrom.SourceFromConverter.class)
     private SourceFrom source = SourceFrom.Online;
-    @Convert(converter = TaskStatus.TaskStatusConverter.class)
+//    @Convert(converter = TaskStatus.TaskStatusConverter.class)
     private TaskStatus status = TaskStatus.Init;
 	private String message;
     private String context;
     private String contextType;
     private String refObject;
     private String refType;
+    private boolean saveDetails = true;
 //    private Map<String,Object> properties;
     private List<SnapshotDetailBo> details;
 	{
@@ -179,6 +180,14 @@ public class SnapshotBo extends DomainBoWithDynamicFields {
 
     public void setDetails(List<SnapshotDetailBo> details) {
         this.details = details;
+    }
+
+    public boolean isSaveDetails() {
+        return saveDetails;
+    }
+
+    public void setSaveDetails(boolean saveDetails) {
+        this.saveDetails = saveDetails;
     }
 
     @JsonIgnore

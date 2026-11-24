@@ -9,7 +9,8 @@
 package com.glory.spark.core.compensate.service.remote;
 
 
-import com.glory.foundation.client.service.router.RemoteService;
+import com.glory.foundation.client.router.RemoteService;
+import com.glory.spark.core.compensate.service.CompensateService;
 import com.glory.spark.core.compensate.service.CompensateTransmitService;
 
 /**

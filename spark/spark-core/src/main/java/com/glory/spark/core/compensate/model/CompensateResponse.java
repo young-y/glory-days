@@ -21,7 +21,7 @@ import jakarta.persistence.Convert;
  */
 
 public class CompensateResponse {
-	@Convert(converter = ResultStatus.ResultStatusConverter.class)
+//	@Convert(converter = ResultStatus.ResultStatusConverter.class)
 	private ResultStatus status = ResultStatus.Success;
 
 	private String message;

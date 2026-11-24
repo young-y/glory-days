@@ -15,7 +15,10 @@
             <column name="LIST_ID" type="bigint"  remarks="list id" autoIncrement="true">
                 <constraints nullable="false" primaryKey="true"  />
             </column>
-            <column name="CODE" type="varchar(200)" remarks="spark code">
+            <column name="CODE" type="varchar(200)" remarks="task code">
+                <constraints nullable="false" />
+            </column>
+            <column name="CODE_ID" type="bigint" remarks="spark codeId">
                 <constraints nullable="false" />
             </column>
             <column name="STATUS" type="int(4)" defaultValue="0" remarks=" config  status ,enabled or disabled">
@@ -41,14 +44,19 @@
         </createTable>
     </changeSet>
     <changeSet id="U_SPARK_TASK_DEF_202601" author="generated">
-        <addUniqueConstraint columnNames="CODE,TENANT" tableName="T_SPARK_TASK_DEF"
+        <addUniqueConstraint columnNames="CODE_ID,CODE,TENANT" tableName="T_SPARK_TASK_DEF"
                              constraintName="U_SPARK_TASK_DEF_CODE_TENANT"/>
     </changeSet>
     <changeSet id="IDX_SPARK_TASK_DEF_FOR_202601" author="generated">
         <createIndex indexName="IDX_SPARK_TASK_DEF_CODE_TENANT" tableName="T_SPARK_TASK_DEF">
-                <column name="CODE"/>
-                <column name="TENANT"/>
+            <column name="CODE"/>
+            <column name="CODE_ID"/>
+            <column name="TENANT"/>
         </createIndex>
     </changeSet>
 
+    <changeSet id="F_SPARK_TASK_DEF_CODE_202611" author="generated">
+        <addForeignKeyConstraint baseTableName="T_SPARK_TASK_DEF" baseColumnNames="CODE_ID" constraintName="F_SPARK_TASK_DEF_CODE_ID" referencedTableName="T_SPARK_CODE_DEF"
+                                 referencedColumnNames="LIST_ID"/>
+    </changeSet>
 </databaseChangeLog>

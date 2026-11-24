@@ -9,12 +9,14 @@
 package com.glory.spark.core.exception;
 
 
+import com.glory.foundation.basic.domain.ResultStatus;
 import com.glory.spark.core.context.SparkContext;
 import com.glory.spark.core.delegate.exception.ExceptionDelegate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * @author : YY
@@ -28,6 +30,10 @@ public class ExceptionManager {
     private ExceptionDelegate delegate;
 
     public void handle(SparkException e){
+        Optional.ofNullable(e.getContext()).ifPresent(c-> {
+            c.getResult().setStatus(ResultStatus.Fail);
+            c.getResult().addMessage(e.getMessage());
+        });
         delegate.handle(e);
     }
 

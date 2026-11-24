@@ -9,9 +9,8 @@
 package com.glory.magic.core.module.component;
 
 import com.glory.foundation.delegate.core.ConditionDelegateAdapter;
-import com.glory.foundation.delegate.domain.DelegateContext;
+import com.glory.foundation.delegate.domain.DelegateWrapper;
 import com.glory.magic.core.domain.context.MagicContext;
-import org.springframework.util.CollectionUtils;
 
 import java.util.List;
 
@@ -20,18 +19,15 @@ import java.util.List;
  * @date 2026/7/8
  * @description: TODO
  */
-public interface MagicAdapter extends ConditionDelegateAdapter {
+public interface MagicAdapter extends ConditionDelegateAdapter<MagicContext> {
 
     default List<String> supportPlans(){
         return List.of();
     }
 
     @Override
-    default boolean accept(DelegateContext context) {
-        boolean bol = true;
-        if (context instanceof MagicContext mc && !CollectionUtils.isEmpty(supportPlans())){
-            bol = supportPlans().stream().anyMatch(p->p.equals(mc.getPlan().getPlanCode()));
-        }
-        return bol&&ConditionDelegateAdapter.super.accept(context);
+    default boolean accept(MagicContext context) {
+        return ConditionDelegateAdapter.super.accept(context)
+                && accept(DelegateWrapper.create(supportPlans(),context.getPlanCode()));
     }
 }

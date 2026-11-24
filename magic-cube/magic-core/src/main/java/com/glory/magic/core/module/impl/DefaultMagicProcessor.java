@@ -9,7 +9,7 @@
 package com.glory.magic.core.module.impl;
 
 import com.glory.magic.core.domain.context.MagicContext;
-import com.glory.magic.core.domain.type.RuleType;
+import com.glory.magic.domain.type.RuleType;
 import com.glory.magic.core.module.component.processor.MagicProcessor;
 import com.glory.magic.core.module.delegate.filter.MagicFilterDelegate;
 import com.glory.magic.core.module.delegate.strategy.MagicStrategyDelegate;

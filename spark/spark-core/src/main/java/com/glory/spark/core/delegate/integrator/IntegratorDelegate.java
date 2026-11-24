@@ -9,8 +9,8 @@
 package com.glory.spark.core.delegate.integrator;
 
 
+import com.glory.foundation.delegate.delegate.AbstractDelegate;
 import com.glory.spark.core.component.integrator.IntegratorRunner;
-import com.glory.spark.core.delegate.base.AbstractDelegate;
 import com.glory.spark.core.domain.SparkResult;
 import org.springframework.stereotype.Component;
 

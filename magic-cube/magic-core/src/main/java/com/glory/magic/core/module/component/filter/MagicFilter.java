@@ -10,8 +10,6 @@ package com.glory.magic.core.module.component.filter;
 
 import com.glory.magic.core.domain.context.MagicContext;
 import com.glory.magic.core.module.component.MagicAdapter;
-import org.springframework.core.annotation.Order;
-import org.springframework.stereotype.Component;
 
 /**
  * @author YY

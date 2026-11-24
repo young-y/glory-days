@@ -29,6 +29,7 @@ public final class AppContext {
     public static final String GLORY_USER = "GLORY_USER";
     public static final String GLORY_USER_ID = "GLORY_USER_ID";
 	public static final String GLORY_TRACE_ID = "GLORY_TRACE_ID";
+	public static final String GLORY_TOKEN = "X-AUTHORIZATION-TOKEN";
 
     public static void setTenantCode(String tenantCode){
         GloryThreadContextHolder.set(GLORY_TENANT_CODE,tenantCode);
@@ -81,6 +82,13 @@ public final class AppContext {
 		return GloryThreadContextHolder.get(GLORY_TRACE_ID,null);
 	}
 
+    public static void setAuthorization(String authorization){
+        GloryThreadContextHolder.set(GLORY_TOKEN,authorization);
+    }
+    public static String getAuthorization(){
+        return GloryThreadContextHolder.get(GLORY_TOKEN,null);
+    }
+
 	public static  void set(String key,Object value){
 		GloryThreadContextHolder.set(key,value);
 	}
@@ -88,4 +96,8 @@ public final class AppContext {
 	public static <T> T get(String key,T dv){
 		return GloryThreadContextHolder.get(key, dv);
 	}
+
+    public static void clear(){
+        GloryThreadContextHolder.clear();
+    }
 }

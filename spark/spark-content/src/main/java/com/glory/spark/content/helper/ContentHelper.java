@@ -9,6 +9,7 @@
 package com.glory.spark.content.helper;
 
 
+import com.glory.foundation.client.router.ServiceRouter;
 import jakarta.annotation.Nonnull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -19,27 +20,29 @@ import org.springframework.stereotype.Component;
  * @descprition :
  *
  */
-@Component
-public class ContentHelper {
+@Component("contentHelper")
+public class ContentHelper implements ServiceRouter {
 	@Value("${spring.application.name}")
 	private String appName;//current app name
 	@Value("${spark.content.app-name:}")
 	private String contentAppName;
 
-
-	public String getAppName() {
-		return appName;
+	@Override
+	public boolean isRemoter() {
+		return appName.equalsIgnoreCase(contentAppName);
 	}
 
-	public String getContentAppName() {
+	public boolean isCurrentApp(@Nonnull String appName){
+		return this.appName.equals(appName);
+	}
+
+	@Override
+	public String targetAppName() {
 		return contentAppName;
 	}
 
-	public boolean isContentApp(){
-		return isContentApp(getAppName());
-	}
-
-	public boolean isContentApp(@Nonnull String appName){
-		return appName.equals(contentAppName);
+	@Override
+	public String appName() {
+		return appName;
 	}
 }

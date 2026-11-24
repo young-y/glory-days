@@ -97,4 +97,9 @@ public class MagicPlanFilterEntity extends DomainEntityWithDynamicFields {
     public void setListId(Long listId) {
         this.listId = listId;
     }
+    @Override
+    public Long getPrimaryId() {
+        return getListId();
+    }
+
 }

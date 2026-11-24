@@ -8,16 +8,12 @@
 
 package com.glory.foundation.basic.type;
 
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.BeanProperty;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
 
-import com.fasterxml.jackson.core.JacksonException;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.BeanProperty;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.deser.ContextualDeserializer;
-
-import java.io.IOException;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -29,34 +25,11 @@ import java.util.stream.Collectors;
  *
  */
 
-public class WithTypeDeserializer extends JsonDeserializer<Object> implements ContextualDeserializer {
-	/**
-	 * @param p    Parser used for reading JSON content
-	 * @param ctxt Context that can be used to access information about
-	 *             this deserialization activity.
-	 * @return
-	 * @throws IOException
-	 * @throws JacksonException
-	 */
-	@Override
-	public Object deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JacksonException {
+public class WithTypeDeserializer extends ValueDeserializer<Object>{
 
-		return null;
-	}
-
-	/**
-	 * @param ctxt     Deserialization context to access configuration, additional
-	 *                 deserializers that may be needed by this deserializer
-	 * @param property Method, field or constructor parameter that represents the property
-	 *                 (and is used to assign deserialized value).
-	 *                 Should be available; but there may be cases where caller cannot provide it and
-	 *                 null is passed instead (in which case impls usually pass 'this' deserializer as is)
-	 * @return
-	 * @throws JsonMappingException
-	 */
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	@Override
-	public JsonDeserializer<?> createContextual(DeserializationContext ctxt, BeanProperty property) throws JsonMappingException {
+	public ValueDeserializer<?> createContextual(DeserializationContext ctxt, BeanProperty property) {
 		if (Objects.nonNull(property)) {
 			WithType annotation = property.getAnnotation(WithType.class);
 			if (null != annotation) {
@@ -118,25 +91,21 @@ public class WithTypeDeserializer extends JsonDeserializer<Object> implements Co
 		return ctxt.findContextualValueDeserializer(property.getType(), property);
 	}
 
-	public static class ObjectWithTypeDeserializer extends JsonDeserializer<Object> {
+	@Override
+	public Object deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
+		return null;
+	}
+
+	public static class ObjectWithTypeDeserializer extends ValueDeserializer<Object> {
 
 		private final WithTypeReference reference;
 
 		public ObjectWithTypeDeserializer(WithTypeReference reference) {
 			this.reference = reference;
 		}
-
-		/**
-		 * @param p    Parser used for reading JSON content
-		 * @param ctxt Context that can be used to access information about
-		 *             this deserialization activity.
-		 * @return
-		 * @throws IOException
-		 * @throws JacksonException
-		 */
 		@Override
-		public Object deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JacksonException {
-			JsonDeserializer<Object> deserializer = ctxt.findContextualValueDeserializer(reference.getJavaType(), null);
+		public Object deserialize(JsonParser p, DeserializationContext ctxt)  {
+			ValueDeserializer<Object> deserializer = ctxt.findContextualValueDeserializer(reference.getJavaType(), null);
 			Object object = deserializer.deserialize(p, ctxt);
 			return reference.getTransmit().apply(object);
 		}

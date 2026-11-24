@@ -9,7 +9,7 @@
 package com.glory.spark.core.snapshot.service.route;
 
 
-import com.glory.foundation.client.service.router.RouteService;
+import com.glory.foundation.client.router.RouteService;
 import com.glory.spark.core.snapshot.service.SnapshotService;
 
 /**

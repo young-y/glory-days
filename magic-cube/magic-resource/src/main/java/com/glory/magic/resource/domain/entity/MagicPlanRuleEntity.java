@@ -12,7 +12,7 @@ import com.glory.foundation.basic.type.converter.WithTypeMapConverter;
 import com.glory.foundation.data.model.converter.TypedListStringConverter;
 import com.glory.foundation.data.model.domain.entity.DomainEntityWithDynamicFields;
 import com.glory.foundation.basic.domain.BooleanEnum;
-import com.glory.magic.core.domain.type.RuleType;
+import com.glory.magic.domain.type.RuleType;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -232,5 +232,10 @@ public class MagicPlanRuleEntity extends DomainEntityWithDynamicFields {
 
     public void setParameters(Map<String, Object> parameters) {
         this.parameters = parameters;
+    }
+
+    @Override
+    public Long getPrimaryId() {
+        return getListId();
     }
 }

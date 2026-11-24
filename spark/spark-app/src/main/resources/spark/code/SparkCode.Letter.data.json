@@ -1,0 +1,31 @@
+[
+  {
+    "listId": 1,
+    "typeId": 1,
+    "name": "Letter1",
+    "code": "Letter1",
+    "tasks":[
+      {
+        "listId": 1,
+        "name": "Task1",
+        "code": "Task1"
+      },
+      {
+        "listId": 2,
+        "name": "Task2",
+        "code": "Task2"
+      },
+      {
+        "listId": 3,
+        "name": "Task3",
+        "code": "Task3"
+      }
+    ]
+  },
+  {
+    "listId": 2,
+    "typeId": 2,
+    "name": "SMS1",
+    "code": "SMS1"
+  }
+]

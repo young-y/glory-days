@@ -15,7 +15,7 @@ import jakarta.servlet.ServletRequest; /**
  * @descprition :
  *
  */
-
+@Deprecated
 @FunctionalInterface
 public interface SparkUserContextInitializer {
 

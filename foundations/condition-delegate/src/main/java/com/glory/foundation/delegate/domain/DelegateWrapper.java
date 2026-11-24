@@ -60,4 +60,8 @@ public class DelegateWrapper {
     public boolean accept(){
         return matchRule.test(conditions,key);
     }
+
+    public static DelegateWrapper create(List<String> conditions, String key){
+        return new DelegateWrapper(conditions,key);
+    }
 }

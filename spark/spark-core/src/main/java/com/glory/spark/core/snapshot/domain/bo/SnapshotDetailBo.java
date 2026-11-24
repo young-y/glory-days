@@ -35,13 +35,13 @@ public class SnapshotDetailBo extends DomainBoWithDynamicFields {
     private String taskCode;
 	private String tenant;
     private String traceId;
-    @Convert(converter = SourceFrom.SourceFromConverter.class)
+//    @Convert(converter = SourceFrom.SourceFromConverter.class)
     private SourceFrom source;
-    @Convert(converter = TaskStatus.TaskStatusConverter.class)
+//    @Convert(converter = TaskStatus.TaskStatusConverter.class)
     private TaskStatus status;
     private String message;
     private Long targetId;
-    @Convert(converter = RetryStrategy.RetryStrategyConverter.class)
+//    @Convert(converter = RetryStrategy.RetryStrategyConverter.class)
     private RetryStrategy strategy;
     private int retryIndex=0;
     private LocalDateTime lastRetryTime;

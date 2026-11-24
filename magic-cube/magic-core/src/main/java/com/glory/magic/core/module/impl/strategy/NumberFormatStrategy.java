@@ -10,7 +10,7 @@ package com.glory.magic.core.module.impl.strategy;
 
 import com.glory.magic.core.domain.context.RuntimeMetadata;
 import com.glory.magic.core.domain.node.ResultNode;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
 import com.glory.magic.core.module.component.strategy.MagicStrategy;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;

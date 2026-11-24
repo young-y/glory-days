@@ -10,9 +10,9 @@ package com.glory.magic.core.module.impl.strategy;
 
 import com.glory.magic.core.domain.context.MagicContext;
 import com.glory.magic.core.domain.context.RuntimeMetadata;
-import com.glory.magic.core.domain.node.MagicNode;
+import com.glory.magic.domain.node.MagicNode;
 import com.glory.magic.core.domain.node.ResultNode;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
 import com.glory.magic.core.module.component.strategy.MagicStrategy;
 import com.glory.magic.core.module.delegate.strategy.MagicStrategyDelegate;
 import org.springframework.beans.factory.annotation.Autowired;

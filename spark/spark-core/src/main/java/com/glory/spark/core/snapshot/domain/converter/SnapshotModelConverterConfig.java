@@ -38,10 +38,12 @@ public class SnapshotModelConverterConfig {
 			public SnapshotEntity convert(SnapshotBo bo) {
 				SnapshotEntity entity = new SnapshotEntity();
 				BeanUtils.copyProperties(bo, entity, bo.getIgnorePropertiesInSync().toArray(String[]::new));
-				Optional.ofNullable(bo.getDetails()).ifPresent(details->{
-					List<SnapshotDetailEntity> list = details.stream().map(detailBo -> DomainFactory.convert(detailBo,SnapshotDetailEntity.class)).toList();
-					entity.setDetails(list);
-				});
+				if (bo.isSaveDetails()){//Due to async reasons, Details are not saved in the process.
+					Optional.ofNullable(bo.getDetails()).ifPresent(details->{
+						List<SnapshotDetailEntity> list = details.stream().map(detailBo -> DomainFactory.convert(detailBo,SnapshotDetailEntity.class)).toList();
+						entity.setDetails(list);
+					});
+				}
 				return entity;
 			}
 		};
@@ -82,6 +84,10 @@ public class SnapshotModelConverterConfig {
 			public SnapshotDetailBo convert(SnapshotDetailEntity entity) {
 				SnapshotDetailBo bo = new SnapshotDetailBo();
 				BeanUtils.copyProperties(entity,bo);
+				Optional.ofNullable(entity.getSnapshot()).ifPresent(s->{
+					SnapshotBo snapshotBo = DomainFactory.convert(s,SnapshotBo.class);
+					bo.setSnapshot(snapshotBo);
+				});
 				return bo;
 			}
 		};

@@ -24,13 +24,13 @@ import org.springframework.stereotype.Component;
 
 public interface TaskAssembler<T,E> extends TaskSupport {
 
-    SparkResult<E> assemble(SparkContext<T> sparkContext);
+    SparkResult<E> assemble(SparkContext<T> context);
 
     @Component
     @Order(Integer.MAX_VALUE)
     class Impl<T,E> implements TaskAssembler<T,E> {
         @Override
-        public  SparkResult<E> assemble(SparkContext<T> sparkContext) {
+        public  SparkResult<E> assemble(SparkContext<T> context) {
             return null;
         }
     }

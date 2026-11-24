@@ -9,23 +9,25 @@
 package com.glory.foundation.basic.formater;
 
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
-import com.fasterxml.jackson.databind.module.SimpleModule;
-import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
-import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer;
-import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
-import com.fasterxml.jackson.datatype.jsr310.deser.LocalTimeDeserializer;
-import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateSerializer;
-import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
-import com.fasterxml.jackson.datatype.jsr310.ser.LocalTimeSerializer;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
+import tools.jackson.core.StreamReadFeature;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.PropertyNamingStrategies;
+import tools.jackson.databind.ext.javatime.deser.LocalDateDeserializer;
+import tools.jackson.databind.ext.javatime.deser.LocalDateTimeDeserializer;
+import tools.jackson.databind.ext.javatime.deser.LocalTimeDeserializer;
+import tools.jackson.databind.ext.javatime.ser.LocalDateSerializer;
+import tools.jackson.databind.ext.javatime.ser.LocalDateTimeSerializer;
+import tools.jackson.databind.ext.javatime.ser.LocalTimeSerializer;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.module.SimpleModule;
+import tools.jackson.databind.ser.std.ToStringSerializer;
 
-import java.text.SimpleDateFormat;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -45,7 +47,8 @@ public class GloryObjectFormater implements ObjectFormater {
 	@PostConstruct
 	public void initialize() {
 		if (null == mapper) {
-			mapper = provideNew();
+			JsonMapper.Builder builder = provideNew();
+			mapper=builder.build();
 		}
 	}
 
@@ -56,23 +59,27 @@ public class GloryObjectFormater implements ObjectFormater {
 	public ObjectMapper provide() {
 		if (null == mapper) {
 			synchronized (GloryObjectFormater.class){
-				mapper = provideNew();
+				initialize();
 			}
 		}
 		return mapper;
 	}
 
 	@Override
-	public ObjectMapper provideNew() {
-		ObjectMapper mapper = new ObjectMapper();
-		mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
-		initDateFormat(mapper);
-		initIgnoreUndefined(mapper);
-		initNameStrategy(mapper);
-		return mapper;
+	public JsonMapper.Builder provideNew() {
+		return JsonMapper.builder()
+				.changeDefaultPropertyInclusion(inclusion
+						-> inclusion.withValueInclusion(JsonInclude.Include.NON_NULL))
+				.addModule(initDateFormat())
+				.withConfigOverride(Instant.class,o->o.setFormat(JsonFormat.Value.forPattern(dateFormat)))
+				.defaultFormat(JsonFormat.Value.forPattern(dateFormat))
+				.enable(StreamReadFeature.IGNORE_UNDEFINED)
+				.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+				.propertyNamingStrategy(PropertyNamingStrategies.LOWER_CAMEL_CASE)
+				;
 	}
 
-	private void initDateFormat(ObjectMapper mapper) {
+	private SimpleModule initDateFormat() {
 		SimpleModule simpleModule = new SimpleModule();
 		simpleModule.addSerializer(Long.class, ToStringSerializer.instance);
 		simpleModule.addSerializer(Long.TYPE, ToStringSerializer.instance);
@@ -86,18 +93,7 @@ public class GloryObjectFormater implements ObjectFormater {
 		simpleModule.addSerializer(LocalTime.class, new LocalTimeSerializer(DateTimeFormatter.ofPattern(dateFormat)));
 		simpleModule.addDeserializer(LocalTime.class, new LocalTimeDeserializer(DateTimeFormatter.ofPattern(dateFormat)));
 		//Date
-		mapper.setDateFormat(new SimpleDateFormat(dateFormat));
-		mapper.registerModule(simpleModule);
+		return simpleModule;
 	}
 
-	@SuppressWarnings("ResultOfMethodCallIgnored")
-	private void initIgnoreUndefined(ObjectMapper mapper) {
-		mapper.getDeserializationConfig().withFeatures(JsonParser.Feature.IGNORE_UNDEFINED);
-		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-	}
-
-	private void initNameStrategy(ObjectMapper mapper) {
-		mapper.setPropertyNamingStrategy(PropertyNamingStrategies.LOWER_CAMEL_CASE);
-//		mapper.setPropertyNamingStrategy(PropertyNamingStrategies.UPPER_CAMEL_CASE);
-	}
 }

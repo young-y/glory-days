@@ -146,4 +146,9 @@ public class MagicPlanEntity extends DomainEntityWithDynamicFields {
     public void setCodes(List<MagicCodeEntity> codes) {
         this.codes = codes;
     }
+
+    @Override
+    public Long getPrimaryId() {
+        return getListId();
+    }
 }

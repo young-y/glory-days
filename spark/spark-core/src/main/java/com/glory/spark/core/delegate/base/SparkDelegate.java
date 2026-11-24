@@ -19,7 +19,7 @@ import java.util.List;
  * @descprition :
  *
  */
-
+@Deprecated
 public interface SparkDelegate<S> {
 
     S delegate(SparkContext<?> context);

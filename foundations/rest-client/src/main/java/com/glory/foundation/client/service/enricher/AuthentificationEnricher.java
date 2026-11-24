@@ -22,7 +22,7 @@ import java.util.List;
  * @descprition :
  *
  */
-
+@Deprecated(since = "springBoot4.2")
 public class AuthentificationEnricher implements HttpRequestEnricher {
 
 	private List<AuthorizationSupplier> suppliers;

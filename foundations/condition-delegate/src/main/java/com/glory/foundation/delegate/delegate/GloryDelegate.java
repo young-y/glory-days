@@ -25,12 +25,12 @@ public interface GloryDelegate<S> {
      * @param context
      * @return
      */
-    S delegate(DelegateContext context);
+    <T extends DelegateContext>S delegate(T context);
 
     /**
      * multiple delegate
      * @param context
      * @return
      */
-    List<S> delegates(DelegateContext context);
+    <T extends DelegateContext>List<S> delegates(T context);
 }

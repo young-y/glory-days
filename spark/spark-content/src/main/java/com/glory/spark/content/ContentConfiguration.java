@@ -9,9 +9,11 @@
 package com.glory.spark.content;
 
 
-import org.springframework.boot.autoconfigure.domain.EntityScan;
+import com.glory.foundation.basic.context.SpringYamlPropertySourceFactory;
+import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 /**
@@ -25,5 +27,6 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 @ComponentScan
 @EntityScan
 @EnableJpaRepositories
+@PropertySource(value = "classpath:spark-content.yml",factory = SpringYamlPropertySourceFactory.class)
 public class ContentConfiguration {
 }

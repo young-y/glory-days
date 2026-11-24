@@ -8,6 +8,7 @@
 
 package com.glory.app.rest;
 
+import com.glory.app.domain.RSACryptoResult;
 import com.glory.foundation.basic.crypto.CryptoType;
 import com.glory.foundation.basic.crypto.annotation.Secret;
 import com.glory.foundation.basic.crypto.domain.CryptoResult;
@@ -46,10 +47,8 @@ public class GloryCryptoRestful {
     public CryptoResult generateKey(@PathVariable("slatKey") String slatKey){
         String privateKey = privateKeyGenerator.generate(slatKey);
         String pubicKey = publicKeyGenerator.generate(slatKey);
-        CryptoResult re = CryptoResult.of(CryptoType.RSA);
+        RSACryptoResult re = new RSACryptoResult(pubicKey,privateKey);
         re.setText(slatKey);
-        re.setPrivateKey(privateKey);
-        re.setPublicKey(pubicKey);
         return re;
     }
 
@@ -57,7 +56,8 @@ public class GloryCryptoRestful {
     public CryptoResult getRSAKey(){
         Key publicKey = publicKeyProvider.provide();
         Key privateKey = privateKeyProvider.provide();
-        CryptoResult re = CryptoResult.of(CryptoType.RSA);
+        RSACryptoResult re = new RSACryptoResult();
+        re.setType(CryptoType.RSA);
         re.setPublicKey(Base64.getEncoder().encodeToString(publicKey.getEncoded()));
         re.setPrivateKey(Base64.getEncoder().encodeToString(privateKey.getEncoded()));
         return re;

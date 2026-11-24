@@ -23,27 +23,25 @@ import java.util.Set;
  *
  */
 @MappedSuperclass
-public abstract class DomainEntity implements DomainAware, AuditSupport {
+public abstract class DomainEntity implements DomainAware {
 
-	@Column(name = "create_by", nullable = false)
+	@Column(name = "create_by", nullable = false,updatable = false)
 	private long createBy;
 	@Column(name = "modified_by", nullable = false)
 	private long modifiedBy;
-	@Column(name = "create_time", nullable = false)
-	@Temporal(TemporalType.TIMESTAMP)
+	@Column(name = "create_time", nullable = false,updatable = false)
 	private LocalDateTime createTime;
 	@Column(name = "modified_time", nullable = false)
-	@Temporal(TemporalType.TIMESTAMP)
 	private LocalDateTime modifiedTime;
 
 	@Transient
 	protected transient Set<String> ignoredProperties = new HashSet<>(8);
-	{
-		ignoredProperties.add("createBy");
-		ignoredProperties.add("modifiedBy");
-		ignoredProperties.add("createTime");
-		ignoredProperties.add("modifiedTime");
-	}
+//	{
+//		ignoredProperties.add("createBy");
+//		ignoredProperties.add("modifiedBy");
+//		ignoredProperties.add("createTime");
+//		ignoredProperties.add("modifiedTime");
+//	}
 
 	@Override
 	@Transient

@@ -8,8 +8,8 @@
 
 package com.glory.magic.core.module.impl.exception;
 
-import com.glory.magic.core.domain.type.ExceptionStrategy;
-import com.glory.magic.core.exception.MagicException;
+import com.glory.magic.domain.type.ExceptionStrategy;
+import com.glory.magic.domain.exception.MagicException;
 import com.glory.magic.core.module.component.exception.ExceptionHandler;
 import jakarta.annotation.Nonnull;
 import org.slf4j.Logger;

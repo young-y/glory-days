@@ -8,12 +8,12 @@
 
 package com.glory.magic.resource.service.impl;
 
-import com.glory.foundation.basic.context.AppContext;
+import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.basic.domain.BooleanEnum;
 import com.glory.foundation.data.model.domain.converter.DomainFactory;
-import com.glory.magic.core.domain.plan.MagicPlanBo;
-import com.glory.magic.core.domain.plan.MagicPlanFilterBo;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.plan.MagicPlanBo;
+import com.glory.magic.domain.plan.MagicPlanFilterBo;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
 import com.glory.magic.resource.domain.bo.MagicQueryRequest;
 import com.glory.magic.resource.domain.bo.MagicQueryResponse;
 import com.glory.magic.resource.domain.entity.MagicPlanEntity;
@@ -62,7 +62,7 @@ public class MagicPlanServiceImpl implements MagicPlanService {
     public MagicPlanBo findByPlanCode(@Nonnull String planCode) {
         MagicQueryRequest request = new MagicQueryRequest();
         request.setPlanCode(planCode);
-        request.setTenant(AppContext.getTenantCode());
+        request.setTenant(ScopedContext.getTenantCode());
         MagicQueryResponse<MagicPlanBo> re = searchPlans(request);
         if (null != re && re.hasContent()){
             Optional<MagicPlanBo> first = re.getElements().stream().findFirst();

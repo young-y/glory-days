@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+ * Copyright (c) 2026. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
  * Morbi non lorem porttitor neque feugiat blandit. Ut vitae ipsum eget quam lacinia accumsan.
  * Etiam sed turpis ac ipsum condimentum fringilla. Maecenas magna.
  * Proin dapibus sapien vel ante. Aliquam erat volutpat. Pellentesque sagittis ligula eget metus.
@@ -8,55 +8,32 @@
 
 package com.glory.spark.core.compensate.service.route.impl;
 
-
-import com.glory.foundation.client.service.router.AbstractRouteService;
+import com.glory.foundation.client.router.AbstractRouteService;
+import com.glory.foundation.client.router.ServiceRouter;
 import com.glory.spark.core.compensate.model.CompensateRequest;
 import com.glory.spark.core.compensate.model.CompensateResponse;
+import com.glory.spark.core.compensate.service.CompensateService;
 import com.glory.spark.core.compensate.service.CompensateTransmitService;
 import com.glory.spark.core.compensate.service.route.CompensateTransmitRouteService;
-import com.glory.spark.core.helper.SparkHelper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
+import jakarta.annotation.Resource;
+import org.springframework.stereotype.Service;
 
 /**
- * @author : YY
- * @date : 2025/12/3
- * @descprition :
- *
+ * @author YY
+ * @date 2026/11/16
+ * @description: TODO
  */
-@Component
+@Service
 public class CompensateTransmitRouteServiceImpl extends AbstractRouteService<CompensateTransmitService> implements CompensateTransmitRouteService {
-	private SparkHelper helper;
+    @Override
+    public CompensateResponse transmit(CompensateRequest request) {
+        return select(request.getSnapshot().getAppName()).transmit(request);
+    }
 
-	/**
-	 * @param request
-	 * @return
-	 */
-	@Override
-	public CompensateResponse transmit(CompensateRequest request) {
-		return select(request.getSnapshot().getAppName()).transmit(request);
-	}
+    @Override
+    @Resource(name = "sparkHelper")
+    public void setRouter(ServiceRouter router) {
+        this.router = router;
+    }
 
-	/**
-	 * @param targetAppName
-	 * @return
-	 */
-	@Override
-	protected boolean isLocalRouter(String targetAppName) {
-		return helper.isCurrentApp(targetAppName);
-	}
-
-
-	/**
-	 * @return
-	 */
-	@Override
-	public String targetAppName() {
-		return helper.getMasterAppName();
-	}
-
-	@Autowired
-	public void setHelper(SparkHelper helper) {
-		this.helper = helper;
-	}
 }

@@ -9,12 +9,15 @@
 package com.glory.spark.content.service.route.impl;
 
 
-import com.glory.foundation.client.service.router.AbstractRouteService;
+import com.glory.foundation.client.router.AbstractRouteService;
+import com.glory.foundation.client.router.ServiceRouter;
 import com.glory.spark.content.domain.bo.*;
 import com.glory.spark.content.helper.ContentHelper;
 import com.glory.spark.content.service.SparkContentService;
 import com.glory.spark.content.service.route.SparkContentRouteService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.glory.spark.domain.content.bo.SparkContentBo;
+import com.glory.spark.domain.content.bo.SparkContentTrackBo;
+import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -28,22 +31,6 @@ import java.util.List;
 @Service
 public class SparkContentRouteServiceImpl extends AbstractRouteService<SparkContentService> implements SparkContentRouteService {
 	private ContentHelper helper;
-	/**
-	 * @param targetAppName
-	 * @return
-	 */
-	@Override
-	protected boolean isLocalRouter(String targetAppName) {
-		return helper.isContentApp(targetAppName);
-	}
-
-	/**
-	 * @return
-	 */
-	@Override
-	public String targetAppName() {
-		return helper.getAppName();
-	}
 
 	/**
 	 * @param contentBo
@@ -64,23 +51,21 @@ public class SparkContentRouteServiceImpl extends AbstractRouteService<SparkCont
 	}
 
 	/**
-	 * @param sparkCode
-	 * @param status
-	 * @return
-	 */
+     * @param sparkCode
+     * @return
+     */
 	@Override
-	public List<SparkContentBo> findBySparkCode(String sparkCode, Integer status) {
-		return select().findBySparkCode(sparkCode, status);
+	public List<SparkContentBo> findBySparkCode(String sparkCode) {
+		return select().findBySparkCode(sparkCode);
 	}
 
 	/**
 	 * @param taskCode
-	 * @param status
 	 * @return
 	 */
 	@Override
-	public List<SparkContentBo> findByTaskCode(String taskCode, Integer status) {
-		return select().findByTaskCode(taskCode, status);
+	public List<SparkContentBo> findByTaskCode(String taskCode) {
+		return select().findByTaskCode(taskCode);
 	}
 
 	/**
@@ -112,12 +97,11 @@ public class SparkContentRouteServiceImpl extends AbstractRouteService<SparkCont
 
 	/**
 	 * @param contentId
-	 * @param status
 	 * @return
 	 */
 	@Override
-	public List<SparkContentTrackBo> findByContentId(Long contentId, Integer status) {
-		return select().findByContentId(contentId, status);
+	public List<SparkContentTrackBo> findByContentId(Long contentId) {
+		return select().findByContentId(contentId);
 	}
 
 	/**
@@ -125,12 +109,13 @@ public class SparkContentRouteServiceImpl extends AbstractRouteService<SparkCont
 	 * @return
 	 */
 	@Override
-	public SparkContentResponse<SparkContentTrackBo> queryTracks(SparkContentTrackRequest request) {
+	public SparkContentResponse<SparkContentTrackBo> queryTracks(SparkContentRequest request) {
 		return select().queryTracks(request);
 	}
 
-	@Autowired
-	public void setHelper(ContentHelper helper) {
-		this.helper = helper;
+	@Override
+	@Resource(name = "contentHelper")
+	public void setRouter(ServiceRouter router) {
+		this.router = router;
 	}
 }

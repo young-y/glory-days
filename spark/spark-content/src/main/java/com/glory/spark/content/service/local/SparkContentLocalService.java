@@ -9,7 +9,7 @@
 package com.glory.spark.content.service.local;
 
 
-import com.glory.foundation.client.service.router.LocalService;
+import com.glory.foundation.client.router.LocalService;
 import com.glory.spark.content.service.SparkContentService;
 
 /**

@@ -12,6 +12,7 @@ package com.glory.foundation.basic.context;
 
 
 import com.glory.foundation.basic.domain.PropertyDesc;
+import com.glory.foundation.basic.domain.PropertyDescImpl;
 
 import java.time.ZoneId;
 import java.util.HashMap;
@@ -24,11 +25,10 @@ import java.util.Map;
  *
  */
 
-public class BaseTenant implements PropertyDesc {
+public class BaseTenant extends PropertyDescImpl {
     private String code;
     private String name;
     private ZoneId zoneId = ZoneId.systemDefault();
-    private final Map<String, Object> properties = new HashMap<>();
 
     public String getCode() {
         return code;
@@ -54,12 +54,4 @@ public class BaseTenant implements PropertyDesc {
         this.zoneId = zoneId;
     }
 
-    public Map<String, Object> getProperties() {
-        return properties;
-    }
-
-    @Override
-    public Object getValue(String key) {
-        return properties.get(key);
-    }
 }

@@ -9,10 +9,10 @@
 package com.glory.spark.app.example.rest;
 
 
-import com.glory.spark.core.compensate.model.CompensateItem;
+import com.glory.spark.core.compensate.model.CompensateDetail;
 import com.glory.spark.core.compensate.model.CompensateRequest;
 import com.glory.spark.core.compensate.model.CompensateResponse;
-import com.glory.spark.core.compensate.service.local.CompensateProcessLocalService;
+import com.glory.spark.core.compensate.service.local.CompensateLocalService;
 import com.glory.spark.core.compensate.service.local.CompensateTransmitLocalService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,23 +24,24 @@ import org.springframework.web.bind.annotation.RestController;
  * @author : YY
  * @date : 2025/12/3
  * @descprition :
- *
+ *	模拟远程服务端
  */
 @RestController
 @RequestMapping("/test/compensate")
 public class SparkCompensateRestful {
 	@Autowired
-	private CompensateTransmitLocalService transmitLocalService;
+	private CompensateLocalService service;
 	@Autowired
-	private CompensateProcessLocalService processLocalService;
+	private CompensateTransmitLocalService transmitService;
+
 	@PostMapping("/item/process")
-	public CompensateResponse process(@RequestBody CompensateItem item){
-		return processLocalService.process(item);
+	public CompensateResponse process(@RequestBody CompensateDetail item){
+		return service.process(item);
 	}
 
 	@PostMapping("/transmit")
 	public CompensateResponse process(@RequestBody CompensateRequest request){
-		return transmitLocalService.transmit(request);
+		return transmitService.transmit(request);
 	}
 
 }

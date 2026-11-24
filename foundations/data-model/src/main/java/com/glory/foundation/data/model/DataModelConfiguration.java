@@ -8,9 +8,10 @@
 
 package com.glory.foundation.data.model;
 
-import com.glory.foundation.basic.context.AppContext;
+import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.data.model.domain.audit.AuditAware;
 import com.glory.foundation.data.model.domain.converter.DomainConverter;
+import com.glory.foundation.data.model.resource.ResourceLoader;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
@@ -30,24 +31,23 @@ import java.util.Objects;
 @ComponentScan
 public class DataModelConfiguration {
 
-	@Value("${spark.glory.default.user-id:1}")
+	@Value("${glory.default.user-id:1}")
 	private long defaultUserId;
 
 	@Bean
 	@ConditionalOnMissingBean
 	public AuditAware auditAware() {
 		return (a) -> {
-			Long userId = AppContext.getUserId();
-			if (null == a.getCreateBy() || 0 == a.getCreateBy()) {
+			Long userId = ScopedContext.getUserId();
+			Long primaryId = a.getPrimaryId();
+			if (null == primaryId &&(null == a.getCreateBy() || 0 == a.getCreateBy())) {
                 a.setCreateBy(Objects.requireNonNullElseGet(userId, () -> defaultUserId));
 			}
-			if (null == a.getModifiedBy() ||0 == a.getModifiedBy()) {
-                a.setModifiedBy(Objects.requireNonNullElseGet(userId, () -> defaultUserId));
-			}
 			LocalDateTime now = LocalDateTime.now();
-			if (null == a.getCreateTime()) {
+			if (null ==primaryId&&null == a.getCreateTime()) {
 				a.setCreateTime(now);
 			}
+			a.setModifiedBy(Objects.requireNonNullElseGet(userId, () -> defaultUserId));
 			a.setModifiedTime(now);
 		};
 	}
@@ -58,4 +58,9 @@ public class DataModelConfiguration {
 		return o-> o;
 	}
 
+	@Bean
+	@ConditionalOnMissingBean
+	public ResourceLoader resourceLoader(){
+		return ()->{};
+	}
 }

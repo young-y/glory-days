@@ -25,6 +25,8 @@ import java.util.List;
 @Repository
 public interface SparkContentRepository extends JpaRepository<SparkContentEntity, Long>, JpaSpecificationExecutor<SparkContentEntity> {
 	List<SparkContentEntity> findBySparkCodeAndStatus(String sparkCode, Integer status);
+	List<SparkContentEntity> findBySparkCode(String sparkCode);
 
 	List<SparkContentEntity> findByTaskCodeAndStatus(String taskCode, Integer status);
+	List<SparkContentEntity> findByTaskCode(String taskCode);
 }

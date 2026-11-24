@@ -21,7 +21,7 @@ import java.util.List;
  * @descprition :
  *
  */
-
+@Deprecated
 public interface Selector {
 
     boolean match(SparkContext<?> context);

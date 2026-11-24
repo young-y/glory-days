@@ -9,7 +9,7 @@
 package com.glory.magic.app.exception;
 
 import com.glory.foundation.basic.domain.GloryResponse;
-import com.glory.magic.core.exception.MagicException;
+import com.glory.magic.domain.exception.MagicException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.ExceptionHandler;

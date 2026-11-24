@@ -35,9 +35,9 @@ public class EffectiveTypeFilter implements TypeFilter {
     @Override
     public <T> boolean filter(SparkContext<T> context) {
         if (helper.isValidateCompensate()){
-            return context.getTypeDesc().isEffective(context.getProcessDate());
+            return context.getSparkCodeSpec().isEffective(context.getProcessDate());
         }
-        return SourceFrom.Compensate == context.getSource() || context.getTypeDesc().isEffective(context.getProcessDate());
+        return SourceFrom.Compensate == context.getSource() || context.getSparkCodeSpec().isEffective(context.getProcessDate());
     }
 
     @Autowired

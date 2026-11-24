@@ -11,7 +11,8 @@ package com.glory.spark.core.compensate.model;
 
 import com.glory.spark.core.domain.type.RetryStrategy;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotBo;
-import jakarta.persistence.Convert;
+
+import java.util.List;
 
 /**
  * @author : YY
@@ -22,9 +23,9 @@ import jakarta.persistence.Convert;
 
 public class CompensateRequest {
 	private SnapshotBo snapshot;
-	@Convert(converter = RetryStrategy.RetryStrategyConverter.class)
 	private RetryStrategy strategy = RetryStrategy.Fail;
 	private boolean sync = true;
+	private List<CompensateDetail> details;
 
 	public SnapshotBo getSnapshot() {
 		return snapshot;
@@ -48,5 +49,13 @@ public class CompensateRequest {
 
 	public void setSync(boolean sync) {
 		this.sync = sync;
+	}
+
+	public List<CompensateDetail> getDetails() {
+		return details;
+	}
+
+	public void setDetails(List<CompensateDetail> details) {
+		this.details = details;
 	}
 }

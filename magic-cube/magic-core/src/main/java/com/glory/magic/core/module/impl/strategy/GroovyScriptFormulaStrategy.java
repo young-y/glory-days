@@ -8,12 +8,12 @@
 
 package com.glory.magic.core.module.impl.strategy;
 
+import com.glory.magic.core.module.component.strategy.MagicStrategy;
 import com.glory.magic.core.domain.context.MagicContext;
 import com.glory.magic.core.domain.context.RuntimeMetadata;
-import com.glory.magic.core.domain.node.MagicNode;
+import com.glory.magic.domain.node.MagicNode;
 import com.glory.magic.core.domain.node.ResultNode;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
-import com.glory.magic.core.module.component.strategy.MagicStrategy;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
 import groovy.lang.Binding;
 import groovy.lang.GroovyShell;
 import groovy.lang.Script;
@@ -74,10 +74,10 @@ public class GroovyScriptFormulaStrategy implements MagicStrategy {
                         String str = value.toString();
                         if (str.contains(KEY_PREFIX_CACHE_SIGNAL_SPLIT)){//split cacheEventKey and node input path
                             String[] keys = str.split(KEY_PREFIX_CACHE_SIGNAL_SPLIT);//format :cacheEventKey;nodePath
-                            MagicContext cache = context.getResult().getPublishCacheEventContext(keys[0], keys[1]);
+                            MagicContext cache = context.getPublishCacheEventContext(keys[0], keys[1]);
                             putParameters(pk,cache.getNode().getValue(),newParameters);
                         }else {//if it can't provide input,get the first publishCacheEvent
-                            MagicContext cache = context.getResult().getPublishCacheEventContext(str,null);
+                            MagicContext cache = context.getPublishCacheEventContext(str,null);
                             putParameters(pk,cache.getNode().getValue(),newParameters);
                         }
                     }else  if (key.startsWith(KEY_PREFIX_CACHE_ALL)){//usually used on global rule type
@@ -109,12 +109,12 @@ public class GroovyScriptFormulaStrategy implements MagicStrategy {
     }
 
     private void putParameters(String key,Object value,Map<String, Object> parameters) {
-        Assert.notNull(value, "please check your formula parameter["+key+"] value is null");
+        Assert.notNull(value, "please check your formula parameter[%s] value is null".formatted( key));
         parameters.put(key,value);
     }
 
     private Double getSumCacheValues(MagicContext context,String cacheEventKey){
-        List<MagicContext> contextList = context.getResult().getPublishCacheEventContexts(cacheEventKey);
+        List<MagicContext> contextList = context.getPublishCacheEventContexts(cacheEventKey);
         return contextList.stream().mapToDouble(c->{
             Object value = c.getNode().getValue();
             return value instanceof BigDecimal ? ((BigDecimal) value).doubleValue() : Double.parseDouble(value.toString());

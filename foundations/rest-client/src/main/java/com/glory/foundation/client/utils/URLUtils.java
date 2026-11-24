@@ -23,7 +23,7 @@ import java.util.Optional;
  * @descprition :
  *
  */
-
+@Deprecated(since = "springBoot4.2")
 public final class URLUtils {
 
 	/***

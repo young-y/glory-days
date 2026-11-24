@@ -22,7 +22,7 @@ import java.time.LocalDateTime;
  *
  */
 @Entity
-@Table(name = "T_SPARK_CONTENT_TRACE")
+@Table(name = "T_SPARK_CONTENT_TRACK")
 public class SparkContentTrackEntity extends DomainEntityWithDynamicFields {
 	@Id
 	@Column(name = "TRACK_ID",nullable = false,unique = true)
@@ -44,9 +44,8 @@ public class SparkContentTrackEntity extends DomainEntityWithDynamicFields {
 	private String file;
 	@Column(name = "CONTENT")
 	private String content;
-	@Column(name = "TRACE_TIME",nullable = false)
-	@Temporal(TemporalType.TIMESTAMP)
-	private LocalDateTime trackTime;
+	@Column(name = "TRACK_DATE",nullable = false)
+	private LocalDateTime trackDate;
 	@Column(name = "INDEX")
 	private int index;
 
@@ -122,12 +121,12 @@ public class SparkContentTrackEntity extends DomainEntityWithDynamicFields {
 		this.content = content;
 	}
 
-	public LocalDateTime getTrackTime() {
-		return trackTime;
+	public LocalDateTime getTrackDate() {
+		return trackDate;
 	}
 
-	public void setTrackTime(LocalDateTime trackTime) {
-		this.trackTime = trackTime;
+	public void setTrackDate(LocalDateTime trackDate) {
+		this.trackDate = trackDate;
 	}
 
 	public int getIndex() {
@@ -136,5 +135,10 @@ public class SparkContentTrackEntity extends DomainEntityWithDynamicFields {
 
 	public void setIndex(int index) {
 		this.index = index;
+	}
+
+	@Override
+	public Long getPrimaryId() {
+		return getTrackId();
 	}
 }

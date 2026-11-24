@@ -9,10 +9,8 @@
 package com.glory.spark.core.snapshot.restful;
 
 
-import com.glory.spark.core.domain.type.TaskStatus;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotBo;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotDetailBo;
-import com.glory.spark.core.snapshot.domain.bo.SnapshotItemBo;
 import com.glory.spark.core.snapshot.domain.rest.SnapshotRequest;
 import com.glory.spark.core.snapshot.domain.rest.SnapshotResponse;
 import com.glory.spark.core.snapshot.service.route.SnapshotRouteService;
@@ -34,9 +32,9 @@ public class SnapshotRestful {
 	@Autowired
 	private SnapshotRouteService service;
 
-	@GetMapping("/{snapshotId}/{includeDetail}")
-	public SnapshotBo findById(@PathVariable("snapshotId") Long snapshotId, @PathVariable("includeDetail") boolean includeDetail){
-		return service.findById(snapshotId,includeDetail);
+	@GetMapping("/find/{snapshotId}")
+	public SnapshotBo findById(@PathVariable("snapshotId") Long snapshotId){
+		return service.findById(snapshotId);
 	}
 
 	@PostMapping("/save")
@@ -49,19 +47,19 @@ public class SnapshotRestful {
 		return service.querySnapshots(request);
 	}
 
-	@GetMapping("/detail/{detailId}")
+	@GetMapping("/detail/find/{detailId}")
 	public SnapshotDetailBo findByDetailId(@PathVariable("detailId") Long detailId){
 		return service.findByDetailId(detailId);
 	}
 
-	@GetMapping("/detail/all/{snapshotId}")
+	@GetMapping("/detail/findBySnapshot/{snapshotId}")
 	public SnapshotResponse<SnapshotDetailBo> findBySnapshotId(@PathVariable("snapshotId") Long snapshotId){
 		return service.findBySnapshotId(snapshotId);
 	}
 
-	@GetMapping("/detail/{taskCode}/{status}")
-	public SnapshotResponse<SnapshotDetailBo> findByTaskCodeAndStatus(@PathVariable("taskCode") String taskCode, @PathVariable("status") Integer status){
-		return service.findByTaskCodeAndStatus(taskCode, TaskStatus.fromPersistableValue(status));
+	@GetMapping("/detail/findByCode/{taskCode}")
+	public SnapshotResponse<SnapshotDetailBo> findByTaskCode(@PathVariable("taskCode") String taskCode){
+		return service.findByTaskCode(taskCode);
 	}
 
 	@PostMapping("/detail/save")
@@ -75,11 +73,6 @@ public class SnapshotRestful {
 	@PostMapping("/detail/query")
 	public SnapshotResponse<SnapshotDetailBo> queryDetails(@RequestBody SnapshotRequest request){
 		return service.queryDetails(request);
-	}
-
-	@PostMapping("/item/query")
-	public SnapshotResponse<SnapshotItemBo> querySnapshotDetails(@RequestBody SnapshotRequest request){
-		return service.querySnapshotDetails(request);
 	}
 
 }

@@ -11,7 +11,7 @@ package com.glory.spark.core.delegate.filter;
 
 import com.glory.spark.core.component.filter.strategy.StrategyFilter;
 import com.glory.spark.core.context.SparkContext;
-import com.glory.spark.core.delegate.base.AbstractDelegate;
+import com.glory.foundation.delegate.delegate.AbstractDelegate;
 import com.glory.spark.core.domain.type.SourceFrom;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;

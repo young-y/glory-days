@@ -9,7 +9,7 @@
 package com.glory.spark.resource.repository;
 
 
-import com.glory.spark.resource.domain.entity.SparkTypeDefinitionEntity;
+import com.glory.spark.resource.domain.entity.SparkTypeEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
@@ -21,5 +21,7 @@ import org.springframework.stereotype.Repository;
  *
  */
 @Repository
-public interface SparkTypeRepository extends JpaRepository<SparkTypeDefinitionEntity, Long>, JpaSpecificationExecutor<SparkTypeDefinitionEntity> {
+public interface SparkTypeRepository extends JpaRepository<SparkTypeEntity, Long>, JpaSpecificationExecutor<SparkTypeEntity> {
+
+    SparkTypeEntity findByTypeAndTenant(String type, String tenant);
 }

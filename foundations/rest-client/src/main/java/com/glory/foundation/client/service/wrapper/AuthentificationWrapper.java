@@ -17,7 +17,7 @@ import java.util.Optional; /**
  * @descprition :
  *
  */
-
+@Deprecated(since = "springBoot4.2")
 public class AuthentificationWrapper {
 	public static final String AUTH_2 = "Auth2";
 	public static final String BASE_64 = "Base64";

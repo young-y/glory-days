@@ -12,7 +12,7 @@ import com.glory.foundation.delegate.delegate.AbstractDelegate;
 import com.glory.magic.core.domain.context.MagicContext;
 import com.glory.magic.core.domain.context.RuntimeMetadata;
 import com.glory.magic.core.domain.node.ResultNode;
-import com.glory.magic.core.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.plan.MagicPlanRuleBo;
 import com.glory.magic.core.module.component.strategy.MagicStrategy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

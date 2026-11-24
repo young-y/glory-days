@@ -25,7 +25,7 @@ import java.util.Optional;
  * @descprition :
  *
  */
-
+@Deprecated(since = "springBoot4.2")
 public class UrlWrapper {
 	private String apiName;
 	private String targetAppName;

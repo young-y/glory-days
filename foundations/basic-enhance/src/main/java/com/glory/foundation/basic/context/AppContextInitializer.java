@@ -17,5 +17,5 @@ import jakarta.servlet.ServletRequest;
  */
 @FunctionalInterface
 public interface AppContextInitializer {
-    void initialize(ServletRequest request);
+    BaseContext initialize(ServletRequest request);
 }

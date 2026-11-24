@@ -34,4 +34,6 @@ public interface AuditSupport {
     void setModifiedBy(Long userId);
 
     Long getModifiedBy();
+
+    Long getPrimaryId();
 }

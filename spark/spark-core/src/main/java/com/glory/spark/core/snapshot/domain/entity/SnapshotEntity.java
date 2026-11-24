@@ -42,7 +42,7 @@ public class SnapshotEntity extends DomainEntityWithDynamicFields {
 	@Column(name = "TENANT")
 	private String tenant;
 	@Column(name = "PROCESS_DATE")
-	@Temporal(TemporalType.TIMESTAMP)
+//	@Temporal(TemporalType.TIMESTAMP)
 	private LocalDateTime processDate;
 	@Column(name = "SOURCE", nullable = false)
 	@Convert(converter = SourceFrom.SourceFromConverter.class)
@@ -62,7 +62,7 @@ public class SnapshotEntity extends DomainEntityWithDynamicFields {
 	private String refType;
 
 	@OneToMany
-	@JoinColumn(name = "SNAPSHOT_ID")
+//	@JoinColumn(name = "SNAPSHOT_ID")
 	@Transient
 	private List<SnapshotDetailEntity> details;
 
@@ -196,5 +196,10 @@ public class SnapshotEntity extends DomainEntityWithDynamicFields {
 
 	public void setDetails(List<SnapshotDetailEntity> details) {
 		this.details = details;
+	}
+
+	@Override
+	public Long getPrimaryId() {
+		return getSnapshotId();
 	}
 }

@@ -11,7 +11,7 @@ package com.glory.spark.core.delegate.controller;
 
 import com.glory.spark.core.component.controller.TypeController;
 import com.glory.spark.core.context.SparkContext;
-import com.glory.spark.core.delegate.base.AbstractDelegate;
+import com.glory.foundation.delegate.delegate.AbstractDelegate;
 import com.glory.spark.core.domain.SparkResult;
 import org.springframework.stereotype.Component;
 
