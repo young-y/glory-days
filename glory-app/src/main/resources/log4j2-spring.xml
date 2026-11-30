@@ -7,10 +7,10 @@
   ~ Vestibulum commodo. Ut rhoncus gravida arcu.
   -->
 
-<Configuration status="INFO" >
+<Configuration status="INFO" packages="com.glory.app.log4j2">
     <Properties>
         <!-- 定义日志格式和路径 -->
-        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %dmsg%n</Property>
+        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %clr{%-5level} %logger{36} - %mg%n</Property>
         <Property name="LOG_DIR">./logs</Property>
         <Property name="APP_NAME">glory</Property>
     </Properties>

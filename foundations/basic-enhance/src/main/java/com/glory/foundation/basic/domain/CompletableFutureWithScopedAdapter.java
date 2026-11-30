@@ -8,6 +8,7 @@
 
 package com.glory.foundation.basic.domain;
 
+import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.function.Supplier;
@@ -19,19 +20,20 @@ import java.util.function.Supplier;
  */
 public interface CompletableFutureWithScopedAdapter {
 
-    @SuppressWarnings("preview")
-    default <T, R> CompletableFuture<T> supplyAsyncWithCall(ScopedValue<R> scopedKey, R scopedValue, Supplier<T> supplier, Executor executor){
+
+    default <T, R,E extends Exception> CompletableFuture<T> supplyAsyncWithCall(ScopedValue<R> scopedKey, R scopedValue, ScopedValue.CallableOp<T,E> callable, Executor executor){
         return CompletableFuture.supplyAsync(()->{
             try {
-                return ScopedValue.callWhere(scopedKey,scopedValue,supplier::get);
+                return ScopedValue.where(scopedKey,scopedValue).call(callable);
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
+
         }, executor);
     }
 
     @SuppressWarnings("preview")
     default <R> void supplyAsyncWithRun(ScopedValue<R> scopedKey, R scopedValue, Runnable runnable, Executor executor){
-         CompletableFuture.runAsync(()-> ScopedValue.runWhere(scopedKey,scopedValue, runnable), executor);
+         CompletableFuture.runAsync(()-> ScopedValue.where(scopedKey,scopedValue).run(runnable), executor);
     }
 }

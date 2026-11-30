@@ -32,7 +32,6 @@ public interface MagicEngine extends CompletableFutureWithScopedAdapter {
         return execute(MagicRequest.create(planCode,data));
     }
 
-    @SuppressWarnings("preview")
     default <T,R>void executeAsync(@Nonnull MagicRequest<T> request,MagicCallback<MagicResponse<R>> callback){
         BaseContext baseContext = ScopedContext.APP_BASE.get();
         CompletableFuture<MagicResponse<R>> future = supplyAsyncWithCall(ScopedContext.APP_BASE, baseContext

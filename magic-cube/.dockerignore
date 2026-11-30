@@ -1,0 +1,41 @@
+# Maven 构建产物（由 Docker 内重新构建）
+#magic-snapshot/target/
+#magic-domain/target/
+#magic-core/target/
+#magic-resource/target/
+#!magic-app/target/
+
+# IDE 文件
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+
+# 版本控制
+.git/
+.gitignore
+.gitattributes
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.swp
+*.tmp
+*.cache
+.DS_Store
+
+# 文档
+README.md
+*.md
+docs/
+
+# Docker 相关
+Dockerfile
+docker-compose.yml
+.dockerignore

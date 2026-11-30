@@ -2,8 +2,8 @@
 <Configuration status="INFO" >
     <Properties>
         <!-- 定义日志格式和路径 -->
-        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%-10t] %clr{%-5level} %logger{36} - %dm%n</Property>
-        <Property name="APP_NAME">magic cube</Property>
+        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%-10t] %clr{%-5level} %logger{36} - %msg%n</Property>
+        <Property name="APP_NAME">spark</Property>
     </Properties>
 
     <Appenders>
