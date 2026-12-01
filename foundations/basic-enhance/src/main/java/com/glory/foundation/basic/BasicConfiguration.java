@@ -34,11 +34,13 @@ import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
@@ -67,6 +69,14 @@ public class BasicConfiguration {
 	private String virtualThreadNamePrefix ;
 	@Value("${spring.task.execution.virtual-thread-start:1}")
 	private long virtualThreadStart ;
+	@Value("${glory.async.executor.max-pool-size:50}")
+	private int maxPoolSize;
+	@Value("${glory.async.executor.core-pool-size:20}")
+	private int corePoolSize;
+	@Value("${glory.async.executor.queue-capacity:20}")
+	private int queueCapacity;
+	@Value("${glory.async.executor.thread-name-prefix:async-}")
+	private String asyncThreadNamePrefix ;
 
 	@Bean
 	@ConditionalOnMissingBean
@@ -93,19 +103,15 @@ public class BasicConfiguration {
 			String userId = ((RequestFacade) request).getHeader("x-glory-user-id");
 			BaseUser user = new BaseUser();
 			if(userId != null){
-				AppContext.setUserId(Long.parseLong(userId));
 				user.setUserId(Long.parseLong(userId));
 			}else {
-				AppContext.setUserId(defaultUserId);
 				user.setUserId(defaultUserId);
 			}
 			String tenantCode = ((RequestFacade) request).getHeader("x-glory-tenant-code");
 			BaseTenant tenant = new BaseTenant();
 			if(tenantCode != null){
-				AppContext.setTenantCode(tenantCode);
 				tenant.setCode(tenantCode);
 			}else {
-				AppContext.setTenantCode(defaultTenantCode);
 				tenant.setCode(defaultTenantCode);
 			}
 			user.setTenant( tenant);
@@ -113,11 +119,7 @@ public class BasicConfiguration {
 			if(traceId == null){
 				traceId = UUID.randomUUID().toString();
 			}
-			AppContext.setTraceId(traceId);
 			String authorization = ((RequestFacade) request).getHeader("x-glory-authorization");
-			AppContext.setAuthorization(authorization);
-			AppContext.setUser(user);
-			AppContext.setTenant(tenant);
 			return new BaseContext(traceId, authorization, user, tenant);
 		};
 	}
@@ -176,4 +178,28 @@ public class BasicConfiguration {
 		ThreadFactory factory = Thread.ofVirtual().name(virtualThreadNamePrefix, virtualThreadStart).factory();
 		return Executors.newThreadPerTaskExecutor(factory);
 	}
+
+
+
+    @Bean("asyncExecutor")
+    @ConditionalOnMissingBean(name = "asyncExecutor")
+    public Executor asyncExecutor(){
+        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(corePoolSize);
+        executor.setMaxPoolSize(maxPoolSize);
+        executor.setQueueCapacity(queueCapacity);
+        executor.setThreadNamePrefix(asyncThreadNamePrefix);
+        executor.setTaskDecorator((r)->{
+            Map<String, Object> contextMap = GloryThreadContextHolder.getContextMap();
+			return ()->{
+                try{
+                    GloryThreadContextHolder.setMap(contextMap);
+                    r.run();
+                }finally {
+                    GloryThreadContextHolder.clear();
+                }
+            };
+        });
+        return executor;
+    }
 }
