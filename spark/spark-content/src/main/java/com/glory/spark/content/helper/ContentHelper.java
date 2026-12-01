@@ -10,7 +10,7 @@ package com.glory.spark.content.helper;
 
 
 import com.glory.foundation.client.router.ServiceRouter;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -32,7 +32,7 @@ public class ContentHelper implements ServiceRouter {
 		return appName.equalsIgnoreCase(contentAppName);
 	}
 
-	public boolean isCurrentApp(@Nonnull String appName){
+	public boolean isCurrentApp(@NonNull String appName){
 		return this.appName.equals(appName);
 	}
 

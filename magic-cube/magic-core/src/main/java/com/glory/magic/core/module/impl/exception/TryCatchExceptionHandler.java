@@ -8,10 +8,10 @@
 
 package com.glory.magic.core.module.impl.exception;
 
-import com.glory.magic.domain.type.ExceptionStrategy;
-import com.glory.magic.domain.exception.MagicException;
 import com.glory.magic.core.module.component.exception.ExceptionHandler;
-import jakarta.annotation.Nonnull;
+import com.glory.magic.domain.exception.MagicException;
+import com.glory.magic.domain.type.ExceptionStrategy;
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -27,7 +27,7 @@ import java.util.List;
 public class TryCatchExceptionHandler implements ExceptionHandler {
     private final Logger logger = LoggerFactory.getLogger(TryCatchExceptionHandler.class);
     @Override
-    public void handle(@Nonnull MagicException e) {
+    public void handle(@NonNull MagicException e) {
         e.setInterrupted( true);
         logger.error(">> Exception:",e);
     }

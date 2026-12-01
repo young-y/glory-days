@@ -8,8 +8,7 @@
 
 package com.glory.foundation.basic.formater;
 
-
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.Assert;
 
 import java.text.DateFormat;
@@ -33,15 +32,15 @@ public interface DateFormater {
 	DateFormat getFormat(String patten);
 
 
-	default Date parse(@Nonnull String dateStr){
+	default Date parse(@NonNull String dateStr){
 		return parse(dateStr,getFormat(null));
 	}
 
-	default Date parse(@Nonnull String dateStr,@Nonnull String patten){
+	default Date parse(@NonNull String dateStr,@NonNull String patten){
 		return parse(dateStr,getFormat(patten));
 	}
 
-	default Date parse(@Nonnull String dateStr, DateFormat format){
+	default Date parse(@NonNull String dateStr, DateFormat format){
 		Assert.hasLength(dateStr,"date string is empty.");
 		try {
 			return format.parse(dateStr);
@@ -50,41 +49,41 @@ public interface DateFormater {
 		}
 	}
 
-	default LocalDateTime parseLocal(@Nonnull String str){
+	default LocalDateTime parseLocal(@NonNull String str){
 		return parseLocal(str,getFormatter(null));
 	}
 
-	default LocalDateTime parseLocal(@Nonnull String str,String patten){
+	default LocalDateTime parseLocal(@NonNull String str,String patten){
 		return parseLocal(str,getFormatter(patten));
 	}
 
-	default LocalDateTime parseLocal(@Nonnull String str,DateTimeFormatter formatter){
+	default LocalDateTime parseLocal(@NonNull String str,DateTimeFormatter formatter){
 		Assert.hasLength(str,"LocalDateTime string is empty.");
 		return LocalDateTime.parse(str,formatter);
 	}
 
-	default LocalDate parseLocalDate(@Nonnull String str){
+	default LocalDate parseLocalDate(@NonNull String str){
 		return parseLocalDate(str,getFormatter(null));
 	}
 
-	default LocalDate parseLocalDate(@Nonnull String str,String patten){
+	default LocalDate parseLocalDate(@NonNull String str,String patten){
 		return parseLocalDate(str,getFormatter(patten));
 	}
 
-	default LocalDate parseLocalDate(@Nonnull String str, DateTimeFormatter formatter){
+	default LocalDate parseLocalDate(@NonNull String str, DateTimeFormatter formatter){
 		Assert.hasLength(str,"LocalDateTime string is empty.");
 		return LocalDate.parse(str,formatter);
 	}
 
-	default LocalTime parseLocalTime(@Nonnull String str){
+	default LocalTime parseLocalTime(@NonNull String str){
 		return parseLocalTime(str,getFormatter(null));
 	}
 
-	default LocalTime parseLocalTime(@Nonnull String str,String patten){
+	default LocalTime parseLocalTime(@NonNull String str,String patten){
 		return parseLocalTime(str,getFormatter(patten));
 	}
 
-	default LocalTime parseLocalTime(@Nonnull String str, DateTimeFormatter formatter){
+	default LocalTime parseLocalTime(@NonNull String str, DateTimeFormatter formatter){
 		Assert.hasLength(str,"LocalTime string is empty.");
 		return LocalTime.parse(str,formatter);
 	}

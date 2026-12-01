@@ -11,7 +11,7 @@ package com.glory.magic.core.module.delegate.processor;
 import com.glory.foundation.delegate.delegate.AbstractDelegate;
 import com.glory.magic.core.domain.context.MagicContext;
 import com.glory.magic.core.module.component.processor.MagicProcessor;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Component;
 
 /**
@@ -22,7 +22,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class MagicProcessorDelegate extends AbstractDelegate<MagicProcessor> {
 
-    public void process(@Nonnull MagicContext context){
+    public void process(@NonNull MagicContext context){
         delegate(context).process(context);
     }
 }

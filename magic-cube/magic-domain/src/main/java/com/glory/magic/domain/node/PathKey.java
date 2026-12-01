@@ -9,7 +9,7 @@
 package com.glory.magic.domain.node;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.Assert;
 
 /**
@@ -24,7 +24,7 @@ public class PathKey {
     private String name;
     private Integer index;
 
-    public PathKey(@Nonnull String name, @Nonnull Integer index) {
+    public PathKey(@NonNull String name, @NonNull Integer index) {
         setName(name);
         setIndex(index);
     }
@@ -35,7 +35,7 @@ public class PathKey {
     }
 
 
-    public void setName(@Nonnull String name) {
+    public void setName(@NonNull String name) {
         Assert.doesNotContain(name, GAP_SEPARATOR, "The name of PathKey can not contains GAP_SEPARATOR[#].");
         if (name.contains(INDEX_SEPARATOR)) {
             String[] names = name.split(INDEX_SEPARATOR);

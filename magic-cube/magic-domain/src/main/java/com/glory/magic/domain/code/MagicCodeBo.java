@@ -9,9 +9,9 @@
 package com.glory.magic.domain.code;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.glory.foundation.data.model.domain.bo.DomainBoWithDynamicFields;
 import com.glory.foundation.basic.domain.BooleanEnum;
-import jakarta.annotation.Nonnull;
+import com.glory.foundation.data.model.domain.bo.DomainBoWithDynamicFields;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
@@ -98,14 +98,14 @@ public class MagicCodeBo extends DomainBoWithDynamicFields {
      * @return
      */
     @JsonIgnore
-    public MagicCodeItemBo findItem(@Nonnull String srcValue) {
+    public MagicCodeItemBo findItem(@NonNull String srcValue) {
         if (items != null){
             return items.stream().filter(item -> item.getSrcValue().equals(srcValue)).findFirst().orElse(null);
         }
         return null;
     }
     @JsonIgnore
-    public MagicCodeItemBo findItem(@Nonnull String srcValue, @Nonnull String srcValue1) {
+    public MagicCodeItemBo findItem(@NonNull String srcValue, @NonNull String srcValue1) {
         if (items != null){
             return items.stream().filter(item
                     ->item.getEnabled().isTrue()

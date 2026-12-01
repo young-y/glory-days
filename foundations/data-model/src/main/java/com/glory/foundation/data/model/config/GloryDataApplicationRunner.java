@@ -10,8 +10,8 @@ package com.glory.foundation.data.model.config;
 
 
 import com.glory.foundation.data.model.domain.type.PersistableEnumConverterFactory;
-import jakarta.annotation.Nonnull;
 import jakarta.annotation.Resource;
+import org.jspecify.annotations.NonNull;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.convert.ConversionService;
@@ -39,7 +39,7 @@ public class GloryDataApplicationRunner implements ApplicationRunner {
 			((ConverterRegistry) this.mvcConversionService).addConverterFactory(new PersistableEnumConverterFactory());
 			((ConverterRegistry) this.mvcConversionService).addConverter(new Converter<Integer, Boolean>() {
 				@Override
-				public Boolean convert(@Nonnull Integer source) {
+				public Boolean convert(@NonNull Integer source) {
 					return source == 1;
 				}
 			});

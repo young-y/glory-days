@@ -10,7 +10,7 @@ package com.glory.foundation.client.service.wrapper;
 
 
 import com.glory.foundation.client.utils.URLUtils;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.core.env.Environment;
 import org.springframework.util.Assert;
 import org.springframework.util.StringUtils;
@@ -41,12 +41,12 @@ public class UrlWrapper {
 		return uriVariables;
 	}
 
-	public UrlWrapper addUriVariable(@Nonnull String name, @Nonnull Object value) {
+	public UrlWrapper addUriVariable(@NonNull String name, @NonNull Object value) {
 		uriVariables.put(name, value);
 		return this;
 	}
 
-	public void setUriVariables(@Nonnull Map<String, Object> uriVariables) {
+	public void setUriVariables(@NonNull Map<String, Object> uriVariables) {
 		this.uriVariables.putAll(uriVariables);
 	}
 

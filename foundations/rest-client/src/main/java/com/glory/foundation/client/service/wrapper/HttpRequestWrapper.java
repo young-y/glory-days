@@ -8,8 +8,7 @@
 
 package com.glory.foundation.client.service.wrapper;
 
-
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -47,7 +46,7 @@ public class HttpRequestWrapper<T, S> {
 		return method;
 	}
 
-	public HttpRequestWrapper<T, S> setMethod(@Nonnull HttpMethod method) {
+	public HttpRequestWrapper<T, S> setMethod(@NonNull HttpMethod method) {
 		this.method = method;
 		return this;
 	}
@@ -64,7 +63,7 @@ public class HttpRequestWrapper<T, S> {
 		return this;
 	}
 
-	public HttpRequestWrapper<T, S> setHeaders(@Nonnull HttpHeaders headers) {
+	public HttpRequestWrapper<T, S> setHeaders(@NonNull HttpHeaders headers) {
 		getHeaders().addAll(headers);
 		return this;
 	}
@@ -161,12 +160,12 @@ public class HttpRequestWrapper<T, S> {
 		return properties;
 	}
 
-	public  HttpRequestWrapper<T, S> addProperty(@Nonnull String key,@Nonnull Object value){
+	public  HttpRequestWrapper<T, S> addProperty(@NonNull String key,@NonNull Object value){
 		this.properties.put(key, value);
 		return  this;
 	}
 
-	public void setProperties(@Nonnull Map<String, Object> properties) {
+	public void setProperties(@NonNull Map<String, Object> properties) {
 		this.properties.putAll(properties);
 	}
 

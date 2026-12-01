@@ -12,7 +12,7 @@ package com.glory.spark.core.delegate.filter;
 import com.glory.foundation.delegate.delegate.AbstractDelegate;
 import com.glory.spark.core.component.filter.task.TaskFilter;
 import com.glory.spark.core.context.SparkContext;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -33,7 +33,7 @@ public class TaskFilterDelegate extends AbstractDelegate<TaskFilter> {
         });
     }
 
-    public <T> boolean filter(SparkContext<T> context, @Nonnull BiPredicate<List<TaskFilter>,SparkContext<T>> filters ){
+    public <T> boolean filter(SparkContext<T> context, @NonNull BiPredicate<List<TaskFilter>,SparkContext<T>> filters ){
         return filters.test(delegates(context),context);
     }
 }

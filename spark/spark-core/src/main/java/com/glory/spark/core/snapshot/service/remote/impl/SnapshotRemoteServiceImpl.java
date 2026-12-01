@@ -17,7 +17,6 @@ import com.glory.spark.core.snapshot.domain.bo.SnapshotDetailBo;
 import com.glory.spark.core.snapshot.domain.rest.SnapshotRequest;
 import com.glory.spark.core.snapshot.domain.rest.SnapshotResponse;
 import com.glory.spark.core.snapshot.service.remote.SnapshotRemoteService;
-import jakarta.annotation.Nonnull;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -70,7 +69,7 @@ public class SnapshotRemoteServiceImpl extends AbstractRestClientService impleme
 	}
 
 	@Override
-	public SnapshotBo findById(@Nonnull Long snapshotId) {
+	public SnapshotBo findById(@NonNull Long snapshotId) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)
@@ -82,7 +81,7 @@ public class SnapshotRemoteServiceImpl extends AbstractRestClientService impleme
 	}
 
 	@Override
-	public SnapshotResponse<SnapshotBo> querySnapshots(@Nonnull SnapshotRequest request) {
+	public SnapshotResponse<SnapshotBo> querySnapshots(@NonNull SnapshotRequest request) {
 		return exchange(HttpRequestSpec.Builder.POST()
 				.request( request)
 				.httpUri(HttpURISpec.Builder.http()
@@ -98,7 +97,7 @@ public class SnapshotRemoteServiceImpl extends AbstractRestClientService impleme
 	 * @return
 	 */
 	@Override
-	public SnapshotResponse<SnapshotDetailBo> findByTaskCode(@Nonnull String taskCode) {
+	public SnapshotResponse<SnapshotDetailBo> findByTaskCode(@NonNull String taskCode) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)
@@ -114,7 +113,7 @@ public class SnapshotRemoteServiceImpl extends AbstractRestClientService impleme
 	 * @return
 	 */
 	@Override
-	public SnapshotDetailBo saveAndUpdate(@Nonnull SnapshotDetailBo detailBo) {
+	public SnapshotDetailBo saveAndUpdate(@NonNull SnapshotDetailBo detailBo) {
 		return exchange(HttpRequestSpec.Builder.POST()
 				.request( detailBo)
 				.httpUri(HttpURISpec.Builder.http()
@@ -126,7 +125,7 @@ public class SnapshotRemoteServiceImpl extends AbstractRestClientService impleme
 	}
 
 	@Override
-	public SnapshotDetailBo findByDetailId(@Nonnull Long detailId) {
+	public SnapshotDetailBo findByDetailId(@NonNull Long detailId) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)
@@ -138,7 +137,7 @@ public class SnapshotRemoteServiceImpl extends AbstractRestClientService impleme
 	}
 
 	@Override
-	public SnapshotResponse<SnapshotDetailBo> findBySnapshotId(@Nonnull Long snapshotId) {
+	public SnapshotResponse<SnapshotDetailBo> findBySnapshotId(@NonNull Long snapshotId) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment(environment)
@@ -150,7 +149,7 @@ public class SnapshotRemoteServiceImpl extends AbstractRestClientService impleme
 	}
 
 	@Override
-	public SnapshotResponse<SnapshotDetailBo> queryDetails(@Nonnull SnapshotRequest request) {
+	public SnapshotResponse<SnapshotDetailBo> queryDetails(@NonNull SnapshotRequest request) {
 		return exchange(HttpRequestSpec.Builder.POST()
 				.request( request)
 				.httpUri(HttpURISpec.Builder.http()

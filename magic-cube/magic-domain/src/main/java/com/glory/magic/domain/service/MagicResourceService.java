@@ -11,7 +11,7 @@ package com.glory.magic.domain.service;
 import com.glory.magic.domain.code.MagicCodeBo;
 import com.glory.magic.domain.code.MagicCodeItemBo;
 import com.glory.magic.domain.plan.MagicPlanBo;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author YY
@@ -20,13 +20,13 @@ import jakarta.annotation.Nonnull;
  */
 public interface MagicResourceService {
 
-   MagicPlanBo findPlan(@Nonnull String planCode);
+   MagicPlanBo findPlan(@NonNull String planCode);
 
-    MagicCodeBo findCode(@Nonnull String codeName);
+    MagicCodeBo findCode(@NonNull String codeName);
 
-    default MagicCodeItemBo findCodeItem(@Nonnull String codeName, @Nonnull String itemValue){
+    default MagicCodeItemBo findCodeItem(@NonNull String codeName, @NonNull String itemValue){
         return findCodeItem(codeName, itemValue, null);
     }
 
-    MagicCodeItemBo findCodeItem(@Nonnull String codeName, @Nonnull String itemValue, String itemValue1);
+    MagicCodeItemBo findCodeItem(@NonNull String codeName, @NonNull String itemValue, String itemValue1);
 }

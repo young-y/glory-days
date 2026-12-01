@@ -16,7 +16,7 @@ import com.glory.magic.domain.code.MagicCodeItemBo;
 import com.glory.magic.domain.node.MagicNode;
 import com.glory.magic.domain.type.ExceptionStrategy;
 import com.glory.magic.domain.type.RuleType;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.Assert;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
@@ -139,14 +139,14 @@ public class MagicPlanBo extends DomainBoWithDynamicFields {
     }
 
     @JsonIgnore
-    public void addRule(@Nonnull MagicPlanRuleBo rule){
+    public void addRule(@NonNull MagicPlanRuleBo rule){
         if (null == this.rules){
             this.rules = new ArrayList<>();
         }
         this.rules.add(rule);
     }
     @JsonIgnore
-    public void addFilter(@Nonnull MagicPlanFilterBo filter){
+    public void addFilter(@NonNull MagicPlanFilterBo filter){
         if (null == this.filters){
             this.filters = new ArrayList<>();
         }
@@ -154,7 +154,7 @@ public class MagicPlanBo extends DomainBoWithDynamicFields {
     }
 
     @JsonIgnore
-    public void addCode(@Nonnull MagicCodeBo code){
+    public void addCode(@NonNull MagicCodeBo code){
         if (null == this.codes){
             this.codes = new ArrayList<>();
         }
@@ -166,7 +166,7 @@ public class MagicPlanBo extends DomainBoWithDynamicFields {
     }
 
     @JsonIgnore
-    public boolean exclude(@Nonnull MagicNode node){
+    public boolean exclude(@NonNull MagicNode node){
         if (!CollectionUtils.isEmpty( filters)){
             return filters.stream().anyMatch(f->f.match(node.getPath()));
         }
@@ -174,7 +174,7 @@ public class MagicPlanBo extends DomainBoWithDynamicFields {
     }
 
     @JsonIgnore
-    public List<MagicPlanRuleBo> findTypeRules(@Nonnull MagicNode node, @Nonnull RuleType ruleType){
+    public List<MagicPlanRuleBo> findTypeRules(@NonNull MagicNode node, @NonNull RuleType ruleType){
         Assert.notEmpty(rules,String.format("The rules of %s is empty!",getPlanCode()));
         return rules
                 .stream()
@@ -184,7 +184,7 @@ public class MagicPlanBo extends DomainBoWithDynamicFields {
     }
 
     @JsonIgnore
-    public MagicCodeItemBo findCodeItem(@Nonnull String codeName, @Nonnull String srcValue,String srcValue1){
+    public MagicCodeItemBo findCodeItem(@NonNull String codeName, @NonNull String srcValue,String srcValue1){
         if (!CollectionUtils.isEmpty(codes)){
             MagicCodeBo codeBo = codes.stream()
                     .filter(c->c.getEnabled().isTrue() && c.getName().equals(codeName))
@@ -198,13 +198,13 @@ public class MagicPlanBo extends DomainBoWithDynamicFields {
     }
 
     @JsonIgnore
-    public List<MagicPlanRuleBo> findRulesByType(@Nonnull RuleType ruleType){
+    public List<MagicPlanRuleBo> findRulesByType(@NonNull RuleType ruleType){
         Assert.notEmpty(rules,String.format("The rules of %s is empty!",getPlanCode()));
         return rules.stream().filter(r->r.getEnabled().isTrue()&&r.isType(ruleType)).toList();
     }
 
     @JsonIgnore
-    public void processDynamicRules(@Nonnull MagicNode root, @Nonnull BiConsumer<MagicNode,MagicPlanRuleBo> dynamicConsumer){
+    public void processDynamicRules(@NonNull MagicNode root, @NonNull BiConsumer<MagicNode,MagicPlanRuleBo> dynamicConsumer){
         findRulesByType(RuleType.DYNAMIC).forEach(rule->{
             root.findNodes(rule.getInput()).forEach(node->{
                 dynamicConsumer.accept(node,rule);
@@ -213,7 +213,7 @@ public class MagicPlanBo extends DomainBoWithDynamicFields {
     }
 
 //    @JsonIgnore
-//    public void processGlobalRules(@Nonnull MagicContext context, @Nonnull Consumer<MagicContext> consumer) {
+//    public void processGlobalRules(@NonNull MagicContext context, @NonNull Consumer<MagicContext> consumer) {
 //        findRulesByType(RuleType.GLOBAL).forEach(rule->{
 //            MagicContext ruleContext = context.copyRule(rule);
 //            consumer.accept(ruleContext);

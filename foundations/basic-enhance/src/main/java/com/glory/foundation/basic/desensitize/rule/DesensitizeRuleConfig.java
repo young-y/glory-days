@@ -10,7 +10,7 @@ package com.glory.foundation.basic.desensitize.rule;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
@@ -41,17 +41,17 @@ public class DesensitizeRuleConfig {
 	}
 
 	@JsonIgnore
-	public boolean include(@Nonnull String name){
+	public boolean include(@NonNull String name){
 		return CollectionUtils.isEmpty(rules)||rules.stream().allMatch(r->r.include(name));
 	}
 
 	@JsonIgnore
-	public boolean match(@Nonnull String name){
+	public boolean match(@NonNull String name){
 		return !CollectionUtils.isEmpty(rules) && getSortedRules().stream().anyMatch(r->r.match(name));
 	}
 
 	@JsonIgnore
-	public DesensitizeRule find(@Nonnull String name){
+	public DesensitizeRule find(@NonNull String name){
 		if (!CollectionUtils.isEmpty(rules)){
 			return getSortedRules().stream().filter(r->r.match(name)).findFirst().orElse(null);
 		}
@@ -70,7 +70,7 @@ public class DesensitizeRuleConfig {
 	}
 
 	@JsonIgnore
-	public void enroll(@Nonnull DesensitizeRule rule){
+	public void enroll(@NonNull DesensitizeRule rule){
 		if (null == rules){
 			rules = new ArrayList<>();
 		}
@@ -79,7 +79,7 @@ public class DesensitizeRuleConfig {
 	}
 
 	@JsonIgnore
-	public void enroll(@Nonnull List<DesensitizeRule> rules){
+	public void enroll(@NonNull List<DesensitizeRule> rules){
 		if (null == this.rules){
 			this.rules = new ArrayList<>();
 		}

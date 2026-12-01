@@ -14,7 +14,7 @@ import com.glory.magic.domain.node.MagicNode;
 import com.glory.magic.domain.node.PathKey;
 import com.glory.magic.domain.plan.MagicPlanRuleBo;
 import com.glory.magic.domain.utils.StringHelper;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.Assert;
 import org.springframework.util.StringUtils;
 
@@ -36,7 +36,7 @@ public class ResultNode extends PropertyDescImpl {
 
     public ResultNode() {
     }
-    public ResultNode(ResultNode parent, @Nonnull PathKey key) {
+    public ResultNode(ResultNode parent, @NonNull PathKey key) {
         this.key = key;
         if (key.getIndex() != null && key.getIndex() < 0){
             key.setIndex(0);
@@ -107,7 +107,7 @@ public class ResultNode extends PropertyDescImpl {
     }
 
     @JsonIgnore
-    public void addChild(@Nonnull ResultNode child){
+    public void addChild(@NonNull ResultNode child){
         Assert.isTrue(!isExistNode( child),String.format("node[%s] already exists.",child.getName()));
         this.children.add(child);
     }
@@ -117,7 +117,7 @@ public class ResultNode extends PropertyDescImpl {
      * @param node {@link ResultNode}
      * @return true:存在
      */
-    private boolean isExistNode(@Nonnull ResultNode node) {
+    private boolean isExistNode(@NonNull ResultNode node) {
         return children.stream().anyMatch(n -> n.key.equalsKey(node.getKey()));
     }
 
@@ -148,7 +148,7 @@ public class ResultNode extends PropertyDescImpl {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public Map<String, Object> transToMap(@Nonnull ResultKeyNameStrategy<String> strategy) {
+    public Map<String, Object> transToMap(@NonNull ResultKeyNameStrategy<String> strategy) {
         Map<String, Object> map = new HashMap<>();
         children.forEach(node -> {
             String name = strategy.apply(node.getName());

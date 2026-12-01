@@ -12,6 +12,7 @@ spring:
     enabled: true
     change-log: classpath:/db/change-master.xml
   jpa:
+    open-in-view: false
     hibernate:
       ddl-auto: none
       dialect: org.hibernate.dialect.MySQLDialect

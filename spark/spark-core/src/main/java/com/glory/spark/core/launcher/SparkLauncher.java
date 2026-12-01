@@ -14,7 +14,7 @@ import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.basic.domain.CompletableFutureWithScopedAdapter;
 import com.glory.spark.core.context.SparkContext;
 import com.glory.spark.core.domain.SparkResult;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.Executor;
 
@@ -24,12 +24,11 @@ import java.util.concurrent.Executor;
  * @descprition :
  *
  */
-@SuppressWarnings("preview")
 public interface SparkLauncher extends CompletableFutureWithScopedAdapter {
 
     <E,T>SparkResult<E> transmit(SparkContext<T> context);
 
-    default <E,T>SparkResult<E> transmit(@Nonnull String sparkCode, T context){
+    default <E,T>SparkResult<E> transmit(@NonNull String sparkCode, T context){
         SparkContext<T> sparkContext = new SparkContext<>();
         sparkContext.setSparkCode(sparkCode)
                 .setContext(context);

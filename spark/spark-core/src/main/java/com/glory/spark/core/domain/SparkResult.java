@@ -12,7 +12,7 @@ package com.glory.spark.core.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.foundation.basic.domain.ResultStatus;
 import com.glory.spark.core.context.SparkContext;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
@@ -50,7 +50,7 @@ public class SparkResult<E> {
     }
 
     @JsonIgnore
-    public void addElement(@Nonnull E element){
+    public void addElement(@NonNull E element){
         if (null == elements){
             elements = new ArrayList<>();
         }
@@ -80,7 +80,7 @@ public class SparkResult<E> {
         return messages;
     }
 
-    public void setMessages(@Nonnull List<String> messages) {
+    public void setMessages(@NonNull List<String> messages) {
         if (null == this.messages){
             this.messages = messages;
         }else {
@@ -89,7 +89,7 @@ public class SparkResult<E> {
     }
 
     @JsonIgnore
-    public void addMessage(@Nonnull String msg){
+    public void addMessage(@NonNull String msg){
         if (null==this.messages){
             this.messages = new ArrayList<>();
         }

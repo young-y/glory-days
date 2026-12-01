@@ -9,7 +9,7 @@
 package com.glory.foundation.basic.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
@@ -78,7 +78,7 @@ public class GloryResponse <E>{
     }
 
     @JsonIgnore
-    public <T> List<T> map(@Nonnull Function<E, T> converter) {
+    public <T> List<T> map(@NonNull Function<E, T> converter) {
         if (null == this.elements) {
             return null;
         }
@@ -97,7 +97,7 @@ public class GloryResponse <E>{
     }
 
     @JsonIgnore
-    public void addMessage(@Nonnull String message) {
+    public void addMessage(@NonNull String message) {
         if (null == this.messages) {
             this.messages = new ArrayList<>();
         }
@@ -117,19 +117,19 @@ public class GloryResponse <E>{
         return response;
     }
 
-    public static <T> GloryResponse<T> of(@Nonnull ResultStatus status){
+    public static <T> GloryResponse<T> of(@NonNull ResultStatus status){
         GloryResponse<T> response = new GloryResponse<>();
         response.setStatus(status.getValue());
         return response;
     }
 
-    public static <T> GloryResponse<T> warn(@Nonnull String warnMsg){
+    public static <T> GloryResponse<T> warn(@NonNull String warnMsg){
         GloryResponse<T> response = of(ResultStatus.Warn);
         response.addMessage(warnMsg);
         return response;
     }
 
-    public static <T> GloryResponse<T> fail(@Nonnull String failMsg){
+    public static <T> GloryResponse<T> fail(@NonNull String failMsg){
         GloryResponse<T> response = of(ResultStatus.Fail);
         response.addMessage(failMsg);
         return response;

@@ -9,7 +9,7 @@
 package com.glory.magic.core.service.impl;
 
 import com.glory.magic.core.service.CacheService;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
@@ -33,7 +33,7 @@ public class CacheServiceImpl implements CacheService {
     }
 
     @Override
-    public void clearCacheRegion(@Nonnull String cacheName) {
+    public void clearCacheRegion(@NonNull String cacheName) {
         Optional.ofNullable(cacheManager.getCache(cacheName)).ifPresent(Cache::clear);
     }
 

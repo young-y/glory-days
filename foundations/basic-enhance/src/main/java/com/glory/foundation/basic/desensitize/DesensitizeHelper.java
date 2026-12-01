@@ -18,7 +18,7 @@ import com.glory.foundation.basic.desensitize.jackson.DesensitizePropertyFilter;
 import com.glory.foundation.basic.desensitize.rule.DesensitizeRule;
 import com.glory.foundation.basic.desensitize.rule.DesensitizeRuleConfig;
 import com.glory.foundation.basic.formater.ObjectFormater;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -123,20 +123,20 @@ public class DesensitizeHelper {
 		return null;
 	}
 
-	public static DesensitizeRule findRule(@Nonnull String name){
+	public static DesensitizeRule findRule(@NonNull String name){
 		if (null != ruleConfig){
 			return ruleConfig.find(name);
 		}
 		return null;
 	}
 
-	public static void enroll(@Nonnull DesensitizeRule rule){
+	public static void enroll(@NonNull DesensitizeRule rule){
 		Optional.ofNullable(ruleConfig).ifPresent(rc->{
 			rc.enroll(rule);
 		});
 	}
 
-	public static void enroll(@Nonnull List<DesensitizeRule> rules){
+	public static void enroll(@NonNull List<DesensitizeRule> rules){
 		Optional.ofNullable(ruleConfig).ifPresent(rs->{
 			ruleConfig.enroll(rules);
 		});

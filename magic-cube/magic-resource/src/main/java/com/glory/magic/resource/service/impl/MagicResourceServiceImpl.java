@@ -14,8 +14,8 @@ import com.glory.magic.domain.plan.MagicPlanBo;
 import com.glory.magic.domain.service.MagicResourceService;
 import com.glory.magic.resource.service.MagicCodeService;
 import com.glory.magic.resource.service.MagicPlanService;
-import jakarta.annotation.Nonnull;
 import jakarta.annotation.Resource;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 /**
@@ -28,17 +28,17 @@ public class MagicResourceServiceImpl implements MagicResourceService {
     private MagicPlanService planService;
     private MagicCodeService codeService;
     @Override
-    public MagicPlanBo findPlan(@Nonnull String planCode) {
+    public MagicPlanBo findPlan(@NonNull String planCode) {
         return planService.findByPlanCode(planCode);
     }
 
     @Override
-    public MagicCodeBo findCode(@Nonnull String codeName) {
+    public MagicCodeBo findCode(@NonNull String codeName) {
         return codeService.findCode(codeName);
     }
 
     @Override
-    public MagicCodeItemBo findCodeItem(@Nonnull String codeName, @Nonnull String itemValue, String itemValue1) {
+    public MagicCodeItemBo findCodeItem(@NonNull String codeName, @NonNull String itemValue, String itemValue1) {
         return codeService.findCodeItem(codeName, itemValue, itemValue1);
     }
 

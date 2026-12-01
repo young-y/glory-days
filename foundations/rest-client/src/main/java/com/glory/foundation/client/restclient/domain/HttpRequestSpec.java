@@ -8,7 +8,7 @@
 
 package com.glory.foundation.client.restclient.domain;
 
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.client.ClientHttpRequest;
@@ -107,7 +107,7 @@ public class HttpRequestSpec<T> {
             this.method = method;
         }
 
-        public static Builder create(@Nonnull String method) {
+        public static Builder create(@NonNull String method) {
             return new Builder(HttpMethod.valueOf(method));
         }
 
@@ -152,27 +152,27 @@ public class HttpRequestSpec<T> {
             return this;
         }
 
-        public Builder headers(@Nonnull Map<String, String> headers) {
+        public Builder headers(@NonNull Map<String, String> headers) {
             this.headers = headers;
             return this;
         }
 
-        public Builder header(@Nonnull String key, @Nonnull String value) {
+        public Builder header(@NonNull String key, @NonNull String value) {
             this.headers.put(key, value);
             return this;
         }
 
-        public Builder apiVersion(@Nonnull Object apiVersion){
+        public Builder apiVersion(@NonNull Object apiVersion){
             this.apiVersion = apiVersion;
             return this;
         }
 
-        public Builder httpUri(@Nonnull HttpURISpec uriSpec){
+        public Builder httpUri(@NonNull HttpURISpec uriSpec){
             this.uriSpec = uriSpec;
             return this;
         }
 
-        public Builder clientRequestConsumer(@Nonnull Consumer<ClientHttpRequest> httpRequestConsumer) {
+        public Builder clientRequestConsumer(@NonNull Consumer<ClientHttpRequest> httpRequestConsumer) {
             this.httpRequestConsumer = httpRequestConsumer;
             return this;
         }

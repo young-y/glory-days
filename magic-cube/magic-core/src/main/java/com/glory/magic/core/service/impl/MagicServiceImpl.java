@@ -13,7 +13,7 @@ import com.glory.magic.core.domain.magic.MagicResponse;
 import com.glory.magic.core.module.component.engine.MagicCallback;
 import com.glory.magic.core.module.component.engine.MagicEngine;
 import com.glory.magic.core.service.MagicService;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -30,14 +30,14 @@ public class MagicServiceImpl implements MagicService {
     @Autowired
     private MagicEngine engine;
     @Override
-    public <T, R> MagicResponse<R> execute(@Nonnull MagicRequest<T> request, MagicCallback<MagicResponse<R>> callback) {
+    public <T, R> MagicResponse<R> execute(@NonNull MagicRequest<T> request, MagicCallback<MagicResponse<R>> callback) {
         MagicResponse<R> response = engine.execute(request);
         Optional.ofNullable( callback).ifPresent(c->c.callback(response));
         return response;
     }
 
     @Override
-    public <T, R> void executeAsync(@Nonnull MagicRequest<T> request, MagicCallback<MagicResponse<R>> callback) {
+    public <T, R> void executeAsync(@NonNull MagicRequest<T> request, MagicCallback<MagicResponse<R>> callback) {
         engine.executeAsync(request,callback);
     }
 

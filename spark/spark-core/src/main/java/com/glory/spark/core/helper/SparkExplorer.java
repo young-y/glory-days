@@ -12,7 +12,7 @@ import com.glory.foundation.basic.domain.BooleanEnum;
 import com.glory.spark.domain.core.bo.SparkCodeBo;
 import com.glory.spark.domain.core.bo.SparkTypeBo;
 import com.glory.spark.domain.core.bo.TaskCodeBo;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 import org.springframework.util.CollectionUtils;
@@ -33,7 +33,7 @@ public class SparkExplorer {
     private final Map<Long, SparkTypeBo> sparkTypes = new HashMap<>();
     private final Map<Long, TaskCodeBo> taskCodes = new HashMap<>();
 
-    public void registerSparkCode(@Nonnull SparkCodeBo sparkCode) {
+    public void registerSparkCode(@NonNull SparkCodeBo sparkCode) {
         Assert.notNull(sparkCode.getListId(), "sparkCode listId cannot be null");
         Assert.notNull(sparkCode.getCode(), "sparkCode code cannot be null");
         Assert.notNull(sparkCode.getTypeId(), "sparkCode typeId cannot be null");
@@ -45,26 +45,26 @@ public class SparkExplorer {
         Optional.ofNullable(sparkCode.getSparkType()).ifPresent(this::registerSparkType);
     }
 
-    public void registerSparkCodes(@Nonnull List<SparkCodeBo> sparkCodes) {
+    public void registerSparkCodes(@NonNull List<SparkCodeBo> sparkCodes) {
         sparkCodes.forEach(this::registerSparkCode);
     }
 
-    public void registerSparkType(@Nonnull SparkTypeBo sparkType) {
+    public void registerSparkType(@NonNull SparkTypeBo sparkType) {
         Assert.notNull(sparkType.getListId(), "sparkType listId cannot be null");
         sparkTypes.put(sparkType.getListId(), sparkType);
     }
 
-    public void registerTaskCode(@Nonnull TaskCodeBo taskCode) {
+    public void registerTaskCode(@NonNull TaskCodeBo taskCode) {
         Assert.notNull(taskCode.getListId(), "taskCode listId cannot be null");
         Assert.notNull(taskCode.getCodeId(), "taskCode codeId cannot be null");
         taskCodes.put(taskCode.getListId(), taskCode);
     }
 
-    public void registerTaskCodes(@Nonnull List<TaskCodeBo> taskCodes) {
+    public void registerTaskCodes(@NonNull List<TaskCodeBo> taskCodes) {
         taskCodes.forEach(this::registerTaskCode);
     }
 
-    public List<SparkCodeBo> findSparkCodeByType(@Nonnull String type) {
+    public List<SparkCodeBo> findSparkCodeByType(@NonNull String type) {
         SparkTypeBo sparkType = findSparkType(type);
         List<SparkCodeBo> codeBos = sparkCodes.values().stream()
                 .filter(s -> s.getTypeId().equals(sparkType.getListId()))
@@ -76,7 +76,7 @@ public class SparkExplorer {
         });
         return codeBos;
     }
-    public List<SparkCodeBo> findSparkCodes(@Nonnull String sparkCode) {
+    public List<SparkCodeBo> findSparkCodes(@NonNull String sparkCode) {
         List<SparkCodeBo> codeBos = sparkCodes.values().stream()
                 .filter(s -> s.getCode().equals(sparkCode)
                         && s.getStatus()== BooleanEnum.True)
@@ -92,14 +92,14 @@ public class SparkExplorer {
         return codeBos;
     }
 
-    public SparkTypeBo findSparkType(@Nonnull String sparkType) {
+    public SparkTypeBo findSparkType(@NonNull String sparkType) {
         return sparkTypes.values().stream()
                 .filter(t->t.getType().equals(sparkType)
                         && t.getStatus()== BooleanEnum.True)
                 .findFirst().orElse(null);
     }
 
-    public List<TaskCodeBo> findTaskCodes(@Nonnull String taskCode) {
+    public List<TaskCodeBo> findTaskCodes(@NonNull String taskCode) {
         List<TaskCodeBo> tasks = taskCodes.values().stream()
                 .filter(t -> t.getCode().equals(taskCode)
                         &&t.getStatus()== BooleanEnum.True)

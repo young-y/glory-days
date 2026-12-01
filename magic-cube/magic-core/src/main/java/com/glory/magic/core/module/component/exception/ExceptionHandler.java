@@ -12,7 +12,7 @@ import com.glory.foundation.delegate.domain.DelegateWrapper;
 import com.glory.magic.core.domain.context.MagicContext;
 import com.glory.magic.domain.exception.MagicException;
 import com.glory.magic.core.module.component.MagicAdapter;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
@@ -23,7 +23,7 @@ import java.util.List;
  */
 public interface ExceptionHandler extends MagicAdapter {
 
-    void handle(@Nonnull MagicException e);
+    void handle(@NonNull MagicException e);
 
     List<String> supportStrategies();
 

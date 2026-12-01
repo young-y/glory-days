@@ -11,19 +11,17 @@ package com.glory.magic.core.helper;
 import com.glory.foundation.basic.formater.DateFormater;
 import com.glory.foundation.basic.formater.ObjectFormater;
 import com.glory.magic.domain.node.MagicNode;
-import com.glory.magic.domain.node.PathKey;
-import com.glory.magic.domain.plan.MagicPlanRuleBo;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
-import org.springframework.util.StringUtils;
 import tools.jackson.databind.type.TypeFactory;
 
-import java.util.*;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * @author YY
@@ -55,7 +53,7 @@ public class MagicHelper {
         return objectFormater;
     }
     @SuppressWarnings("unchecked")
-    public static Map<String, Object> objToMap(@Nonnull Object obj) {
+    public static Map<String, Object> objToMap(@NonNull Object obj) {
         Assert.isTrue(!(obj instanceof Collection<?>), "Object is a collection.");
         if (obj instanceof Map<?, ?>){
             return (Map<String, Object>) obj;
@@ -63,7 +61,7 @@ public class MagicHelper {
         return objectFormater.fromJsonAsMap(objectFormater.toJson(obj), String.class, Object.class);
     }
 
-    public static  <T> T mapToObj(@Nonnull Map<String, Object> map,@Nonnull Class<T> clazz) {
+    public static  <T> T mapToObj(@NonNull Map<String, Object> map,@NonNull Class<T> clazz) {
         return objectFormater.fromAsJavaType(objectFormater.toJson(map),  TypeFactory.createDefaultInstance().constructType(clazz));
     }
 
@@ -71,7 +69,7 @@ public class MagicHelper {
         return objectFormater.toJson(obj);
     }
 
-    public static MagicNode traverse(@Nonnull Object obj, @Nonnull Consumer<MagicNode> runner){
+    public static MagicNode traverse(@NonNull Object obj, @NonNull Consumer<MagicNode> runner){
         Map<String,Object> map = objToMap(obj);
         MagicNode root = new MagicNode().setValue(map);
         traverseMap(root,map,runner);
@@ -97,7 +95,7 @@ public class MagicHelper {
     }
 
     @SuppressWarnings("unchecked")
-    private static void traverse(@Nonnull MagicNode node, Object obj, Consumer<MagicNode> runner){
+    private static void traverse(@NonNull MagicNode node, Object obj, Consumer<MagicNode> runner){
         if (obj instanceof Map<?,?>){
             Map<String,Object> map = (Map<String, Object>) obj;
             node.setSource(map);
@@ -111,7 +109,7 @@ public class MagicHelper {
             runner.accept(node);
         }
     }
-    private static void traverseList(@Nonnull MagicNode node, @Nonnull List<?> list,Consumer<MagicNode> runner){
+    private static void traverseList(@NonNull MagicNode node, @NonNull List<?> list,Consumer<MagicNode> runner){
         for (int i = 0; i < list.size(); i++) {
             Object obj = list.get(i);
             if (obj instanceof Map<?,?> || obj instanceof Collection<?>){
@@ -125,7 +123,7 @@ public class MagicHelper {
         }
         node.destroy();
     }
-    public static MagicNode traverse(@Nonnull Object  obj){
+    public static MagicNode traverse(@NonNull Object  obj){
         Map<String,Object> map = objToMap(obj);
         MagicNode root =  new MagicNode().setValue( map);
         traverseMap(root,map,(node)->{});

@@ -19,7 +19,7 @@ import com.glory.spark.core.domain.type.RetryStrategy;
 import com.glory.spark.core.domain.type.SourceFrom;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotBo;
 import com.glory.spark.core.snapshot.listener.SnapshotListener;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.Assert;
 import org.springframework.util.StringUtils;
 
@@ -147,11 +147,11 @@ public class SparkContext <T> extends DelegateContext {
         this.properties.putAll(properties);
     }
 
-    public void addProperty(@Nonnull String key,Object value){
+    public void addProperty(@NonNull String key, Object value){
         properties.put(key,value);
     }
 
-    public <V> V getProperty(@Nonnull String key){
+    public <V> V getProperty(@NonNull String key){
         return (V) properties.get(key);
     }
 
@@ -216,7 +216,7 @@ public class SparkContext <T> extends DelegateContext {
         return codeCallback;
     }
 
-    public void setCodeCallback(@Nonnull SparkCodeCallback codeCallback) {
+    public void setCodeCallback(@NonNull SparkCodeCallback codeCallback) {
         this.codeCallback = codeCallback;
     }
 
@@ -224,7 +224,7 @@ public class SparkContext <T> extends DelegateContext {
         return taskCallback;
     }
 
-    public void setTaskCallback(@Nonnull SparkTaskCallback taskCallback) {
+    public void setTaskCallback(@NonNull SparkTaskCallback taskCallback) {
         this.taskCallback = taskCallback;
     }
 

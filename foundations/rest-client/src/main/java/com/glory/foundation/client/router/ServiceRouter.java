@@ -8,7 +8,7 @@
 
 package com.glory.foundation.client.router;
 
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author YY
@@ -19,7 +19,7 @@ public interface ServiceRouter {
 
     boolean isRemoter();
 
-    boolean isCurrentApp(@Nonnull String routeAppName);
+    boolean isCurrentApp(@NonNull String routeAppName);
 
     String targetAppName();
 

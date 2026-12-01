@@ -14,7 +14,7 @@ import com.glory.foundation.data.model.domain.bo.DomainBoWithDynamicFields;
 import com.glory.magic.domain.node.MagicNode;
 import com.glory.magic.domain.type.RuleType;
 import com.glory.magic.domain.utils.StringHelper;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.Assert;
 import org.springframework.util.StringUtils;
 
@@ -244,11 +244,11 @@ public class MagicPlanRuleBo extends DomainBoWithDynamicFields {
         return listId;
     }
     @JsonIgnore
-    public boolean isType(@Nonnull RuleType type) {
+    public boolean isType(@NonNull RuleType type) {
         return this.type == type;
     }
     @JsonIgnore
-    public boolean matchInput(@Nonnull String nodePath){
+    public boolean matchInput(@NonNull String nodePath){
         Assert.hasLength(input,String.format("The input of Strategy[%s] for Plan[%s] is null!",name,getPlanId()));
         boolean exclude = false;
         if ((input.endsWith("#\\w+")|| input.endsWith("#*"))&&null !=excludeNodes){
@@ -284,7 +284,7 @@ public class MagicPlanRuleBo extends DomainBoWithDynamicFields {
     }
 
     @JsonIgnore
-    public MagicPlanRuleBo copyDynamic(@Nonnull MagicNode node){
+    public MagicPlanRuleBo copyDynamic(@NonNull MagicNode node){
         MagicPlanRuleBo rule = copy();
         rule.refreshRule(node.getName());
         return rule;

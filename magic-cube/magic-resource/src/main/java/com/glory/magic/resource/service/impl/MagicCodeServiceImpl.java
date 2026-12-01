@@ -19,8 +19,8 @@ import com.glory.magic.resource.domain.entity.MagicCodeItemEntity;
 import com.glory.magic.resource.repository.MagicCodeItemRepository;
 import com.glory.magic.resource.repository.MagicCodeRepository;
 import com.glory.magic.resource.service.MagicCodeService;
-import jakarta.annotation.Nonnull;
 import jakarta.persistence.criteria.Predicate;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
@@ -53,7 +53,7 @@ public class MagicCodeServiceImpl implements MagicCodeService {
     @Transactional
     @Caching( put = {@CachePut(value = "magicCode", key = "#p0.listId", condition = "#p0.listId !=null")}
     ,evict = {@CacheEvict(value = "magicPlan",key = "#p0.planId",condition = "#p0.planId !=null")})
-    public MagicCodeBo saveAndUpdate(@Nonnull MagicCodeBo bo) {
+    public MagicCodeBo saveAndUpdate(@NonNull MagicCodeBo bo) {
         MagicCodeEntity entity = DomainFactory.convert(bo, MagicCodeEntity.class);
         MagicCodeEntity save = codeRepository.save(entity);
         Optional.ofNullable(entity.getItems()).ifPresent(items -> {
@@ -70,7 +70,7 @@ public class MagicCodeServiceImpl implements MagicCodeService {
             ,@CacheEvict(value = "magicCodeItem",allEntries = true)
             ,@CacheEvict(value = "magicPlan",allEntries = true)
     })
-    public void deleteCode(@Nonnull Long listId) {
+    public void deleteCode(@NonNull Long listId) {
         itemRepository.findByCodeId(listId).forEach(item -> itemRepository.delete(item));
         codeRepository.deleteById(listId);
     }
@@ -79,13 +79,13 @@ public class MagicCodeServiceImpl implements MagicCodeService {
     @Transactional
     @Caching(evict = {@CacheEvict(value = "magicCode",allEntries = true)
             ,@CacheEvict(value = "magicCodeItem",allEntries = true)})
-    public void deleteCodeByPlanId(@Nonnull Long planId) {
+    public void deleteCodeByPlanId(@NonNull Long planId) {
         codeRepository.findByPlanId(planId).forEach(code -> deleteCode(code.getListId()));
     }
 
     @Override
     @Cacheable(value = "magicCode", key = "#p0" ,unless = "#result ==null")
-    public MagicCodeBo findCode(@Nonnull Long codeId) {
+    public MagicCodeBo findCode(@NonNull Long codeId) {
         MagicCodeEntity entity = codeRepository.findById(codeId).orElse(null);
         if (entity != null) {
             entity.setItems(itemRepository.findByCodeId(entity.getListId()));
@@ -96,7 +96,7 @@ public class MagicCodeServiceImpl implements MagicCodeService {
 
     @Override
     @Cacheable(value = "magicCode", key = "#p0", unless = "#result ==null")
-    public MagicCodeBo findCode(@Nonnull String codeName) {
+    public MagicCodeBo findCode(@NonNull String codeName) {
         MagicCodeEntity entity = codeRepository.findByNameAndTenant(codeName, ScopedContext.getTenantCode());
         if (entity != null) {
             entity.setItems(itemRepository.findByCodeId(entity.getListId()));
@@ -107,7 +107,7 @@ public class MagicCodeServiceImpl implements MagicCodeService {
 
     @Override
     @Cacheable(value = "magicPlan", key = "'plan:'+#p0", unless = "#result ==null || #result.size() ==0")
-    public List<MagicCodeBo> findCodeByPlanId(@Nonnull Long planId) {
+    public List<MagicCodeBo> findCodeByPlanId(@NonNull Long planId) {
         List<MagicCodeEntity> planEntities = codeRepository.findByPlanId(planId);
         if (!CollectionUtils.isEmpty(planEntities)) {
             return planEntities.stream().map(entity -> {
@@ -119,7 +119,7 @@ public class MagicCodeServiceImpl implements MagicCodeService {
     }
 
     @Override
-    public MagicQueryResponse<MagicCodeBo> codeQuery(@Nonnull MagicQueryRequest request) {
+    public MagicQueryResponse<MagicCodeBo> codeQuery(@NonNull MagicQueryRequest request) {
         MagicQueryResponse<MagicCodeBo> response = new MagicQueryResponse<>();
         Specification<MagicCodeEntity> spec = (root, query, cb) -> {
             List<Predicate> predicates = new LinkedList<>();
@@ -160,7 +160,7 @@ public class MagicCodeServiceImpl implements MagicCodeService {
     @Caching(evict = {@CacheEvict(value = "magicCode",key ="#p0.codeId")
              ,@CacheEvict(value = "magicPlan",allEntries = true)}
             , put = {@CachePut(value = "magicCodeItem", key = "#p0.listId", condition = "#p0.listId !=null")})
-    public MagicCodeItemBo saveAndUpdate(@Nonnull MagicCodeItemBo bo) {
+    public MagicCodeItemBo saveAndUpdate(@NonNull MagicCodeItemBo bo) {
         MagicCodeItemEntity entity = DomainFactory.convert(bo, MagicCodeItemEntity.class);
         MagicCodeItemEntity save = itemRepository.save(entity);
         return DomainFactory.convert(save, MagicCodeItemBo.class);
@@ -171,13 +171,13 @@ public class MagicCodeServiceImpl implements MagicCodeService {
     @Caching(evict = {@CacheEvict(value = "magicCodeItem",key ="#p0")
             ,@CacheEvict(value = "magicCode",allEntries = true)
             ,@CacheEvict(value = "magicPlan",allEntries = true)} )
-    public void deleteCodeItem(@Nonnull Long listId) {
+    public void deleteCodeItem(@NonNull Long listId) {
         itemRepository.deleteById(listId);
     }
 
     @Override
     @Cacheable(value = "magicCodeItem", key = "#p0")
-    public MagicCodeItemBo findCodeItem(@Nonnull Long codeItemId) {
+    public MagicCodeItemBo findCodeItem(@NonNull Long codeItemId) {
         MagicCodeItemEntity entity = itemRepository.findById(codeItemId).orElse(null);
         if (entity != null) {
             return DomainFactory.convert(entity, MagicCodeItemBo.class);
@@ -187,7 +187,7 @@ public class MagicCodeServiceImpl implements MagicCodeService {
 
     @Override
     @Cacheable(value = "magicCodeItem", key = "#p0+':'+#p1+':'+#p3", unless = "#result ==null")
-    public MagicCodeItemBo findCodeItem(@Nonnull String codeName, @Nonnull String itemValue, String itemValue1) {
+    public MagicCodeItemBo findCodeItem(@NonNull String codeName, @NonNull String itemValue, String itemValue1) {
         MagicCodeBo code = findCode(codeName);
         if (code != null){
             if (StringUtils.hasLength(itemValue1)){
@@ -199,7 +199,7 @@ public class MagicCodeServiceImpl implements MagicCodeService {
     }
 
     @Override
-    public MagicQueryResponse<MagicCodeItemBo> codeItemQuery(@Nonnull MagicQueryRequest request) {
+    public MagicQueryResponse<MagicCodeItemBo> codeItemQuery(@NonNull MagicQueryRequest request) {
         MagicQueryResponse<MagicCodeItemBo> response = new MagicQueryResponse<>();
         Specification<MagicCodeItemEntity> spec = (root, query, cb) -> {
             List<Predicate> predicates = new LinkedList<>();
@@ -230,7 +230,7 @@ public class MagicCodeServiceImpl implements MagicCodeService {
 
     @Override
     @Cacheable(value = "magicCodeItem", key = "'code:'+#p0", unless = "#result ==null || #result.size() ==0")
-    public List<MagicCodeItemBo> findCodeItemByCodeId(@Nonnull Long codeId) {
+    public List<MagicCodeItemBo> findCodeItemByCodeId(@NonNull Long codeId) {
         return itemRepository.findByCodeId(codeId).stream().
                 map(item -> DomainFactory.convert(item, MagicCodeItemBo.class)).toList();
     }
@@ -239,7 +239,7 @@ public class MagicCodeServiceImpl implements MagicCodeService {
     @Transactional
     @Caching(put = {@CachePut(value = "magicCode", key = "#p0" , unless = "#result ==null")},
             evict = {@CacheEvict(value = "magicPlan",key = "#p1")})
-    public MagicCodeBo bindCodeForPlan(@Nonnull Long codeId, @Nonnull Long planId) {
+    public MagicCodeBo bindCodeForPlan(@NonNull Long codeId, @NonNull Long planId) {
         MagicCodeEntity code = codeRepository.findById(codeId).orElse(null);
         if (code != null){
             code.setPlanId(planId);

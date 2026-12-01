@@ -9,8 +9,6 @@
 package com.glory.foundation.client.router;
 
 
-import jakarta.annotation.Nonnull;
-
 /** the subclass is a route service when routing invoke
  * @author : YY
  * @date : 2025/12/8

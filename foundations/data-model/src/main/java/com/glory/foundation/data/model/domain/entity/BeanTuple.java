@@ -8,10 +8,9 @@
 
 package com.glory.foundation.data.model.domain.entity;
 
-
-import jakarta.annotation.Nonnull;
 import jakarta.persistence.Tuple;
 import jakarta.persistence.TupleElement;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.FatalBeanException;
 import org.springframework.core.convert.ConversionService;
@@ -161,7 +160,7 @@ public class BeanTuple implements Tuple {
 		private final X value;
 		private final String alias;
 
-		public BeanTupleElement(@Nonnull String alias, @Nonnull X value) {
+		public BeanTupleElement(@NonNull String alias, @NonNull X value) {
 			this.alias = alias;
 			this.value = value;
 		}

@@ -11,7 +11,7 @@ package com.glory.magic.core.domain.node;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.magic.core.domain.context.MagicContext;
 import com.glory.magic.domain.node.MagicNode;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
@@ -27,21 +27,21 @@ public class CacheEventStorage {
     private final Map<String, List<PublishCacheEvent>> cacheEventMap = new HashMap<>();
     private final List<ConsumeCacheEvent> consumeCacheEventSet = new ArrayList<>();
 
-    public void publishCacheEvent(@Nonnull MagicContext context, Consumer<ResultNode> transmit) {
+    public void publishCacheEvent(@NonNull MagicContext context, Consumer<ResultNode> transmit) {
         publishCacheEvent(new PublishCacheEvent(context, transmit));
     }
 
-    public void publishCacheEvent(@Nonnull PublishCacheEvent publishCacheEvent) {
+    public void publishCacheEvent(@NonNull PublishCacheEvent publishCacheEvent) {
         List<PublishCacheEvent> publishCacheEvents = cacheEventMap.computeIfAbsent(publishCacheEvent.getCacheEventKey(), k -> new ArrayList<>());
         publishCacheEvents.add(publishCacheEvent);
         triggerPublishCacheEvent(publishCacheEvent);
     }
 
-    public void consumeCacheEvent(@Nonnull ResultNode resultNode) {
+    public void consumeCacheEvent(@NonNull ResultNode resultNode) {
         consumeCacheEvent(new ConsumeCacheEvent(resultNode));
     }
 
-    public void consumeCacheEvent(@Nonnull ConsumeCacheEvent consumeCacheEvent) {
+    public void consumeCacheEvent(@NonNull ConsumeCacheEvent consumeCacheEvent) {
         consumeCacheEventSet.add(consumeCacheEvent);
         triggerConsumeCacheEvent(consumeCacheEvent);
     }
@@ -55,13 +55,13 @@ public class CacheEventStorage {
         }
     }
 
-    public void triggerPublishCacheEvent(@Nonnull PublishCacheEvent publishCacheEvent) {
+    public void triggerPublishCacheEvent(@NonNull PublishCacheEvent publishCacheEvent) {
         consumeCacheEventSet.stream().filter(publishCacheEvent::matchEvent).forEach(cacheEvent -> {
             publishCacheEvent.transmit().accept(cacheEvent.resultNode);
         });
     }
 
-    public List<MagicContext> getPublishCacheEventContexts(@Nonnull String cacheEventKey) {
+    public List<MagicContext> getPublishCacheEventContexts(@NonNull String cacheEventKey) {
         List<PublishCacheEvent> publishCacheEvents = cacheEventMap.get(cacheEventKey);
         if (!CollectionUtils.isEmpty(publishCacheEvents)) {
             return publishCacheEvents.stream().map(PublishCacheEvent::context).toList();
@@ -69,7 +69,7 @@ public class CacheEventStorage {
         return null;
     }
 
-    public MagicContext getPublishCacheEventContext(@Nonnull String cacheEventKey, String input) {
+    public MagicContext getPublishCacheEventContext(@NonNull String cacheEventKey, String input) {
         List<PublishCacheEvent> publishCacheEvents = cacheEventMap.get(cacheEventKey);
         if (!CollectionUtils.isEmpty(publishCacheEvents)) {
             if (StringUtils.hasLength( input)) {
@@ -106,7 +106,7 @@ public class CacheEventStorage {
      * @description: TODO
      */
     public record PublishCacheEvent(MagicContext context, Consumer<ResultNode> transmit) {
-        public PublishCacheEvent(@Nonnull MagicContext context, Consumer<ResultNode> transmit) {
+        public PublishCacheEvent(@NonNull MagicContext context, Consumer<ResultNode> transmit) {
             this.transmit = transmit;
             this.context = context;
         }
@@ -127,12 +127,12 @@ public class CacheEventStorage {
         }
 
         @JsonIgnore
-        public boolean matchEvent(@Nonnull ConsumeCacheEvent eventKey) {
+        public boolean matchEvent(@NonNull ConsumeCacheEvent eventKey) {
             return getCacheEventKey().equals(eventKey.getCacheEventKey());
         }
 
         @JsonIgnore
-        public boolean matchInput(@Nonnull String input) {
+        public boolean matchInput(@NonNull String input) {
             return context.getNode().getPath().equals(input);
         }
     }

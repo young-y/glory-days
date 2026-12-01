@@ -11,10 +11,9 @@ package com.glory.spark.core.snapshot.service;
 
 import com.glory.spark.core.snapshot.domain.bo.SnapshotBo;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotDetailBo;
-import com.glory.spark.core.snapshot.domain.bo.SnapshotItemBo;
 import com.glory.spark.core.snapshot.domain.rest.SnapshotRequest;
 import com.glory.spark.core.snapshot.domain.rest.SnapshotResponse;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author : YY
@@ -25,25 +24,20 @@ import jakarta.annotation.Nonnull;
 
 public interface SnapshotService {
 
-	SnapshotBo findById(@Nonnull Long snapshotId);
+	SnapshotBo findById(@NonNull Long snapshotId);
 
-	SnapshotBo saveAndUpdate(@Nonnull SnapshotBo bo);
+	SnapshotBo saveAndUpdate(@NonNull SnapshotBo bo);
 
-	SnapshotResponse<SnapshotBo> querySnapshots(@Nonnull SnapshotRequest request);
+	SnapshotResponse<SnapshotBo> querySnapshots(@NonNull SnapshotRequest request);
 
-	SnapshotDetailBo findByDetailId(@Nonnull Long detailId);
+	SnapshotDetailBo findByDetailId(@NonNull Long detailId);
 
-	SnapshotResponse<SnapshotDetailBo> findBySnapshotId(@Nonnull Long snapshotId);
+	SnapshotResponse<SnapshotDetailBo> findBySnapshotId(@NonNull Long snapshotId);
 
-	SnapshotResponse<SnapshotDetailBo> findByTaskCode(@Nonnull String taskCode);
+	SnapshotResponse<SnapshotDetailBo> findByTaskCode(@NonNull String taskCode);
 
-//	SnapshotResponse<SnapshotDetailBo> findBySnapshotIdAndStatus(@Nonnull Long snapshotId, @Nonnull List<TaskStatus> statuses);
+	SnapshotDetailBo saveAndUpdate(@NonNull SnapshotDetailBo detailBo);
 
-	SnapshotDetailBo saveAndUpdate(@Nonnull SnapshotDetailBo detailBo);
+	SnapshotResponse<SnapshotDetailBo> queryDetails(@NonNull SnapshotRequest request);
 
-	SnapshotResponse<SnapshotDetailBo> queryDetails(@Nonnull SnapshotRequest request);
-
-//	SnapshotResponse<SnapshotItemBo> querySnapshotDetails(@Nonnull SnapshotRequest request);
-
-//	SnapshotResponse<SnapshotDetailBo> searchSnapshotDetails(@Nonnull SnapshotRequest request);
 }

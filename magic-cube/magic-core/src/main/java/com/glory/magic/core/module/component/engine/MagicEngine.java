@@ -13,7 +13,7 @@ import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.basic.domain.CompletableFutureWithScopedAdapter;
 import com.glory.magic.core.domain.magic.MagicRequest;
 import com.glory.magic.core.domain.magic.MagicResponse;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -26,13 +26,13 @@ import java.util.concurrent.Executor;
  */
 public interface MagicEngine extends CompletableFutureWithScopedAdapter {
 
-    <T,R>MagicResponse<R> execute(@Nonnull MagicRequest<T> request);
+    <T,R>MagicResponse<R> execute(@NonNull MagicRequest<T> request);
 
-    default <T,R>MagicResponse<R> execute(@Nonnull String planCode,@Nonnull T data){
+    default <T,R>MagicResponse<R> execute(@NonNull String planCode,@NonNull T data){
         return execute(MagicRequest.create(planCode,data));
     }
 
-    default <T,R>void executeAsync(@Nonnull MagicRequest<T> request,MagicCallback<MagicResponse<R>> callback){
+    default <T,R>void executeAsync(@NonNull MagicRequest<T> request,MagicCallback<MagicResponse<R>> callback){
         BaseContext baseContext = ScopedContext.APP_BASE.get();
         CompletableFuture<MagicResponse<R>> future = supplyAsyncWithCall(ScopedContext.APP_BASE, baseContext
                 ,()-> execute(request), getExecutor());

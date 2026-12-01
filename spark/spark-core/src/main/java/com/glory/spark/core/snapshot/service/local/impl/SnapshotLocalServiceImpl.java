@@ -20,7 +20,6 @@ import com.glory.spark.core.snapshot.domain.rest.SnapshotResponse;
 import com.glory.spark.core.snapshot.repository.SnapshotDetailRepository;
 import com.glory.spark.core.snapshot.repository.SnapshotRepository;
 import com.glory.spark.core.snapshot.service.local.SnapshotLocalService;
-import jakarta.annotation.Nonnull;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -64,7 +63,7 @@ public class SnapshotLocalServiceImpl implements SnapshotLocalService {
      * @return
      */
 	@Override
-	public SnapshotBo findById(@Nonnull Long snapshotId) {
+	public SnapshotBo findById(@NonNull Long snapshotId) {
 		SnapshotEntity entity = snapshotRepository.findById(snapshotId).orElse(null);
 		if (null == entity) {
 			return null;
@@ -77,7 +76,7 @@ public class SnapshotLocalServiceImpl implements SnapshotLocalService {
 	 * @return
 	 */
 	@Override
-	public SnapshotBo saveAndUpdate(@Nonnull SnapshotBo bo) {
+	public SnapshotBo saveAndUpdate(@NonNull SnapshotBo bo) {
 		SnapshotEntity entity = DomainFactory.convert(bo,SnapshotEntity.class);
 		SnapshotEntity snapshotEntity = snapshotRepository.saveAndFlush(entity);
 		if (bo.isSaveDetails()){//due to async reasons, Details are not saved in the process.
@@ -97,7 +96,7 @@ public class SnapshotLocalServiceImpl implements SnapshotLocalService {
 	 * @return
 	 */
 	@Override
-	public SnapshotResponse<SnapshotBo> querySnapshots(@Nonnull SnapshotRequest request) {
+	public SnapshotResponse<SnapshotBo> querySnapshots(@NonNull SnapshotRequest request) {
 		SnapshotResponse<SnapshotBo> response = new SnapshotResponse<>();
 		Specification<SnapshotEntity> spec = (root, query, cb)-> {
 				List<Predicate> conditions = new ArrayList<>();
@@ -145,7 +144,7 @@ public class SnapshotLocalServiceImpl implements SnapshotLocalService {
 	 * @return
 	 */
 	@Override
-	public SnapshotDetailBo findByDetailId(@Nonnull Long detailId) {
+	public SnapshotDetailBo findByDetailId(@NonNull Long detailId) {
 		SnapshotDetailEntity entity = detailRepository.findById(detailId).orElse(null);
 		if (null != entity) {
 			return DomainFactory.convert(fullDetail(entity, false),SnapshotDetailBo.class);
@@ -158,7 +157,7 @@ public class SnapshotLocalServiceImpl implements SnapshotLocalService {
 	 * @return
 	 */
 	@Override
-	public SnapshotResponse<SnapshotDetailBo> findBySnapshotId(@Nonnull Long snapshotId) {
+	public SnapshotResponse<SnapshotDetailBo> findBySnapshotId(@NonNull Long snapshotId) {
 		SnapshotResponse<SnapshotDetailBo> response = new SnapshotResponse<>();
 		detailRepository.findBySnapshotId(snapshotId).forEach(d -> {
 			response.addElement(DomainFactory.convert(d,SnapshotDetailBo.class));
@@ -171,7 +170,7 @@ public class SnapshotLocalServiceImpl implements SnapshotLocalService {
 	 * @return
 	 */
 	@Override
-	public SnapshotResponse<SnapshotDetailBo> findByTaskCode(@Nonnull String taskCode) {
+	public SnapshotResponse<SnapshotDetailBo> findByTaskCode(@NonNull String taskCode) {
 		SnapshotResponse<SnapshotDetailBo> response = new SnapshotResponse<>();
 		detailRepository.findByTaskCodeAndTenant(taskCode, ScopedContext.getTenantCode()).forEach(d -> {
 			response.addElement(DomainFactory.convert(d,SnapshotDetailBo.class));
@@ -184,7 +183,7 @@ public class SnapshotLocalServiceImpl implements SnapshotLocalService {
 	 * @return
 	 */
 	@Override
-	public SnapshotDetailBo saveAndUpdate(@Nonnull SnapshotDetailBo detailBo) {
+	public SnapshotDetailBo saveAndUpdate(@NonNull SnapshotDetailBo detailBo) {
 		SnapshotDetailEntity entity = DomainFactory.convert(detailBo,SnapshotDetailEntity.class);
 		SnapshotDetailEntity detailEntity = detailRepository.saveAndFlush(entity);
 		return DomainFactory.convert(detailEntity,SnapshotDetailBo.class);

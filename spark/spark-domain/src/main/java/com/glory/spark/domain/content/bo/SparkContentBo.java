@@ -11,8 +11,8 @@ package com.glory.spark.domain.content.bo;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.foundation.data.model.domain.bo.DomainBoWithDynamicFields;
-import jakarta.annotation.Nonnull;
 import jakarta.persistence.Transient;
+import org.jspecify.annotations.NonNull;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -175,7 +175,7 @@ public class SparkContentBo extends DomainBoWithDynamicFields {
 	}
 
 	@JsonIgnore
-	public SparkContentBo addContent(@Nonnull String key,@Nonnull Object value){
+	public SparkContentBo addContent(@NonNull String key,@NonNull Object value){
 		this.content.put(key, value);
 		return this;
 	}
@@ -202,7 +202,7 @@ public class SparkContentBo extends DomainBoWithDynamicFields {
 	}
 
 	@JsonIgnore
-	public SparkContentBo addTrack(@Nonnull SparkContentTrackBo trackBo){
+	public SparkContentBo addTrack(@NonNull SparkContentTrackBo trackBo){
 		if (null == this.tracks){
 			this.tracks = new ArrayList<>();
 		}

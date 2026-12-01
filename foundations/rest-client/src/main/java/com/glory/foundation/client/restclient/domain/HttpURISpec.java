@@ -8,7 +8,7 @@
 
 package com.glory.foundation.client.restclient.domain;
 
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.core.env.Environment;
 import org.springframework.util.Assert;
 import org.springframework.util.StringUtils;
@@ -50,22 +50,22 @@ public class HttpURISpec {
         return builder.build().toUriString();
     }
 
-    @Nonnull
+    @NonNull
     public String getSchema() {
         return schema;
     }
 
-    @Nonnull
+    @NonNull
     public String getHost() {
         return host;
     }
 
-    @Nonnull
+    @NonNull
     public Integer getPort() {
         return port;
     }
 
-    @Nonnull
+    @NonNull
     public String getPath() {
         return path;
     }
@@ -101,51 +101,51 @@ public class HttpURISpec {
             return this;
         }
 
-        public Builder schema(@Nonnull String schemaKey, String defaultSchema) {
+        public Builder schema(@NonNull String schemaKey, String defaultSchema) {
             Assert.notNull(environment, "environment can't be null.");
             this.schema = Objects.requireNonNull(environment.getProperty(schemaKey, defaultSchema));
             return this;
         }
 
-        public Builder host(@Nonnull String host) {
+        public Builder host(@NonNull String host) {
             this.host = host;
             return this;
         }
 
-        public Builder host(@Nonnull String hostKey, String defaultHost) {
+        public Builder host(@NonNull String hostKey, String defaultHost) {
             Assert.notNull(environment, "environment can't be null.");
             this.host = Objects.requireNonNull(environment.getProperty(hostKey, defaultHost));
             return this;
         }
 
 
-        public Builder port(@Nonnull Integer port) {
+        public Builder port(@NonNull Integer port) {
             this.port = port;
             return this;
         }
 
-        public Builder port(@Nonnull String portKey, Integer defaultPort) {
+        public Builder port(@NonNull String portKey, Integer defaultPort) {
             Assert.notNull(environment, "environment can't be null.");
             this.port = Objects.requireNonNull(environment.getProperty(portKey, Integer.class, defaultPort));
             return this;
         }
 
-        public Builder path(@Nonnull String path) {
+        public Builder path(@NonNull String path) {
             this.path = path;
             return this;
         }
-        public Builder path(@Nonnull String pathKey, String defaultPath) {
+        public Builder path(@NonNull String pathKey, String defaultPath) {
             Assert.notNull(environment, "environment can't be null.");
             this.path = Objects.requireNonNull(environment.getProperty(pathKey, defaultPath));
             return this;
         }
 
-        public Builder uriVariables(@Nonnull Map<String, Object> uriVariables) {
+        public Builder uriVariables(@NonNull Map<String, Object> uriVariables) {
             this.uriVariables = uriVariables;
             return this;
         }
 
-        public Builder uriVariable(@Nonnull String key,@Nonnull Object value) {
+        public Builder uriVariable(@NonNull String key,@NonNull Object value) {
             this.uriVariables.put(key, value);
             return this;
         }

@@ -94,19 +94,15 @@ public class BasicConfiguration {
 			String userId = ((RequestFacade) request).getHeader("x-glory-user-id");
 			BaseUser user = new BaseUser();
 			if(userId != null){
-				AppContext.setUserId(Long.parseLong(userId));
 				user.setUserId(Long.parseLong(userId));
 			}else {
-				AppContext.setUserId(defaultUserId);
 				user.setUserId(defaultUserId);
 			}
 			String tenantCode = ((RequestFacade) request).getHeader("x-glory-tenant-code");
 			BaseTenant tenant = new BaseTenant();
 			if(tenantCode != null){
-				AppContext.setTenantCode(tenantCode);
 				tenant.setCode(tenantCode);
 			}else {
-				AppContext.setTenantCode(defaultTenantCode);
 				tenant.setCode(defaultTenantCode);
 			}
 			user.setTenant( tenant);
@@ -114,11 +110,7 @@ public class BasicConfiguration {
 			if(traceId == null){
 				traceId = UUID.randomUUID().toString();
 			}
-			AppContext.setTraceId(traceId);
 			String authorization = ((RequestFacade) request).getHeader("x-glory-authorization");
-			AppContext.setAuthorization(authorization);
-			AppContext.setUser(user);
-			AppContext.setTenant(tenant);
 			return new BaseContext(traceId, authorization, user, tenant);
 		};
 	}

@@ -14,8 +14,7 @@ import com.glory.foundation.data.model.domain.bo.DomainBoWithDynamicFields;
 import com.glory.spark.core.domain.type.SourceFrom;
 import com.glory.spark.core.domain.type.TaskStatus;
 import com.glory.spark.core.exception.SparkException;
-import jakarta.annotation.Nonnull;
-import jakarta.persistence.Convert;
+import org.jspecify.annotations.NonNull;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -191,7 +190,7 @@ public class SnapshotBo extends DomainBoWithDynamicFields {
     }
 
     @JsonIgnore
-    public void addDetail(@Nonnull SnapshotDetailBo detail){
+    public void addDetail(@NonNull SnapshotDetailBo detail){
         if (null == this.details){
             this.details = new ArrayList<>();
         }

@@ -10,7 +10,7 @@ package com.glory.magic.core.module.component.processor;
 
 import com.glory.magic.core.domain.context.MagicContext;
 import com.glory.magic.core.module.component.MagicAdapter;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author YY
@@ -19,5 +19,5 @@ import jakarta.annotation.Nonnull;
  */
 public interface MagicProcessor extends MagicAdapter {
 
-    void process(@Nonnull MagicContext context);
+    void process(@NonNull MagicContext context);
 }

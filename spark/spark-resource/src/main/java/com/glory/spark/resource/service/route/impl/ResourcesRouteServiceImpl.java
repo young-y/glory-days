@@ -18,7 +18,6 @@ import com.glory.spark.resource.domain.bo.ResourceRequest;
 import com.glory.spark.resource.domain.bo.ResourceResponse;
 import com.glory.spark.resource.service.ResourcesService;
 import com.glory.spark.resource.service.route.ResourcesRouteService;
-import jakarta.annotation.Nonnull;
 import jakarta.annotation.Resource;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
@@ -49,7 +48,7 @@ public class ResourcesRouteServiceImpl extends AbstractRouteService<ResourcesSer
 	}
 
 	@Override
-	public SparkCodeBo findSparkCode(@NonNull String code, @Nonnull String type) {
+	public SparkCodeBo findSparkCode(@NonNull String code, @NonNull String type) {
 		return select().findSparkCode(code,type );
 	}
 

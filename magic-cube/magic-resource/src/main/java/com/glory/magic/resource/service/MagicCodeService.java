@@ -12,7 +12,7 @@ import com.glory.magic.domain.code.MagicCodeBo;
 import com.glory.magic.domain.code.MagicCodeItemBo;
 import com.glory.magic.resource.domain.bo.MagicQueryRequest;
 import com.glory.magic.resource.domain.bo.MagicQueryResponse;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.cache.annotation.Cacheable;
 
 import java.util.List;
@@ -24,33 +24,33 @@ import java.util.List;
  */
 public interface MagicCodeService {
 
-    MagicCodeBo saveAndUpdate(@Nonnull MagicCodeBo bo);
+    MagicCodeBo saveAndUpdate(@NonNull MagicCodeBo bo);
 
-    void deleteCode(@Nonnull Long listId);
-    void deleteCodeByPlanId(@Nonnull Long planId);
+    void deleteCode(@NonNull Long listId);
+    void deleteCodeByPlanId(@NonNull Long planId);
 
-    MagicCodeBo findCode(@Nonnull Long codeId);
+    MagicCodeBo findCode(@NonNull Long codeId);
 
-    MagicCodeBo findCode(@Nonnull String codeName);
+    MagicCodeBo findCode(@NonNull String codeName);
 
-    List<MagicCodeBo> findCodeByPlanId(@Nonnull Long planId);
+    List<MagicCodeBo> findCodeByPlanId(@NonNull Long planId);
 
-    MagicQueryResponse<MagicCodeBo> codeQuery(@Nonnull MagicQueryRequest request);
+    MagicQueryResponse<MagicCodeBo> codeQuery(@NonNull MagicQueryRequest request);
 
-    MagicCodeItemBo saveAndUpdate(@Nonnull MagicCodeItemBo bo);
+    MagicCodeItemBo saveAndUpdate(@NonNull MagicCodeItemBo bo);
 
-    void deleteCodeItem(@Nonnull Long listId);
+    void deleteCodeItem(@NonNull Long listId);
 
-    MagicCodeItemBo findCodeItem(@Nonnull Long codeItemId);
+    MagicCodeItemBo findCodeItem(@NonNull Long codeItemId);
 
     @Cacheable(value = "magicCodeItem", key = "#p0+':'+#p1+")
-    default MagicCodeItemBo findCodeItem(@Nonnull String codeName, @Nonnull String itemValue){
+    default MagicCodeItemBo findCodeItem(@NonNull String codeName, @NonNull String itemValue){
         return findCodeItem(codeName, itemValue, null);
     }
-    MagicCodeItemBo findCodeItem(@Nonnull String codeName, @Nonnull String itemValue, String itemValue1);
+    MagicCodeItemBo findCodeItem(@NonNull String codeName, @NonNull String itemValue, String itemValue1);
 
-    MagicQueryResponse<MagicCodeItemBo> codeItemQuery(@Nonnull MagicQueryRequest request);
-    List<MagicCodeItemBo> findCodeItemByCodeId(@Nonnull Long codeId);
+    MagicQueryResponse<MagicCodeItemBo> codeItemQuery(@NonNull MagicQueryRequest request);
+    List<MagicCodeItemBo> findCodeItemByCodeId(@NonNull Long codeId);
 
-    MagicCodeBo bindCodeForPlan(@Nonnull Long codeId, @Nonnull Long planId);
+    MagicCodeBo bindCodeForPlan(@NonNull Long codeId, @NonNull Long planId);
 }

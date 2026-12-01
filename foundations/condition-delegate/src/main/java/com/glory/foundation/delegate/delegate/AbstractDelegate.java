@@ -10,7 +10,7 @@ package com.glory.foundation.delegate.delegate;
 
 import com.glory.foundation.delegate.core.DelegateAdapter;
 import com.glory.foundation.delegate.domain.DelegateContext;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeansException;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -19,7 +19,6 @@ import org.springframework.context.ApplicationContextAware;
 import org.springframework.core.annotation.Order;
 import org.springframework.util.Assert;
 import org.springframework.util.CollectionUtils;
-import org.springframework.util.comparator.Comparators;
 
 import java.lang.reflect.ParameterizedType;
 import java.util.Comparator;
@@ -64,7 +63,7 @@ public class AbstractDelegate<S extends DelegateAdapter> implements GloryDelegat
     }
 
     @Override
-    public void run(@Nonnull ApplicationArguments args) throws Exception {
+    public void run(@NonNull ApplicationArguments args) throws Exception {
         targets = applicationContext.getBeansOfType(getActualType())
                 .values()
                 .stream()
@@ -76,7 +75,7 @@ public class AbstractDelegate<S extends DelegateAdapter> implements GloryDelegat
     }
 
     @Override
-    public void setApplicationContext(@Nonnull ApplicationContext applicationContext) throws BeansException {
+    public void setApplicationContext(@NonNull ApplicationContext applicationContext) throws BeansException {
         this.applicationContext = applicationContext;
     }
 }

@@ -15,7 +15,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.foundation.basic.domain.PropertyDesc;
 import com.glory.foundation.basic.type.WithType;
 import com.glory.foundation.data.model.domain.DynamicFieldSupport;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -44,7 +44,7 @@ public abstract class DomainBoWithDynamicFields extends DomainBo implements Dyna
 
 	@Override
 	@JsonAnySetter
-	public void setFieldValue(@Nonnull String key, Object value) {
+	public void setFieldValue(@NonNull String key, Object value) {
 		if (!this.dynamicFields.containsKey(key)){
 			this.dynamicFields.put(key, value);
 		}
@@ -52,7 +52,7 @@ public abstract class DomainBoWithDynamicFields extends DomainBo implements Dyna
 
 	@Override
 	@JsonIgnore
-	public Object getFieldValue(@Nonnull String key) {
+	public Object getFieldValue(@NonNull String key) {
 		return this.dynamicFields.get(key);
 	}
 

@@ -13,12 +13,10 @@ import com.glory.foundation.client.router.AbstractRouteService;
 import com.glory.foundation.client.router.ServiceRouter;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotBo;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotDetailBo;
-import com.glory.spark.core.snapshot.domain.bo.SnapshotItemBo;
 import com.glory.spark.core.snapshot.domain.rest.SnapshotRequest;
 import com.glory.spark.core.snapshot.domain.rest.SnapshotResponse;
 import com.glory.spark.core.snapshot.service.SnapshotService;
 import com.glory.spark.core.snapshot.service.route.SnapshotRouteService;
-import jakarta.annotation.Nonnull;
 import jakarta.annotation.Resource;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
@@ -36,7 +34,7 @@ public class SnapshotRouteServiceImpl extends AbstractRouteService<SnapshotServi
      * @return
      */
 	@Override
-	public SnapshotBo findById(@Nonnull Long snapshotId) {
+	public SnapshotBo findById(@NonNull Long snapshotId) {
 		return select().findById(snapshotId);
 	}
 
@@ -45,7 +43,7 @@ public class SnapshotRouteServiceImpl extends AbstractRouteService<SnapshotServi
 	 * @return
 	 */
 	@Override
-	public SnapshotBo saveAndUpdate(@Nonnull SnapshotBo bo) {
+	public SnapshotBo saveAndUpdate(@NonNull SnapshotBo bo) {
 		return select().saveAndUpdate(bo);
 	}
 
@@ -54,7 +52,7 @@ public class SnapshotRouteServiceImpl extends AbstractRouteService<SnapshotServi
 	 * @return
 	 */
 	@Override
-	public SnapshotResponse<SnapshotBo> querySnapshots(@Nonnull SnapshotRequest request) {
+	public SnapshotResponse<SnapshotBo> querySnapshots(@NonNull SnapshotRequest request) {
 		return select().querySnapshots(request);
 	}
 
@@ -63,7 +61,7 @@ public class SnapshotRouteServiceImpl extends AbstractRouteService<SnapshotServi
 	 * @return
 	 */
 	@Override
-	public SnapshotDetailBo findByDetailId(@Nonnull Long detailId) {
+	public SnapshotDetailBo findByDetailId(@NonNull Long detailId) {
 		return select().findByDetailId(detailId);
 	}
 
@@ -72,7 +70,7 @@ public class SnapshotRouteServiceImpl extends AbstractRouteService<SnapshotServi
 	 * @return
 	 */
 	@Override
-	public SnapshotResponse<SnapshotDetailBo> findBySnapshotId(@Nonnull Long snapshotId) {
+	public SnapshotResponse<SnapshotDetailBo> findBySnapshotId(@NonNull Long snapshotId) {
 		return select().findBySnapshotId(snapshotId);
 	}
 
@@ -81,7 +79,7 @@ public class SnapshotRouteServiceImpl extends AbstractRouteService<SnapshotServi
 	 * @return
 	 */
 	@Override
-	public SnapshotResponse<SnapshotDetailBo> findByTaskCode(@Nonnull String taskCode) {
+	public SnapshotResponse<SnapshotDetailBo> findByTaskCode(@NonNull String taskCode) {
 		return select().findByTaskCode(taskCode);
 	}
 
@@ -90,7 +88,7 @@ public class SnapshotRouteServiceImpl extends AbstractRouteService<SnapshotServi
 	 * @return
 	 */
 	@Override
-	public SnapshotDetailBo saveAndUpdate(@Nonnull SnapshotDetailBo detailBo) {
+	public SnapshotDetailBo saveAndUpdate(@NonNull SnapshotDetailBo detailBo) {
 		return select().saveAndUpdate(detailBo);
 	}
 
@@ -99,7 +97,7 @@ public class SnapshotRouteServiceImpl extends AbstractRouteService<SnapshotServi
 	 * @return
 	 */
 	@Override
-	public SnapshotResponse<SnapshotDetailBo> queryDetails(@Nonnull SnapshotRequest request) {
+	public SnapshotResponse<SnapshotDetailBo> queryDetails(@NonNull SnapshotRequest request) {
 		return select().queryDetails(request);
 	}
 

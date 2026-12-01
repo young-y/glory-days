@@ -24,8 +24,8 @@ import com.glory.magic.resource.repository.MagicPlanRepository;
 import com.glory.magic.resource.repository.MagicPlanRuleRepository;
 import com.glory.magic.resource.service.MagicCodeService;
 import com.glory.magic.resource.service.MagicPlanService;
-import jakarta.annotation.Nonnull;
 import jakarta.persistence.criteria.Predicate;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
@@ -59,7 +59,7 @@ public class MagicPlanServiceImpl implements MagicPlanService {
     private MagicCodeService codeService;
     @Override
     @Cacheable(value = "magicPlan",key = "#p0",unless = "#result ==null")
-    public MagicPlanBo findByPlanCode(@Nonnull String planCode) {
+    public MagicPlanBo findByPlanCode(@NonNull String planCode) {
         MagicQueryRequest request = new MagicQueryRequest();
         request.setPlanCode(planCode);
         request.setTenant(ScopedContext.getTenantCode());
@@ -75,7 +75,7 @@ public class MagicPlanServiceImpl implements MagicPlanService {
 
     @Override
     @Cacheable(value = "magicPlan",key = "#p0",unless = "#result ==null")
-    public MagicPlanBo findPlan(@Nonnull Long planId) {
+    public MagicPlanBo findPlan(@NonNull Long planId) {
         MagicPlanEntity entity = planRepository.findById(planId).orElse(null);
         if (null  !=entity){
             MagicPlanBo planBo = DomainFactory.convert(entity, MagicPlanBo.class);
@@ -94,7 +94,7 @@ public class MagicPlanServiceImpl implements MagicPlanService {
     @Override
     @Transactional
     @CachePut(value = "magicPlan",key = "#p0.listId", condition = "#p0.listId !=null")
-    public MagicPlanBo saveAndUpdate(@Nonnull MagicPlanBo plan) {
+    public MagicPlanBo saveAndUpdate(@NonNull MagicPlanBo plan) {
         MagicPlanEntity entity = DomainFactory.convert(plan, MagicPlanEntity.class);
         MagicPlanEntity saveEntity = planRepository.save(entity);
         Optional.ofNullable(saveEntity.getFilters()).ifPresent(fs -> {
@@ -121,7 +121,7 @@ public class MagicPlanServiceImpl implements MagicPlanService {
     @Caching(evict = {@CacheEvict(value = "magicPlan",key = "#p0.listId")
             ,@CacheEvict(value = "magicRule",allEntries = true)
             ,@CacheEvict(value = "magicFilter",allEntries = true)})
-    public void deletePlan(@Nonnull Long planId) {
+    public void deletePlan(@NonNull Long planId) {
         planRuleRepository.findByPlanId(planId).forEach(rule -> planRuleRepository.delete(rule));
         planFilterRepository.findByPlanId(planId).forEach(filter -> planFilterRepository.delete(filter));
         codeService.deleteCodeByPlanId(planId);
@@ -129,7 +129,7 @@ public class MagicPlanServiceImpl implements MagicPlanService {
     }
 
     @Override
-    public MagicQueryResponse<MagicPlanBo> searchPlans(@Nonnull MagicQueryRequest request) {
+    public MagicQueryResponse<MagicPlanBo> searchPlans(@NonNull MagicQueryRequest request) {
         MagicQueryResponse<MagicPlanBo> response = new MagicQueryResponse<>();
         Specification<MagicPlanEntity> spec = (root, query, cb) -> {
             List<Predicate> predicates = new LinkedList<>();
@@ -171,7 +171,7 @@ public class MagicPlanServiceImpl implements MagicPlanService {
 
     @Override
     @Cacheable(value = "magicRule",key = "#p0",unless = "#result ==null")
-    public MagicPlanRuleBo findRule(@Nonnull Long ruleId) {
+    public MagicPlanRuleBo findRule(@NonNull Long ruleId) {
         MagicPlanRuleEntity entity = planRuleRepository.findById(ruleId).orElse(null);
         if (null  !=entity){
             return DomainFactory.convert(entity, MagicPlanRuleBo.class);
@@ -181,7 +181,7 @@ public class MagicPlanServiceImpl implements MagicPlanService {
 
     @Override
     @Cacheable(value = "magicRule",key = "'plan:'+#p0",unless = "#result ==null || #result.size() ==0")
-    public List<MagicPlanRuleBo> findRules(@Nonnull Long planId) {
+    public List<MagicPlanRuleBo> findRules(@NonNull Long planId) {
         List<MagicPlanRuleBo> list = new ArrayList<>();
         planRuleRepository.findByPlanId(planId).forEach(e->{
             MagicPlanRuleBo ruleBo = DomainFactory.convert(e, MagicPlanRuleBo.class);
@@ -195,7 +195,7 @@ public class MagicPlanServiceImpl implements MagicPlanService {
     @Caching(evict = {@CacheEvict(value = "magicPlan",key ="#p0.planId")
             ,@CacheEvict(value = "magicRule",key ="'plan:'+#p0.planId")},
             put = @CachePut(value = "magicRule",key = "#p0.listId", condition = "#p0.listId !=null"))
-    public MagicPlanRuleBo saveAndUpdate(@Nonnull MagicPlanRuleBo rule) {
+    public MagicPlanRuleBo saveAndUpdate(@NonNull MagicPlanRuleBo rule) {
         MagicPlanRuleEntity entity = DomainFactory.convert(rule, MagicPlanRuleEntity.class);
         MagicPlanRuleEntity saveEntity = planRuleRepository.save(entity);
         return DomainFactory.convert(saveEntity, MagicPlanRuleBo.class);
@@ -205,12 +205,12 @@ public class MagicPlanServiceImpl implements MagicPlanService {
     @Transactional
     @Caching(evict = {@CacheEvict(value = "magicRule",allEntries = true)
             ,@CacheEvict(value = "magicPlan",allEntries = true)})
-    public void deleteRule(@Nonnull Long ruleId) {
+    public void deleteRule(@NonNull Long ruleId) {
         planRuleRepository.deleteById(ruleId);
     }
 
     @Override
-    public MagicQueryResponse<MagicPlanRuleBo> searchRules(@Nonnull MagicQueryRequest request) {
+    public MagicQueryResponse<MagicPlanRuleBo> searchRules(@NonNull MagicQueryRequest request) {
         MagicQueryResponse<MagicPlanRuleBo> response = new MagicQueryResponse<>();
         Specification<MagicPlanRuleEntity> spec = (root, query, cb) -> {
             List<Predicate> predicates = new LinkedList<>();
@@ -240,7 +240,7 @@ public class MagicPlanServiceImpl implements MagicPlanService {
 
     @Override
     @Cacheable(value = "magicFilter",key = "#p0",unless = "#result ==null")
-    public MagicPlanFilterBo findFilter(@Nonnull Long filterId) {
+    public MagicPlanFilterBo findFilter(@NonNull Long filterId) {
         MagicPlanFilterEntity entity = planFilterRepository.findById(filterId).orElse(null);
         if (null  !=entity){
             return DomainFactory.convert(entity, MagicPlanFilterBo.class);
@@ -253,7 +253,7 @@ public class MagicPlanServiceImpl implements MagicPlanService {
     @Caching(evict = {@CacheEvict(value = "magicPlan",key = "#p0.planId")
     ,@CacheEvict(value = "magicFilter",key ="'plan:'+#p0.planId")}
     ,put = @CachePut(value = "magicFilter",key = "#p0.listId", condition = "#p0.listId !=null"))
-    public MagicPlanFilterBo saveAndUpdate(@Nonnull MagicPlanFilterBo filter) {
+    public MagicPlanFilterBo saveAndUpdate(@NonNull MagicPlanFilterBo filter) {
         MagicPlanFilterEntity entity = DomainFactory.convert(filter, MagicPlanFilterEntity.class);
         MagicPlanFilterEntity saveEntity = planFilterRepository.save(entity);
         return DomainFactory.convert(saveEntity, MagicPlanFilterBo.class);
@@ -264,12 +264,12 @@ public class MagicPlanServiceImpl implements MagicPlanService {
     @Transactional
     @Caching(evict = {@CacheEvict(value = "magicFilter",allEntries = true)
             ,@CacheEvict(value = "magicPlan",allEntries = true)})
-    public void deleteFilter(@Nonnull Long filterId) {
+    public void deleteFilter(@NonNull Long filterId) {
         planFilterRepository.deleteById(filterId);
     }
 
     @Override
-    public MagicQueryResponse<MagicPlanFilterBo> searchFilters(@Nonnull MagicQueryRequest request) {
+    public MagicQueryResponse<MagicPlanFilterBo> searchFilters(@NonNull MagicQueryRequest request) {
         MagicQueryResponse<MagicPlanFilterBo> response = new MagicQueryResponse<>();
         Specification<MagicPlanFilterEntity> spec = (root, query, cb) -> {
             List<Predicate> predicates = new LinkedList<>();
@@ -298,7 +298,7 @@ public class MagicPlanServiceImpl implements MagicPlanService {
 
     @Override
     @Cacheable(value = "magicFilter",key = "'plan:'+#p0" ,unless = "#result ==null || #result.size() ==0")
-    public List<MagicPlanFilterBo> findFilters(@Nonnull Long planId) {
+    public List<MagicPlanFilterBo> findFilters(@NonNull Long planId) {
         List<MagicPlanFilterBo> list = new ArrayList<>();
         planFilterRepository.findByPlanId(planId).forEach(e->{
             MagicPlanFilterBo filterBo = DomainFactory.convert(e, MagicPlanFilterBo.class);

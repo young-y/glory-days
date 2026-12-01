@@ -10,7 +10,7 @@ package com.glory.foundation.basic.crypto;
 
 
 import com.glory.foundation.basic.crypto.domain.CryptoWrapper;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -46,17 +46,17 @@ public class CryptoHelper {
 //		return getCrypto(context.getType()).encrypt(context);
 //	}
 
-	public static String encrypt(@Nonnull String text) {
+	public static String encrypt(@NonNull String text) {
 		return encrypt(defaultType,text,false);
 	}
-	public static String encrypt(@Nonnull String text, boolean withPrefix) {
+	public static String encrypt(@NonNull String text, boolean withPrefix) {
 		return encrypt(defaultType,text,withPrefix);
 	}
-	public static String encrypt(@Nonnull CryptoType type,@Nonnull String text) {
+	public static String encrypt(@NonNull CryptoType type,@NonNull String text) {
 		return encrypt(type, text, false);
 	}
 
-	public static String encrypt(@Nonnull CryptoWrapper wrapper) {
+	public static String encrypt(@NonNull CryptoWrapper wrapper) {
 		Assert.notNull(wrapper.getType(),"Wrapper type can't be null.");
 		Assert.hasLength(wrapper.getText(),"Wrapper text can't be null.");
 		Crypto crypto = getCrypto(wrapper.getType());
@@ -64,27 +64,27 @@ public class CryptoHelper {
 		return wrapper.formatCipherText(crypto.encrypt(wrapper));
 	}
 
-	public static String encrypt( @Nonnull CryptoType algorithm,@Nonnull String text, boolean withPrefix) {
+	public static String encrypt( @NonNull CryptoType algorithm,@NonNull String text, boolean withPrefix) {
 		CryptoWrapper wrapper = CryptoWrapper.of(algorithm).setText( text).setWithPrefix(withPrefix);
 		return encrypt( wrapper);
 	}
 
-	public static String decrypt(@Nonnull String ciphertext) {
+	public static String decrypt(@NonNull String ciphertext) {
 		return decrypt(defaultType,ciphertext,false);
 	}
-	public static String decrypt(@Nonnull String ciphertext, boolean withPrefix) {
+	public static String decrypt(@NonNull String ciphertext, boolean withPrefix) {
 		return decrypt(defaultType,ciphertext,withPrefix);
 	}
-	public static String decrypt(@Nonnull CryptoType algorithm,@Nonnull String ciphertext) {
+	public static String decrypt(@NonNull CryptoType algorithm,@NonNull String ciphertext) {
 		return decrypt(algorithm,ciphertext,  false);
 	}
 
-	public static String decrypt(@Nonnull CryptoType algorithm,@Nonnull String ciphertext,  boolean withPrefix) {
+	public static String decrypt(@NonNull CryptoType algorithm,@NonNull String ciphertext,  boolean withPrefix) {
 		CryptoWrapper wrapper = CryptoWrapper.of(algorithm).setText( ciphertext).setWithPrefix(withPrefix);
 		return decrypt(wrapper);
 	}
 
-	public static String decrypt(@Nonnull CryptoWrapper wrapper) {
+	public static String decrypt(@NonNull CryptoWrapper wrapper) {
 		Assert.notNull(wrapper.getType(),"Wrapper type can't be null.");
 		Assert.isTrue(wrapper.getType().isReversible(),"Algorithm must be reversible.");
 		Assert.hasLength(wrapper.getText(),"Wrapper text can't be null.");
@@ -93,19 +93,19 @@ public class CryptoHelper {
 		return crypto.decrypt(wrapper);
 	}
 
-	public static String encryptAES(@Nonnull String text) {
+	public static String encryptAES(@NonNull String text) {
 		return encrypt(CryptoType.AES,text);
 	}
 
-	public static String decryptAES(@Nonnull String ciphertext) {
+	public static String decryptAES(@NonNull String ciphertext) {
 		return decrypt(CryptoType.AES, ciphertext);
 	}
 
-	public static String encryptBase64(@Nonnull String text) {
+	public static String encryptBase64(@NonNull String text) {
 		return encrypt(CryptoType.BASE64, text);
 	}
 
-	public static String decryptBase64(@Nonnull String ciphertext) {
+	public static String decryptBase64(@NonNull String ciphertext) {
 		return decrypt(CryptoType.BASE64, ciphertext);
 	}
 

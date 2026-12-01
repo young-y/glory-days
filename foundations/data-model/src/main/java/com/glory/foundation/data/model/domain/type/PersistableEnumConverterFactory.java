@@ -10,7 +10,8 @@ package com.glory.foundation.data.model.domain.type;
 
 
 import com.glory.foundation.basic.domain.PersistableEnum;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.core.convert.converter.ConverterFactory;
 import org.springframework.util.Assert;
@@ -31,7 +32,7 @@ public class PersistableEnumConverterFactory implements ConverterFactory<Integer
 	 * @return
 	 */
 	@Override
-	public <T extends PersistableEnum> Converter<Integer, T> getConverter(@Nonnull Class<T> targetType) {
+	public <T extends PersistableEnum> Converter<Integer, T> getConverter(@NonNull Class<T> targetType) {
 		return new IntegerToPersistableEnumConverter(getEnumType(targetType));
 	}
 
@@ -56,7 +57,7 @@ public class PersistableEnumConverterFactory implements ConverterFactory<Integer
 		 * @return
 		 */
 		@Override
-		public T convert(@Nonnull Integer source) {
+		public T convert(@Nullable Integer source) {
 			return PersistableEnum.resolve(source,clz);
 		}
 	}

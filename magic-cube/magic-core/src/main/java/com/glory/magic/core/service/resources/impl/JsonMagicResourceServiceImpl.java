@@ -8,13 +8,13 @@
 
 package com.glory.magic.core.service.resources.impl;
 
+import com.glory.magic.core.helper.MagicExplorer;
 import com.glory.magic.domain.code.MagicCodeBo;
 import com.glory.magic.domain.code.MagicCodeItemBo;
 import com.glory.magic.domain.plan.MagicPlanBo;
-import com.glory.magic.core.helper.MagicExplorer;
 import com.glory.magic.domain.service.MagicResourceService;
-import jakarta.annotation.Nonnull;
 import jakarta.annotation.Resource;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author YY
@@ -24,17 +24,17 @@ import jakarta.annotation.Resource;
 public class JsonMagicResourceServiceImpl implements MagicResourceService {
     private MagicExplorer explorer;
     @Override
-    public MagicPlanBo findPlan(@Nonnull String planCode) {
+    public MagicPlanBo findPlan(@NonNull String planCode) {
         return explorer.findPlan(planCode);
     }
 
     @Override
-    public MagicCodeBo findCode(@Nonnull String codeName) {
+    public MagicCodeBo findCode(@NonNull String codeName) {
         return explorer.findCode(codeName);
     }
 
     @Override
-    public MagicCodeItemBo findCodeItem(@Nonnull String codeName, @Nonnull String itemValue, String itemValue1) {
+    public MagicCodeItemBo findCodeItem(@NonNull String codeName, @NonNull String itemValue, String itemValue1) {
         return explorer.findCodeItem(codeName, itemValue, itemValue1);
     }
 

@@ -10,7 +10,6 @@ package com.glory.spark.resource.repository;
 
 
 import com.glory.spark.resource.domain.entity.SparkCodeEntity;
-import jakarta.annotation.Nonnull;
 import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -19,7 +18,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * @author : YY
@@ -30,11 +28,11 @@ import java.util.Map;
 @Repository
 public interface SparkCodeRepository extends JpaRepository<SparkCodeEntity,Long>, JpaSpecificationExecutor<SparkCodeEntity> {
 
-    SparkCodeEntity findByCodeAndTypeIdAndTenant(@Nonnull String code,@Nonnull Long typeId , String tenant);
+    SparkCodeEntity findByCodeAndTypeIdAndTenant(@NonNull String code,@NonNull Long typeId , String tenant);
 
     @Query("select c from SparkCodeEntity c where c.code =:code and c.tenant =:tenant and c.typeId in (select t.listId from SparkTypeEntity t where t.type =:type) ")
     SparkCodeEntity findSparkCode(@Param("code") String code , @Param("type") String type ,@Param("tenant") String tenant);
-    List<SparkCodeEntity> findByCodeAndTenant(@Nonnull String code , String tenant);
+    List<SparkCodeEntity> findByCodeAndTenant(@NonNull String code , String tenant);
     void deleteByTypeId(@NonNull Long typeId);
 
     @Query("select c from SparkCodeEntity c where c.code =:code and c.tenant =:tenant")

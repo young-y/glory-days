@@ -11,8 +11,7 @@ package com.glory.spark.domain.core.service;
 import com.glory.spark.domain.core.bo.SparkCodeBo;
 import com.glory.spark.domain.core.bo.SparkTypeBo;
 import com.glory.spark.domain.core.bo.TaskCodeBo;
-import jakarta.annotation.Nonnull;
-
+import org.jspecify.annotations.NonNull;
 import java.util.List;
 
 /**
@@ -22,14 +21,11 @@ import java.util.List;
  */
 public interface SparkResourceService {
 
-    SparkCodeBo findBySparkCode(@Nonnull String sparkCode, @Nonnull String type);
+    SparkCodeBo findBySparkCode(@NonNull String sparkCode, @NonNull String type);
 
-    List<SparkCodeBo> findSparkCodes(@Nonnull String sparkCode);
+    List<SparkCodeBo> findSparkCodes(@NonNull String sparkCode);
 
-    SparkTypeBo findBySparkType(@Nonnull String sparkType);
-    List<TaskCodeBo> findTaskCodes(@Nonnull String taskCode);
-//    TaskCodeBo findByTaskCode(@Nonnull String taskCode, @Nonnull String sparkCode, @Nonnull String type);
-
-//    List<TaskCodeBo> findTaskCodes(@Nonnull String taskCode, @Nonnull String sparkCode);
+    SparkTypeBo findBySparkType(@NonNull String sparkType);
+    List<TaskCodeBo> findTaskCodes(@NonNull String taskCode);
 
 }

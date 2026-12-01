@@ -14,7 +14,7 @@ import com.glory.foundation.data.model.domain.bo.DomainBoWithDynamicFields;
 import com.glory.spark.core.domain.type.RetryStrategy;
 import com.glory.spark.core.domain.type.SourceFrom;
 import com.glory.spark.core.domain.type.TaskStatus;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -199,7 +199,7 @@ public class SnapshotItemBo extends DomainBoWithDynamicFields {
 	}
 
 	@JsonIgnore
-	public SnapshotItemBo addProperty(@Nonnull String key, @Nonnull Object value){
+	public SnapshotItemBo addProperty(@NonNull String key, @NonNull Object value){
 		if (null == this.properties){
 			this.properties = new HashMap<>();
 		}

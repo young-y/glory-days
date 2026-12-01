@@ -11,7 +11,7 @@ package com.glory.magic.core.module.impl.exception;
 import com.glory.magic.domain.type.ExceptionStrategy;
 import com.glory.magic.domain.exception.MagicException;
 import com.glory.magic.core.module.component.exception.ExceptionHandler;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
@@ -26,7 +26,7 @@ import java.util.List;
 @Order(Integer.MAX_VALUE)
 public class ConditionExceptionHandler implements ExceptionHandler {
     @Override
-    public void handle(@Nonnull MagicException e) {
+    public void handle(@NonNull MagicException e) {
         if (isPanicException(e)){
             e.setInterrupted( true);
             throw e;

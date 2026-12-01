@@ -10,7 +10,7 @@ package com.glory.spark.resource.helper;
 
 
 import com.glory.foundation.client.router.ServiceRouter;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -27,7 +27,7 @@ public class ResourceHelper implements ServiceRouter {
 	@Value("${spark.resource.app-name:}")
 	private String resourceAppName;
 
-	public boolean isCurrentApp(@Nonnull String routeAppName){
+	public boolean isCurrentApp(@NonNull String routeAppName){
 		return appName.equals(routeAppName);
 	}
 

@@ -23,7 +23,6 @@ import com.glory.spark.core.exception.ExceptionManager;
 import com.glory.spark.core.exception.SparkException;
 import com.glory.spark.core.launcher.SparkLauncher;
 import com.glory.spark.core.snapshot.listener.SnapshotListener;
-import jakarta.annotation.Nonnull;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -52,7 +51,7 @@ public class DefaultSparkLauncher extends AbstractExecutorAdapter implements Spa
 	private SparkTypeGenerator typeGenerator;
     @Override
 	@MockObserver(condition = "spark.launcher.mocker.enabled")//if true,mock the spark function
-    public <E, T> SparkResult<E> transmit(@Nonnull SparkContext<T> context) {
+    public <E, T> SparkResult<E> transmit(@NonNull SparkContext<T> context) {
         Assert.hasLength(context.getSparkCode(),"sparkCode is empty.");
         SparkResult<E> result = SparkResult.Success(context);
         try{

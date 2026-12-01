@@ -13,10 +13,10 @@ import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.glory.foundation.basic.type.converter.WithTypeMapConverter;
 import com.glory.foundation.data.model.domain.DynamicFieldSupport;
-import jakarta.annotation.Nonnull;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
 import jakarta.persistence.MappedSuperclass;
+import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -45,13 +45,13 @@ public abstract class DomainEntityWithDynamicFields extends DomainEntity impleme
     }
 
     @Override
-    public Object getFieldValue(@Nonnull String key) {
+    public Object getFieldValue(@NonNull String key) {
         return this._dynamicFields.get(key);
     }
 
     @JsonAnySetter
     @Override
-    public void setFieldValue(@Nonnull String key, Object value) {
+    public void setFieldValue(@NonNull String key, Object value) {
 		if (this._dynamicFields.containsKey(key)){
 			this._dynamicFields.put(key, value);
 		}

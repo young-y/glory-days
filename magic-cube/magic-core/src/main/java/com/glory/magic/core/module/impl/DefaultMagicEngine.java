@@ -11,26 +11,25 @@ package com.glory.magic.core.module.impl;
 import com.glory.foundation.basic.domain.AbstractExecutorAdapter;
 import com.glory.foundation.basic.domain.ResultStatus;
 import com.glory.foundation.basic.formater.FormatHelper;
-import com.glory.magic.domain.exception.MagicException;
-import com.glory.magic.core.helper.MagicExplorer;
+import com.glory.magic.core.domain.context.MagicContext;
+import com.glory.magic.core.domain.magic.MagicRequest;
+import com.glory.magic.core.domain.magic.MagicResponse;
+import com.glory.magic.core.domain.node.ResultKeyNameStrategy;
 import com.glory.magic.core.helper.MagicHelper;
 import com.glory.magic.core.module.component.engine.MagicEngine;
 import com.glory.magic.core.module.delegate.exception.ExceptionHandlerDelegate;
 import com.glory.magic.core.module.delegate.handler.MagicHandlerDelegate;
 import com.glory.magic.core.module.delegate.processor.MagicProcessorDelegate;
-import com.glory.magic.domain.service.MagicResourceService;
-import com.glory.magic.domain.snapshot.MagicSnapshotBo;
-import com.glory.magic.domain.type.MagicStatus;
-import com.glory.magic.core.domain.context.MagicContext;
-import com.glory.magic.core.domain.magic.MagicRequest;
-import com.glory.magic.core.domain.magic.MagicResponse;
+import com.glory.magic.domain.exception.MagicException;
 import com.glory.magic.domain.node.MagicNode;
-import com.glory.magic.core.domain.node.ResultKeyNameStrategy;
 import com.glory.magic.domain.plan.MagicPlanBo;
 import com.glory.magic.domain.plan.MagicPlanRuleBo;
+import com.glory.magic.domain.service.MagicResourceService;
 import com.glory.magic.domain.service.MagicSnapshotListener;
-import jakarta.annotation.Nonnull;
+import com.glory.magic.domain.snapshot.MagicSnapshotBo;
+import com.glory.magic.domain.type.MagicStatus;
 import jakarta.annotation.Resource;
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,7 +59,7 @@ public class DefaultMagicEngine extends AbstractExecutorAdapter implements Magic
     private Map<String, ResultKeyNameStrategy> keyNameStrategyMap;
 
     @Override
-    public <T,R> MagicResponse<R> execute(@Nonnull MagicRequest<T> request) {
+    public <T,R> MagicResponse<R> execute(@NonNull MagicRequest<T> request) {
         Assert.notNull(request.getData(), "Request data is null.");
         MagicPlanBo plan = request.getPlan();
         if (null == plan){//use request plan if it's plan not null
@@ -115,7 +114,7 @@ public class DefaultMagicEngine extends AbstractExecutorAdapter implements Magic
         return null==nameStrategy? ResultKeyNameStrategy.normalCase:nameStrategy;
     }
 
-    private <R> void doHandle(@Nonnull MagicContext context,MagicResponse<R> response){
+    private <R> void doHandle(@NonNull MagicContext context,MagicResponse<R> response){
         try {
             magicHandlerDelegate.handle(context);
         } catch (Exception e) {
@@ -124,7 +123,7 @@ public class DefaultMagicEngine extends AbstractExecutorAdapter implements Magic
         }
     }
 
-    private <R> void doProcess(@Nonnull MagicContext context,MagicResponse<R> response){
+    private <R> void doProcess(@NonNull MagicContext context,MagicResponse<R> response){
         try {
             magicProcessorDelegate.process(context);
         } catch (Exception e) {

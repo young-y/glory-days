@@ -9,7 +9,7 @@
 package com.glory.foundation.data.model.domain;
 
 
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author : YY
@@ -25,11 +25,11 @@ public interface DynamicFieldSupport {
      * @param key
      * @param value
      */
-    void setFieldValue(@Nonnull String key, Object value);
+    void setFieldValue(@NonNull String key, Object value);
 
     /**
      * @param key
      * @return
      */
-    Object getFieldValue(@Nonnull String key);
+    Object getFieldValue(@NonNull String key);
 }

@@ -8,7 +8,7 @@
 
 package com.glory.foundation.basic.formater;
 
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.StringUtils;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.ObjectMapper;
@@ -53,12 +53,12 @@ public interface ObjectFormater {
 		return fromJson(provide(), json, clazz);
 	}
 
-	default <T> T fromJson(@Nonnull ObjectMapper objectMapper, String json, Class<T> clazz) {
+	default <T> T fromJson(@NonNull ObjectMapper objectMapper, String json, Class<T> clazz) {
 		JavaType javaType = objectMapper.getTypeFactory().constructType(clazz);
 		return fromAsJavaType(objectMapper,json,javaType);
 	}
 
-	default <T> T fromJson(@Nonnull ObjectMapper objectMapper, URL jsonURL, Class<T> clazz) {
+	default <T> T fromJson(@NonNull ObjectMapper objectMapper, URL jsonURL, Class<T> clazz) {
 		JavaType javaType = objectMapper.getTypeFactory().constructType(clazz);
 		return fromAsJavaType(objectMapper,jsonURL,javaType);
 	}
@@ -67,12 +67,12 @@ public interface ObjectFormater {
 		return fromJsonAsList(provide(), json, elementClazz);
 	}
 
-	default <T> List<T> fromJsonAsList(@Nonnull ObjectMapper objectMapper, String json, Class<T> elementClazz) {
+	default <T> List<T> fromJsonAsList(@NonNull ObjectMapper objectMapper, String json, Class<T> elementClazz) {
 		JavaType type = objectMapper.getTypeFactory().constructCollectionType(List.class, elementClazz);
 		return fromAsJavaType(objectMapper,json,type);
 	}
 
-	default <T> List<T> fromJsonAsList(@Nonnull ObjectMapper objectMapper, URL jsonURL, Class<T> elementClazz){
+	default <T> List<T> fromJsonAsList(@NonNull ObjectMapper objectMapper, URL jsonURL, Class<T> elementClazz){
 		JavaType type = objectMapper.getTypeFactory().constructCollectionType(List.class, elementClazz);
 		return fromAsJavaType(objectMapper,jsonURL,type);
 	}
@@ -81,12 +81,12 @@ public interface ObjectFormater {
 		return fromJsonAsSet(provide(), json, elementClazz);
 	}
 
-	default <T> Set<T> fromJsonAsSet(@Nonnull ObjectMapper objectMapper, String json, Class<T> elementClazz) {
+	default <T> Set<T> fromJsonAsSet(@NonNull ObjectMapper objectMapper, String json, Class<T> elementClazz) {
 		JavaType type = objectMapper.getTypeFactory().constructCollectionType(Set.class, elementClazz);
 		return fromAsJavaType(objectMapper,json,type);
 	}
 
-	default <T> Set<T> fromJsonAsSet(@Nonnull ObjectMapper objectMapper, URL jsonURL, Class<T> elementClazz){
+	default <T> Set<T> fromJsonAsSet(@NonNull ObjectMapper objectMapper, URL jsonURL, Class<T> elementClazz){
 		JavaType type = objectMapper.getTypeFactory().constructCollectionType(Set.class, elementClazz);
 		return fromAsJavaType(objectMapper,jsonURL,type);
 	}
@@ -95,12 +95,12 @@ public interface ObjectFormater {
 		return fromJsonAsMap(provide(),json,keyClazz,valueClazz);
 	}
 
-	default <K, V> Map<K, V> fromJsonAsMap(@Nonnull ObjectMapper objectMapper, String json, Class<K> keyClazz, Class<V> valueClazz){
+	default <K, V> Map<K, V> fromJsonAsMap(@NonNull ObjectMapper objectMapper, String json, Class<K> keyClazz, Class<V> valueClazz){
 		JavaType mapType = objectMapper.getTypeFactory().constructMapType(Map.class, keyClazz, valueClazz);
 		return fromAsJavaType(objectMapper,json,mapType);
 	}
 
-	default <K, V> Map<K, V> fromJsonAsMap(@Nonnull ObjectMapper objectMapper, URL jsonURL, Class<K> keyClazz, Class<V> valueClazz){
+	default <K, V> Map<K, V> fromJsonAsMap(@NonNull ObjectMapper objectMapper, URL jsonURL, Class<K> keyClazz, Class<V> valueClazz){
 		JavaType mapType = objectMapper.getTypeFactory().constructMapType(Map.class, keyClazz, valueClazz);
 		return fromAsJavaType(objectMapper,jsonURL,mapType);
 	}
@@ -109,7 +109,7 @@ public interface ObjectFormater {
 		return fromAsJavaType(provide(),json,type);
 	}
 
-	default <T> T fromAsJavaType(@Nonnull ObjectMapper mapper, String json, JavaType type) {
+	default <T> T fromAsJavaType(@NonNull ObjectMapper mapper, String json, JavaType type) {
 		if (StringUtils.hasLength(json)){
 			try {
 				return mapper.readValue(json, type);
@@ -124,7 +124,7 @@ public interface ObjectFormater {
 		return fromAsJavaType(provide(),jsonUrl,type);
 	}
 
-	default <T> T fromAsJavaType(@Nonnull ObjectMapper mapper, URL jsonUrl, JavaType type) {
+	default <T> T fromAsJavaType(@NonNull ObjectMapper mapper, URL jsonUrl, JavaType type) {
 		if (null != jsonUrl){
 			try {
 				return mapper.readValue(new File(jsonUrl.toURI()), type);

@@ -11,10 +11,8 @@ package com.glory.magic.core.helper;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.magic.domain.code.MagicCodeBo;
 import com.glory.magic.domain.code.MagicCodeItemBo;
-import com.glory.magic.core.domain.node.ResultKeyNameStrategy;
 import com.glory.magic.domain.plan.MagicPlanBo;
-import jakarta.annotation.Nonnull;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 
@@ -31,10 +29,10 @@ import java.util.Map;
 public class MagicExplorer {
     private final Map<String, MagicPlanBo> planBoMap = new HashMap<>();
     private final Map<String, MagicCodeBo> codeBoMap = new HashMap<>();
-    public void registerCodes(@Nonnull List<MagicCodeBo> codeBos) {
+    public void registerCodes(@NonNull List<MagicCodeBo> codeBos) {
         codeBos.forEach(this::registerCode);
     }
-    public void registerCode(@Nonnull MagicCodeBo codeBo) {
+    public void registerCode(@NonNull MagicCodeBo codeBo) {
         validateCode(codeBo);
         codeBoMap.put(codeBo.getName(), codeBo);
     }
@@ -44,10 +42,10 @@ public class MagicExplorer {
         Assert.notEmpty(codeBo.getItems(),String.format("Code[%s] items is empty", codeBo.getName()));
     }
 
-    public void registerPlans(@Nonnull List<MagicPlanBo> planBos) {
+    public void registerPlans(@NonNull List<MagicPlanBo> planBos) {
         planBos.forEach(this::registerPlan);
     }
-    public void registerPlan(@Nonnull MagicPlanBo planBo) {
+    public void registerPlan(@NonNull MagicPlanBo planBo) {
         validatePlan(planBo);
         planBoMap.put(planBo.getPlanCode(), planBo);
     }
@@ -59,16 +57,16 @@ public class MagicExplorer {
         Assert.notEmpty(planBo.getRules(),String.format("Plan[%s] rules is empty", key));
     }
 
-    public MagicPlanBo findPlan(@Nonnull String planCode) {
+    public MagicPlanBo findPlan(@NonNull String planCode) {
         return planBoMap.get(planCode);
     }
 
-    public MagicCodeBo findCode(@Nonnull String codeName) {
+    public MagicCodeBo findCode(@NonNull String codeName) {
         return codeBoMap.get(codeName);
     }
 
     @JsonIgnore
-    public MagicCodeItemBo findCodeItem(@Nonnull String codeName, @Nonnull String itemValue) {
+    public MagicCodeItemBo findCodeItem(@NonNull String codeName, @NonNull String itemValue) {
         MagicCodeBo codeBo = findCode(codeName);
         if (null == codeBo) {
             return null;
@@ -77,7 +75,7 @@ public class MagicExplorer {
     }
 
     @JsonIgnore
-    public MagicCodeItemBo findCodeItem(@Nonnull String codeName, @Nonnull String itemValue, @Nonnull String itemValue1) {
+    public MagicCodeItemBo findCodeItem(@NonNull String codeName, @NonNull String itemValue, @NonNull String itemValue1) {
         MagicCodeBo codeBo = findCode(codeName);
         if (null == codeBo) {
             return null;

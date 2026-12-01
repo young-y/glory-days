@@ -9,7 +9,7 @@
 package com.glory.magic.core.domain.node;
 
 import com.glory.magic.domain.plan.MagicPlanBo;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Map;
 
@@ -45,7 +45,7 @@ public class ResultSet {
         return resultNode.transToMap();
     }
 
-    public Map<String, Object> transToMap(@Nonnull ResultKeyNameStrategy<String> strategy){
+    public Map<String, Object> transToMap(@NonNull ResultKeyNameStrategy<String> strategy){
         return resultNode.transToMap(strategy);
     }
 }

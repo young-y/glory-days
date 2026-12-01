@@ -24,7 +24,6 @@ import com.glory.spark.resource.repository.SparkCodeRepository;
 import com.glory.spark.resource.repository.SparkTypeRepository;
 import com.glory.spark.resource.repository.TaskCodeRepository;
 import com.glory.spark.resource.service.local.ResourcesLocalService;
-import jakarta.annotation.Nonnull;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.criteria.Predicate;
@@ -98,7 +97,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 
 	@Override
 	@Cacheable(cacheNames = "sparkCode", key = "#p0+'-'+#p1",unless = "#result ==null")
-	public SparkCodeBo findSparkCode(@NonNull String code, @Nonnull String type) {
+	public SparkCodeBo findSparkCode(@NonNull String code, @NonNull String type) {
 		ResourceRequest request = new ResourceRequest();
 		request.setSparkCode(code);
 		request.setType(type);

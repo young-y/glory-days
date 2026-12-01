@@ -12,11 +12,10 @@ package com.glory.spark.core.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.foundation.basic.domain.PropertyDesc;
 import com.glory.spark.core.context.SparkContext;
-import com.glory.spark.domain.core.bo.TaskCodeBo;
-import com.glory.spark.core.domain.type.TaskStatus;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotDetailBo;
 import com.glory.spark.core.utils.DateUtils;
-import jakarta.annotation.Nonnull;
+import com.glory.spark.domain.core.bo.TaskCodeBo;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.Assert;
 
 import java.time.LocalDateTime;
@@ -195,7 +194,7 @@ public class SparkTaskSpec implements PropertyDesc {
 //		});
 //	}
     @JsonIgnore
-    public SparkTaskSpec addProperty(@Nonnull String key, @Nonnull Object value){
+    public SparkTaskSpec addProperty(@NonNull String key, @NonNull Object value){
         properties.put(key, value);
         return this;
     }
@@ -223,7 +222,7 @@ public class SparkTaskSpec implements PropertyDesc {
         return sparkContext;
     }
 
-    public static SparkTaskSpec create(@Nonnull SparkCodeSpec typeDesc){
+    public static SparkTaskSpec create(@NonNull SparkCodeSpec typeDesc){
         SparkTaskSpec taskDesc = new SparkTaskSpec();
         taskDesc.setSparkCode(typeDesc.getSparkCode());
         taskDesc.setType(typeDesc.getType());
@@ -234,7 +233,7 @@ public class SparkTaskSpec implements PropertyDesc {
         return taskDesc;
     }
 
-    public static SparkTaskSpec create(SparkContext context, @Nonnull TaskCodeBo taskCode, @Nonnull SparkCodeSpec typeDesc){
+    public static SparkTaskSpec create(SparkContext context, @NonNull TaskCodeBo taskCode, @NonNull SparkCodeSpec typeDesc){
         SparkTaskSpec taskDesc = create(typeDesc);
         taskDesc.setContext(context);
         taskDesc.setTaskCodeBo(taskCode);

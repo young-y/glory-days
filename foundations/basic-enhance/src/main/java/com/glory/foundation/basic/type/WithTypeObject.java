@@ -10,7 +10,7 @@ package com.glory.foundation.basic.type;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.util.Assert;
 
@@ -70,14 +70,14 @@ public class WithTypeObject {
 	}
 
 	@JsonIgnore
-	public static WithTypeObject create(@Nonnull Object obj) {
+	public static WithTypeObject create(@NonNull Object obj) {
 		WithTypeObject type = new WithTypeObject();
 		type.setRawClass(obj.getClass());
 		type.setRawObject( obj);
 		return type;
 	}
 
-	private boolean validate(@Nonnull Class<?> clazz) {
+	private boolean validate(@NonNull Class<?> clazz) {
 		boolean conSub = Map.class.isAssignableFrom(clazz) || Collection.class.isAssignableFrom(clazz);
 		return conSub||whiteList.contains(clazz)||clazz.getAnnotation(WithTypeSupport.class)!=null;
 	}

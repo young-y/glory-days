@@ -8,7 +8,7 @@
 
 package com.glory.foundation.delegate.domain;
 
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
@@ -53,7 +53,7 @@ public class DelegateWrapper {
         this.key = key;
     }
 
-    public void setMatchRule(@Nonnull BiPredicate<List<String>, String> matchRule) {
+    public void setMatchRule(@NonNull BiPredicate<List<String>, String> matchRule) {
         this.matchRule = matchRule;
     }
 

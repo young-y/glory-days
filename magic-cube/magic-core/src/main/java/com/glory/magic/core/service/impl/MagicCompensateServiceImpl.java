@@ -13,10 +13,10 @@ import com.glory.magic.core.service.MagicService;
 import com.glory.magic.domain.snapshot.MagicSnapshotBo;
 import com.glory.magic.core.domain.magic.MagicRequest;
 import com.glory.magic.domain.service.MagicCompensateService;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
-import jakarta.annotation.Nonnull;
 
 /**
  * @author YY
@@ -27,7 +27,7 @@ import jakarta.annotation.Nonnull;
 public class MagicCompensateServiceImpl implements MagicCompensateService {
     private MagicService service;
     @Override
-    public void process(@Nonnull MagicSnapshotBo snapshot) {
+    public void process(@NonNull MagicSnapshotBo snapshot) {
         String requestContent = snapshot.getRequestContent();
         if (StringUtils.hasLength(requestContent)){
             MagicRequest<?> request = FormatHelper.fromJson(requestContent, MagicRequest.class);

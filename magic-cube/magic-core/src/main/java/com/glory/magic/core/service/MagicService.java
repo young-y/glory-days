@@ -11,7 +11,7 @@ package com.glory.magic.core.service;
 import com.glory.magic.core.domain.magic.MagicRequest;
 import com.glory.magic.core.domain.magic.MagicResponse;
 import com.glory.magic.core.module.component.engine.MagicCallback;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author YY
@@ -20,12 +20,12 @@ import jakarta.annotation.Nonnull;
  */
 public interface MagicService {
 
-    default <T,R> MagicResponse<R> execute(@Nonnull MagicRequest<T> request){
+    default <T,R> MagicResponse<R> execute(@NonNull MagicRequest<T> request){
         return execute(request,null);
     }
 
-    <T,R> MagicResponse<R> execute(@Nonnull MagicRequest<T> request, MagicCallback<MagicResponse<R>> callback);
+    <T,R> MagicResponse<R> execute(@NonNull MagicRequest<T> request, MagicCallback<MagicResponse<R>> callback);
 
-    <T,R> void executeAsync(@Nonnull MagicRequest<T> request, MagicCallback<MagicResponse<R>> callback);
+    <T,R> void executeAsync(@NonNull MagicRequest<T> request, MagicCallback<MagicResponse<R>> callback);
 
 }

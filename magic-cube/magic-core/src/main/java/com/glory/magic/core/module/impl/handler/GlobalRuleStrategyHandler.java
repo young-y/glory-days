@@ -12,7 +12,7 @@ import com.glory.magic.core.domain.context.MagicContext;
 import com.glory.magic.core.module.component.handler.MagicHandler;
 import com.glory.magic.core.module.delegate.processor.MagicProcessorDelegate;
 import com.glory.magic.domain.type.RuleType;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -35,7 +35,7 @@ public class GlobalRuleStrategyHandler implements MagicHandler {
         processGlobalRules(context,c->magicProcessorDelegate.process(c));
     }
 
-    private void processGlobalRules(@Nonnull MagicContext context, @Nonnull Consumer<MagicContext> consumer) {
+    private void processGlobalRules(@NonNull MagicContext context, @NonNull Consumer<MagicContext> consumer) {
         context.getPlan().findRulesByType(RuleType.GLOBAL).forEach(rule->{
             MagicContext ruleContext = context.copyRule(rule);
             consumer.accept(ruleContext);

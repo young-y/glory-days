@@ -10,7 +10,7 @@ package com.glory.magic.domain.node;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.foundation.basic.domain.PropertyDescImpl;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.Assert;
 import org.springframework.util.StringUtils;
 
@@ -43,7 +43,7 @@ public class MagicNode extends PropertyDescImpl {
         return key;
     }
 
-    public void setKey(@Nonnull PathKey key) {
+    public void setKey(@NonNull PathKey key) {
         this.key = key;
     }
 
@@ -102,7 +102,7 @@ public class MagicNode extends PropertyDescImpl {
      * @return child node
      */
     @JsonIgnore
-    public MagicNode addChild(@Nonnull String name){
+    public MagicNode addChild(@NonNull String name){
         return create(this,PathKey.create(name));
     }
     /**
@@ -112,7 +112,7 @@ public class MagicNode extends PropertyDescImpl {
      * @return child node
      */
     @JsonIgnore
-    public MagicNode addChild(@Nonnull String name,Integer index){
+    public MagicNode addChild(@NonNull String name,Integer index){
         return create(this.parent,PathKey.create(name, index));
     }
 
@@ -121,7 +121,7 @@ public class MagicNode extends PropertyDescImpl {
      * @param child child node
      */
     @JsonIgnore
-    public void addChild(@Nonnull MagicNode child){
+    public void addChild(@NonNull MagicNode child){
 //        Assert.isNull(value,"value not null.");
         Assert.isTrue(!isExistNode(child),String.format("node[%s] already exists.",child.getName()));
         children.add(child);
@@ -140,7 +140,7 @@ public class MagicNode extends PropertyDescImpl {
      * @return true if matches
      */
     @JsonIgnore
-    public boolean match(@Nonnull String pattern){
+    public boolean match(@NonNull String pattern){
         String path = getPath();
         return StringUtils.hasLength(path) && Pattern.matches(pattern, path);
     }
@@ -169,7 +169,7 @@ public class MagicNode extends PropertyDescImpl {
      * @return true if exists
      */
     @JsonIgnore
-    public boolean isExistNode(@Nonnull MagicNode node){
+    public boolean isExistNode(@NonNull MagicNode node){
         return children.stream().anyMatch(child -> child.key.equalsKey(node.key));
     }
 
@@ -179,7 +179,7 @@ public class MagicNode extends PropertyDescImpl {
      * @return first node
      */
     @JsonIgnore
-    public MagicNode findNode(@Nonnull String patten){
+    public MagicNode findNode(@NonNull String patten){
         if (match(patten)){
             return this;
         }
@@ -208,7 +208,7 @@ public class MagicNode extends PropertyDescImpl {
      * @param leafNodes all leaf nodes
      */
     @JsonIgnore
-    public void findLeafNodes(@Nonnull List<MagicNode> leafNodes){
+    public void findLeafNodes(@NonNull List<MagicNode> leafNodes){
         if (isLeaf()){
             leafNodes.add(this);
         }else if (!this.children.isEmpty()){
@@ -219,7 +219,7 @@ public class MagicNode extends PropertyDescImpl {
     }
 
     @JsonIgnore
-    public List<MagicNode> findNodes(@Nonnull String pattern){
+    public List<MagicNode> findNodes(@NonNull String pattern){
         List<MagicNode> nodes = new ArrayList<>();
         findNodes(pattern,nodes);
         return nodes;
@@ -230,7 +230,7 @@ public class MagicNode extends PropertyDescImpl {
      * @param nodes all match pattern nodes
      */
     @JsonIgnore
-    public void findNodes(@Nonnull String pattern,@Nonnull List<MagicNode> nodes){
+    public void findNodes(@NonNull String pattern,@NonNull List<MagicNode> nodes){
         if (isLeaf() &&match(pattern)){
             nodes.add(this);
         }
@@ -250,7 +250,7 @@ public class MagicNode extends PropertyDescImpl {
         return root;
     }
 
-    public static MagicNode create(MagicNode parent,@Nonnull PathKey key){
+    public static MagicNode create(MagicNode parent,@NonNull PathKey key){
         MagicNode node = new MagicNode();
         node.setKey(key);
         node.setName(key.getName());

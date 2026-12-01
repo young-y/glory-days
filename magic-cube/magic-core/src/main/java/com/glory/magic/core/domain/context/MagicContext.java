@@ -19,7 +19,7 @@ import com.glory.magic.domain.node.MagicNode;
 import com.glory.magic.domain.plan.MagicPlanBo;
 import com.glory.magic.domain.plan.MagicPlanRuleBo;
 import com.glory.magic.domain.type.RuleType;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.CollectionUtils;
 
 import java.util.List;
@@ -146,7 +146,7 @@ public class MagicContext extends DelegateContext  {
     }
 
     @JsonIgnore
-    public List<MagicPlanRuleBo> findTypeRules(@Nonnull RuleType type){
+    public List<MagicPlanRuleBo> findTypeRules(@NonNull RuleType type){
         List<MagicPlanRuleBo> typeRules = plan.findTypeRules(node, type);
         if (CollectionUtils.isEmpty(typeRules) && null != defaultRule){
             return List.of(defaultRule);
@@ -169,11 +169,11 @@ public class MagicContext extends DelegateContext  {
         storage.consumeCacheEvent(node);
     }
 
-    public MagicContext getPublishCacheEventContext(@Nonnull String cacheEvent,String input){
+    public MagicContext getPublishCacheEventContext(@NonNull String cacheEvent,String input){
         return storage.getPublishCacheEventContext(cacheEvent,input);
     }
 
-    public List<MagicContext> getPublishCacheEventContexts(@Nonnull String cacheEventKey){
+    public List<MagicContext> getPublishCacheEventContexts(@NonNull String cacheEventKey){
         return storage.getPublishCacheEventContexts(cacheEventKey);
     }
     @Deprecated

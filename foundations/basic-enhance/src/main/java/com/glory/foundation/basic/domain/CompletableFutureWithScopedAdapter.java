@@ -32,7 +32,6 @@ public interface CompletableFutureWithScopedAdapter {
         }, executor);
     }
 
-    @SuppressWarnings("preview")
     default <R> void supplyAsyncWithRun(ScopedValue<R> scopedKey, R scopedValue, Runnable runnable, Executor executor){
          CompletableFuture.runAsync(()-> ScopedValue.where(scopedKey,scopedValue).run(runnable), executor);
     }

@@ -10,7 +10,6 @@ package com.glory.spark.resource.repository;
 
 
 import com.glory.spark.resource.domain.entity.TaskCodeEntity;
-import jakarta.annotation.Nonnull;
 import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -32,7 +31,7 @@ public interface TaskCodeRepository extends JpaRepository<TaskCodeEntity, Long>,
     @Query("select  t from TaskCodeEntity t where t.codeId  in (select c.listId from SparkCodeEntity c where c.typeId =:typeId )")
     List<TaskCodeEntity> findByTypeId(@Param("typeId") Long typeId);
 
-    List<TaskCodeEntity> findByCodeAndTenant(@Nonnull String code, String tenant);
+    List<TaskCodeEntity> findByCodeAndTenant(@NonNull String code, String tenant);
     void deleteByCodeId(Long codeId);
 //    void deleteByTypeId(Long typeId);
 

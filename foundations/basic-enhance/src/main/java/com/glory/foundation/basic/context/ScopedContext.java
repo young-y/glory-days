@@ -17,7 +17,6 @@ import java.lang.ScopedValue;
  * @date 2026/11/19
  * @description: TODO
  */
-@SuppressWarnings("preview")
 public final class ScopedContext {
 
     public static final ScopedValue<BaseContext> APP_BASE = ScopedValue.newInstance();

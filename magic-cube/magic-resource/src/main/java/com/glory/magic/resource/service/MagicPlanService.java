@@ -13,7 +13,7 @@ import com.glory.magic.domain.plan.MagicPlanFilterBo;
 import com.glory.magic.domain.plan.MagicPlanRuleBo;
 import com.glory.magic.resource.domain.bo.MagicQueryRequest;
 import com.glory.magic.resource.domain.bo.MagicQueryResponse;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
@@ -23,33 +23,33 @@ import java.util.List;
  * @description: TODO
  */
 public interface MagicPlanService {
-    MagicPlanBo saveAndUpdate(@Nonnull MagicPlanBo plan);
+    MagicPlanBo saveAndUpdate(@NonNull MagicPlanBo plan);
 
-    MagicPlanBo findByPlanCode(@Nonnull String planCode);
+    MagicPlanBo findByPlanCode(@NonNull String planCode);
 
-    MagicPlanBo findPlan(@Nonnull Long planId);
+    MagicPlanBo findPlan(@NonNull Long planId);
 
-    void deletePlan(@Nonnull Long planId);
+    void deletePlan(@NonNull Long planId);
 
-    MagicQueryResponse<MagicPlanBo> searchPlans(@Nonnull MagicQueryRequest request);
+    MagicQueryResponse<MagicPlanBo> searchPlans(@NonNull MagicQueryRequest request);
 
-    MagicPlanRuleBo saveAndUpdate(@Nonnull MagicPlanRuleBo rule);
+    MagicPlanRuleBo saveAndUpdate(@NonNull MagicPlanRuleBo rule);
 
-    MagicPlanRuleBo findRule(@Nonnull Long ruleId);
+    MagicPlanRuleBo findRule(@NonNull Long ruleId);
 
-    List<MagicPlanRuleBo> findRules(@Nonnull Long planId);
+    List<MagicPlanRuleBo> findRules(@NonNull Long planId);
 
-    void deleteRule(@Nonnull Long ruleId);
+    void deleteRule(@NonNull Long ruleId);
 
-    MagicQueryResponse<MagicPlanRuleBo> searchRules(@Nonnull MagicQueryRequest request);
+    MagicQueryResponse<MagicPlanRuleBo> searchRules(@NonNull MagicQueryRequest request);
 
-    MagicPlanFilterBo saveAndUpdate(@Nonnull MagicPlanFilterBo filter);
+    MagicPlanFilterBo saveAndUpdate(@NonNull MagicPlanFilterBo filter);
 
-    MagicPlanFilterBo findFilter(@Nonnull Long filterId);
+    MagicPlanFilterBo findFilter(@NonNull Long filterId);
 
-    List<MagicPlanFilterBo> findFilters(@Nonnull Long planId);
+    List<MagicPlanFilterBo> findFilters(@NonNull Long planId);
 
-    void deleteFilter(@Nonnull Long filterId);
+    void deleteFilter(@NonNull Long filterId);
 
-    MagicQueryResponse<MagicPlanFilterBo> searchFilters(@Nonnull MagicQueryRequest  request);
+    MagicQueryResponse<MagicPlanFilterBo> searchFilters(@NonNull MagicQueryRequest  request);
 }

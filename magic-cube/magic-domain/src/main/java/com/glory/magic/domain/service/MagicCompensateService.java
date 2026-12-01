@@ -9,7 +9,7 @@
 package com.glory.magic.domain.service;
 
 import com.glory.magic.domain.snapshot.MagicSnapshotBo;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author YY
@@ -18,5 +18,5 @@ import jakarta.annotation.Nonnull;
  */
 public interface MagicCompensateService {
 
-    void process(@Nonnull MagicSnapshotBo snapshot);
+    void process(@NonNull MagicSnapshotBo snapshot);
 }

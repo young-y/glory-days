@@ -12,7 +12,7 @@ package com.glory.foundation.basic.desensitize.rule;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.foundation.basic.crypto.CryptoType;
 import com.glory.foundation.basic.crypto.domain.CryptoWrapper;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.CollectionUtils;
 
 import java.util.List;
@@ -142,7 +142,7 @@ public class DesensitizeRule {
 		return enabled && (!CollectionUtils.isEmpty(excludes) || !CollectionUtils.isEmpty(names));
 	}
 	@JsonIgnore
-	public boolean include(@Nonnull String name){
+	public boolean include(@NonNull String name){
 		return null == excludes || !excludes.contains(name);
 	}
 
@@ -152,7 +152,7 @@ public class DesensitizeRule {
 	 * @return
 	 */
 	@JsonIgnore
-	public boolean match(@Nonnull String name){
+	public boolean match(@NonNull String name){
 		return null != names && names.stream().anyMatch(name::matches);
 	}
 

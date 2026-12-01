@@ -23,70 +23,52 @@ import java.util.UUID;
 
 public final class AppContext {
 
-    private final static Logger logger = LoggerFactory.getLogger(AppContext.class);
-    public static final String GLORY_TENANT_CODE = "GLORY_TENANT_CODE";
-    public static final String GLORY_TENANT = "GLORY_TENANT";
-    public static final String GLORY_USER = "GLORY_USER";
-    public static final String GLORY_USER_ID = "GLORY_USER_ID";
-	public static final String GLORY_TRACE_ID = "GLORY_TRACE_ID";
-	public static final String GLORY_TOKEN = "X-AUTHORIZATION-TOKEN";
+    public static final String GLORY_CONTEXT = "GLORY_CONTEXT";
+    public static void setContext(BaseContext baseContext){
+        GloryThreadContextHolder.set(GLORY_CONTEXT,baseContext);
+    }
 
-    public static void setTenantCode(String tenantCode){
-        GloryThreadContextHolder.set(GLORY_TENANT_CODE,tenantCode);
+    public static BaseContext getContext(){
+        return GloryThreadContextHolder.get(GLORY_CONTEXT,null);
     }
 
     public static String getTenantCode(){
-        BaseTenant baseTenant = getTenant();
-        if (null != baseTenant){
-            return baseTenant.getCode();
+        BaseContext context = getContext();
+        if (null != context){
+            BaseTenant baseTenant = context.tenant();
+            if (null != baseTenant){
+                return baseTenant.getCode();
+            }
         }
-        return GloryThreadContextHolder.get(GLORY_TENANT_CODE,null);
+        return null;
     }
 
-    public static void setTenant(BaseTenant baseTenant){
-        GloryThreadContextHolder.set(GLORY_TENANT, baseTenant);
-    }
-
-    public static BaseTenant getTenant(){
-        return GloryThreadContextHolder.get(GLORY_TENANT,null);
-    }
-
-    public static void setUser(BaseUser user){
-        GloryThreadContextHolder.set(GLORY_USER,user);
-    }
-
-    public static BaseUser getUser(){
-        return GloryThreadContextHolder.get(GLORY_USER,null);
-    }
-
-    public static void setUserId(Long userId){
-        GloryThreadContextHolder.set(GLORY_USER_ID,userId);
-    }
 
     public static Long getUserId(){
-        BaseUser user = getUser();
-        if (null != user){
-            return user.getUserId();
+        BaseContext context = getContext();
+        if (null != context){
+            BaseUser user = context.user();
+            if (null != user){
+                return user.getUserId();
+            }
         }
-        return GloryThreadContextHolder.get(GLORY_USER_ID,null);
+        return null;
     }
-
-	public static void setTraceId(String traceId){
-		GloryThreadContextHolder.set(GLORY_TRACE_ID,traceId);
-	}
 
 	public static String getTraceId(){
-		if (!GloryThreadContextHolder.isExist(GLORY_TRACE_ID)){
-			setTraceId(UUID.randomUUID().toString());
-		}
-		return GloryThreadContextHolder.get(GLORY_TRACE_ID,null);
+        BaseContext context = getContext();
+        if (null != context){
+            return context.traceId();
+        }
+		return null;
 	}
 
-    public static void setAuthorization(String authorization){
-        GloryThreadContextHolder.set(GLORY_TOKEN,authorization);
-    }
     public static String getAuthorization(){
-        return GloryThreadContextHolder.get(GLORY_TOKEN,null);
+        BaseContext context = getContext();
+        if (null != context){
+            return context.authorization();
+        }
+        return null;
     }
 
 	public static  void set(String key,Object value){

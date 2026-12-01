@@ -3,7 +3,7 @@ package com.glory.foundation.basic.type;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import tools.jackson.databind.BeanProperty;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.type.TypeFactory;
@@ -27,13 +27,13 @@ public class WithTypeReference {
 	private Class<?> keyClass = String.class;
 	private BeanProperty property;
 
-	public WithTypeReference(@Nonnull BeanProperty property, Function<Object, Object> transmit) {
+	public WithTypeReference(@NonNull BeanProperty property, Function<Object, Object> transmit) {
 		this.property = property;
 		this.transmit = transmit;
 		this.rawClass = property.getType().getRawClass();
 	}
 
-	public WithTypeReference(@Nonnull BeanProperty property) {
+	public WithTypeReference(@NonNull BeanProperty property) {
 		this.property = property;
 		this.rawClass = property.getType().getRawClass();
 	}

@@ -8,7 +8,7 @@
 
 package com.glory.foundation.data.model.resource;
 
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -27,7 +27,7 @@ public class ResourceLoaderRunner implements ApplicationRunner {
 
     private List<ResourceLoader> resourceLoaders;
     @Override
-    public void run(@Nonnull ApplicationArguments args) throws Exception {
+    public void run(@NonNull ApplicationArguments args) throws Exception {
         Optional.ofNullable(resourceLoaders)
                 .ifPresent(loaders->loaders.forEach(ResourceLoader::load));
     }

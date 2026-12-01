@@ -9,12 +9,12 @@
 package com.glory.magic.core.module.impl;
 
 import com.glory.magic.core.domain.context.MagicContext;
-import com.glory.magic.domain.type.RuleType;
 import com.glory.magic.core.module.component.processor.MagicProcessor;
 import com.glory.magic.core.module.delegate.filter.MagicFilterDelegate;
 import com.glory.magic.core.module.delegate.strategy.MagicStrategyDelegate;
-import jakarta.annotation.Nonnull;
+import com.glory.magic.domain.type.RuleType;
 import jakarta.annotation.Resource;
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -28,7 +28,7 @@ public class DefaultMagicProcessor implements MagicProcessor {
     private MagicStrategyDelegate magicStrategyDelegate;
     private MagicFilterDelegate magicFilterDelegate;
     @Override
-    public void process(@Nonnull MagicContext context) {
+    public void process(@NonNull MagicContext context) {
         if (magicFilterDelegate.doFilter(context)){
             if (context.getRule() == null){//find rule by node,normal rule
                 context.findTypeRules(RuleType.NORMAL).forEach(rule -> {

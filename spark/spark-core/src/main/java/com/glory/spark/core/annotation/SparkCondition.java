@@ -9,7 +9,8 @@
 package com.glory.spark.core.annotation;
 
 
-import jakarta.annotation.Nonnull;
+
+import org.jspecify.annotations.NonNull;
 
 import java.lang.reflect.Method;
 
@@ -22,7 +23,7 @@ import java.lang.reflect.Method;
 
 @FunctionalInterface
 public interface SparkCondition {
-	boolean match(@Nonnull Method method, Object[] argus);
+	boolean match(@NonNull Method method, Object[] argus);
 
 	class Impl implements SparkCondition{
 
@@ -31,7 +32,7 @@ public interface SparkCondition {
 		 * @return
 		 */
 		@Override
-		public boolean match(@Nonnull Method method, Object[] argus) {
+		public boolean match(@NonNull Method method, Object[] argus) {
 			return true;
 		}
 	}

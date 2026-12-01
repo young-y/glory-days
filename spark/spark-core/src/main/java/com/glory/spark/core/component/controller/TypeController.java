@@ -31,7 +31,6 @@ public interface TypeController extends SparkTypeSupport , CompletableFutureWith
 
     <T,E>SparkResult<E> process(SparkContext<T> context);
 
-    @SuppressWarnings("preview")
     default <T>void asyncProcess(SparkContext<T> context){
         BaseContext baseContext = ScopedContext.APP_BASE.get();
         supplyAsyncWithRun(ScopedContext.APP_BASE,baseContext,()->process(context),getExecutor());

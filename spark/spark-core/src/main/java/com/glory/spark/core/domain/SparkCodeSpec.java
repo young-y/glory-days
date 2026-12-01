@@ -16,7 +16,7 @@ import com.glory.spark.core.domain.type.SourceFrom;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotBo;
 import com.glory.spark.domain.core.bo.SparkCodeBo;
 import com.glory.spark.core.utils.DateUtils;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.util.Assert;
 
 import java.time.LocalDateTime;
@@ -118,12 +118,12 @@ public class SparkCodeSpec implements PropertyDesc {
         return properties;
     }
 
-    public void setProperties(@Nonnull Map<String, Object> properties) {
+    public void setProperties(@NonNull Map<String, Object> properties) {
         this.properties.putAll(properties);
     }
 
     @JsonIgnore
-    public SparkCodeSpec addProperty(@Nonnull String key, @Nonnull Object value) {
+    public SparkCodeSpec addProperty(@NonNull String key, @NonNull Object value) {
         this.properties.put(key, value);
         return this;
     }
@@ -196,7 +196,7 @@ public class SparkCodeSpec implements PropertyDesc {
         return list;
     }
 
-    public static SparkCodeSpec create(@Nonnull SparkCodeBo sparkCode){
+    public static SparkCodeSpec create(@NonNull SparkCodeBo sparkCode){
         SparkCodeSpec codeSpec = new SparkCodeSpec();
         codeSpec.setSparkCodeBo(sparkCode);
         codeSpec.setSparkCode(sparkCode.getCode());

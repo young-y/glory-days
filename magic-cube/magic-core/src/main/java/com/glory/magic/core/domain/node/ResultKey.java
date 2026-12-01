@@ -10,7 +10,7 @@ package com.glory.magic.core.domain.node;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.magic.domain.node.PathKey;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author YY
@@ -21,7 +21,7 @@ public class ResultKey {
     private PathKey key;
     private ResultKey next;
 
-    public ResultKey(@Nonnull String path){
+    public ResultKey(@NonNull String path){
         if (path.contains(PathKey.GAP_SEPARATOR)){
             String name = path.substring(0, path.indexOf(PathKey.GAP_SEPARATOR));
             key = PathKey.create(name);

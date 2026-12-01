@@ -8,7 +8,7 @@
 
 package com.glory.foundation.basic.context;
 
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.config.YamlPropertiesFactoryBean;
 import org.springframework.core.env.PropertiesPropertySource;
@@ -27,7 +27,7 @@ import java.util.Properties;
  */
 public class SpringYamlPropertySourceFactory implements PropertySourceFactory {
     @Override
-    public PropertySource< ? > createPropertySource(@Nullable String name,@Nonnull EncodedResource resource) throws IOException {
+    public PropertySource<?> createPropertySource(@Nullable String name,@NonNull EncodedResource resource) throws IOException {
         Properties propertiesFromYaml = loadYamlIntoProperties(resource);
         String sourceName = name != null ? name : resource.getResource().getFilename();
         Assert.hasLength(sourceName, "Property source name must not be null");

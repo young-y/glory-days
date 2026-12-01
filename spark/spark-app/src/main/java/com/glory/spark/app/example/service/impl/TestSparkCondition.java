@@ -10,7 +10,7 @@ package com.glory.spark.app.example.service.impl;
 
 
 import com.glory.spark.core.annotation.SparkCondition;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -30,7 +30,7 @@ public class TestSparkCondition implements SparkCondition {
 	 * @return
 	 */
 	@Override
-	public boolean match(@Nonnull Method method, Object[] argus) {
+	public boolean match(@NonNull Method method, Object[] argus) {
 		logger.info(">> spark method {}",method.getName());
 		return method.getName().equals("savePerson");
 	}

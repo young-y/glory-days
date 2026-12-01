@@ -13,8 +13,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.glory.foundation.basic.type.converter.WithTypeMapConverter;
 import com.glory.foundation.data.model.converter.TypedListStringConverter;
 import com.glory.foundation.data.model.domain.entity.DomainEntityWithDynamicFields;
-import jakarta.annotation.Nonnull;
 import jakarta.persistence.*;
+import org.jspecify.annotations.NonNull;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -57,8 +57,7 @@ public class SparkContentEntity extends DomainEntityWithDynamicFields {
 	@Column(name = "STATUS")
 	private int status;//default 0:init,other specific re-planning
 	@Column(name = "EXPIRE_DATE")
-	@Temporal(TemporalType.TIMESTAMP)
-	private LocalDateTime expireDate;//if has effective date
+	private LocalDateTime expireDate;//if it has effective date
 	@Column(name = "RECEIVERS")
 	@Convert(converter = TypedListStringConverter.class)
 	private List<String> receivers;
@@ -213,7 +212,7 @@ public class SparkContentEntity extends DomainEntityWithDynamicFields {
 		return tracks;
 	}
 
-	public void setTracks(@Nonnull List<SparkContentTrackEntity> tracks) {
+	public void setTracks(@NonNull List<SparkContentTrackEntity> tracks) {
 		if (null == this.tracks){
 			this.tracks = new ArrayList<>();
 		}
@@ -221,7 +220,7 @@ public class SparkContentEntity extends DomainEntityWithDynamicFields {
 	}
 
 	@JsonIgnore
-	public SparkContentEntity addTrack(@Nonnull SparkContentTrackEntity track){
+	public SparkContentEntity addTrack(@NonNull SparkContentTrackEntity track){
 		if (null == this.tracks){
 			this.tracks = new ArrayList<>();
 		}

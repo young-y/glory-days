@@ -8,7 +8,8 @@
 
 package com.glory.foundation.basic.context;
 
-import jakarta.annotation.Nonnull;
+
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
@@ -19,7 +20,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class SpringContextListener implements ApplicationContextAware, EnvironmentAware {
     @Override
-    public void setApplicationContext(@Nonnull ApplicationContext applicationContext) throws BeansException {
+    public void setApplicationContext(@NonNull ApplicationContext applicationContext) throws BeansException {
         SpringContext.setContext(applicationContext);
     }
 
@@ -27,7 +28,7 @@ public class SpringContextListener implements ApplicationContextAware, Environme
 	 * @param environment
 	 */
 	@Override
-	public void setEnvironment(@Nonnull Environment environment) {
+	public void setEnvironment(@NonNull Environment environment) {
 		SpringContext.setEnvironment(environment);
 	}
 }

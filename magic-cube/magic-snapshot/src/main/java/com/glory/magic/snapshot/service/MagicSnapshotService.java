@@ -11,7 +11,7 @@ package com.glory.magic.snapshot.service;
 import com.glory.magic.domain.snapshot.MagicSnapshotBo;
 import com.glory.magic.snapshot.domain.bo.MagicSnapshotRequest;
 import com.glory.magic.snapshot.domain.bo.MagicSnapshotResponse;
-import jakarta.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
@@ -22,14 +22,14 @@ import java.util.List;
  */
 public interface MagicSnapshotService {
 
-    MagicSnapshotBo find(@Nonnull Long listId);
+    MagicSnapshotBo find(@NonNull Long listId);
 
-    List<MagicSnapshotBo> findByPlanCode(@Nonnull String planCode);
+    List<MagicSnapshotBo> findByPlanCode(@NonNull String planCode);
 
-    List<MagicSnapshotBo> findByPlanId(@Nonnull Long planId);
+    List<MagicSnapshotBo> findByPlanId(@NonNull Long planId);
 
-    MagicSnapshotBo save(@Nonnull MagicSnapshotBo magicSnapshotBo);
+    MagicSnapshotBo save(@NonNull MagicSnapshotBo magicSnapshotBo);
 
-    MagicSnapshotResponse<MagicSnapshotBo> query(@Nonnull MagicSnapshotRequest request);
+    MagicSnapshotResponse<MagicSnapshotBo> query(@NonNull MagicSnapshotRequest request);
 
 }
