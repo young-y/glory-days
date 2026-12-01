@@ -3,11 +3,10 @@ package com.glory.foundation.basic.type;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.BeanProperty;
+import com.fasterxml.jackson.databind.JavaType;
+import com.fasterxml.jackson.databind.type.TypeFactory;
 import jakarta.annotation.Nonnull;
-import tools.jackson.databind.BeanProperty;
-import tools.jackson.databind.JavaType;
-import tools.jackson.databind.type.TypeFactory;
-
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;

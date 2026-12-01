@@ -92,7 +92,7 @@ public class HttpRequestSpec<T> {
                 .headers(httpHeaders -> headers.forEach(httpHeaders::add))
                 .httpRequest(httpRequestConsumer);
         Optional.ofNullable(request).ifPresent(httpRequest::body);
-        Optional.ofNullable(apiVersion).ifPresent(httpRequest::apiVersion);
+//        Optional.ofNullable(apiVersion).ifPresent(httpRequest::apiVersion);
         return httpRequest;
     }
 

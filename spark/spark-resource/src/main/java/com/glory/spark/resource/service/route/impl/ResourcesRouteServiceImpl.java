@@ -20,7 +20,6 @@ import com.glory.spark.resource.service.ResourcesService;
 import com.glory.spark.resource.service.route.ResourcesRouteService;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Resource;
-import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -39,98 +38,98 @@ public class ResourcesRouteServiceImpl extends AbstractRouteService<ResourcesSer
 	 * @return
 	 */
 	@Override
-	public SparkCodeBo saveSparkCode(@NonNull SparkCodeBo sparkCodeBo) {
+	public SparkCodeBo saveSparkCode(@Nonnull SparkCodeBo sparkCodeBo) {
 		return select().saveSparkCode(sparkCodeBo);
 	}
 
 	@Override
-	public SparkCodeBo findSparkCode(@NonNull Long listId) {
+	public SparkCodeBo findSparkCode(@Nonnull Long listId) {
 		return select().findSparkCode(listId);
 	}
 
 	@Override
-	public SparkCodeBo findSparkCode(@NonNull String code, @Nonnull String type) {
+	public SparkCodeBo findSparkCode(@Nonnull String code, @Nonnull String type) {
 		return select().findSparkCode(code,type );
 	}
 
 	@Override
-	public List<SparkCodeBo> findSparkCodesByCode(@NonNull String code) {
+	public List<SparkCodeBo> findSparkCodesByCode(@Nonnull String code) {
 		return select().findSparkCodesByCode(code);
 	}
 
 	@Override
-	public List<SparkCodeBo> findSparkCodesByType(@NonNull Long typeId) {
+	public List<SparkCodeBo> findSparkCodesByType(@Nonnull Long typeId) {
 		return select().findSparkCodesByType(typeId);
 	}
 
 	@Override
-	public ResourceResponse<SparkCodeBo> querySparkCodes(@NonNull ResourceRequest request) {
+	public ResourceResponse<SparkCodeBo> querySparkCodes(@Nonnull ResourceRequest request) {
 		return select().querySparkCodes(request);
 	}
 
 	@Override
-	public ResourceResponse<SparkCodeBo> deleteSparkCode(@NonNull Long listId, boolean physics) {
+	public ResourceResponse<SparkCodeBo> deleteSparkCode(@Nonnull Long listId, boolean physics) {
 		return select().deleteSparkCode(listId,physics);
 	}
 
 	@Override
-	public SparkTypeBo saveSparkType(@NonNull SparkTypeBo sparkTypeBo) {
+	public SparkTypeBo saveSparkType(@Nonnull SparkTypeBo sparkTypeBo) {
 		return select().saveSparkType(sparkTypeBo);
 	}
 
 	@Override
-	public SparkTypeBo findSparkType(@NonNull Long listId) {
+	public SparkTypeBo findSparkType(@Nonnull Long listId) {
 		return select().findSparkType(listId);
 	}
 
 	@Override
-	public SparkTypeBo findSparkType(@NonNull String type) {
+	public SparkTypeBo findSparkType(@Nonnull String type) {
 		return select().findSparkType(type);
 	}
 
 	@Override
-	public ResourceResponse<SparkTypeBo> querySparkTypes(@NonNull ResourceRequest request) {
+	public ResourceResponse<SparkTypeBo> querySparkTypes(@Nonnull ResourceRequest request) {
 		return select().querySparkTypes(request);
 	}
 
 	@Override
-	public ResourceResponse<SparkTypeBo> deleteSparkType(@NonNull Long listId, boolean physics) {
+	public ResourceResponse<SparkTypeBo> deleteSparkType(@Nonnull Long listId, boolean physics) {
 		return select().deleteSparkType(listId,physics);
 	}
 
 	@Override
-	public TaskCodeBo saveTaskCode(@NonNull TaskCodeBo taskCodeBo) {
+	public TaskCodeBo saveTaskCode(@Nonnull TaskCodeBo taskCodeBo) {
 		return select().saveTaskCode(taskCodeBo);
 	}
 
 	@Override
-	public TaskCodeBo findTaskCode(@NonNull Long listId) {
+	public TaskCodeBo findTaskCode(@Nonnull Long listId) {
 		return select().findTaskCode(listId);
 	}
 
 	@Override
-	public List<TaskCodeBo> findTaskCodeByCode(@NonNull Long codeId) {
+	public List<TaskCodeBo> findTaskCodeByCode(@Nonnull Long codeId) {
 		return select().findTaskCodeByCode(codeId);
 	}
 
 	@Override
-	public List<TaskCodeBo> findTaskCodeByType(@NonNull Long typeId) {
+	public List<TaskCodeBo> findTaskCodeByType(@Nonnull Long typeId) {
 		return select().findTaskCodeByType(typeId);
 	}
 
 
 	@Override
-	public List<TaskCodeBo> findTaskCodeByCode(@NonNull String code) {
+	public List<TaskCodeBo> findTaskCodeByCode(@Nonnull String code) {
 		return select().findTaskCodeByCode(code);
 	}
 
 	@Override
-	public ResourceResponse<TaskCodeBo> queryTaskCodes(@NonNull ResourceRequest request) {
+	public ResourceResponse<TaskCodeBo> queryTaskCodes(@Nonnull ResourceRequest request) {
 		return select().queryTaskCodes(request);
 	}
 
 	@Override
-	public ResourceResponse<TaskCodeBo> deleteTaskCode(@NonNull Long listId, boolean physics) {
+	public ResourceResponse<TaskCodeBo> deleteTaskCode(@Nonnull Long listId, boolean physics) {
 		return select().deleteTaskCode(listId,physics);
 	}
 

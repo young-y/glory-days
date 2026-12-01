@@ -21,10 +21,6 @@
     <artifactId>data-model</artifactId>
 
     <dependencies>
-<!--        <dependency>-->
-<!--            <groupId>org.springframework.boot</groupId>-->
-<!--            <artifactId>spring-boot-starter-jdbc</artifactId>-->
-<!--        </dependency>-->
         <dependency>
             <groupId>com.glory.foundation</groupId>
             <artifactId>basic-enhance</artifactId>

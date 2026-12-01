@@ -13,7 +13,7 @@ import com.glory.spark.domain.core.bo.SparkTypeBo;
 import com.glory.spark.domain.core.bo.TaskCodeBo;
 import com.glory.spark.core.helper.SparkExplorer;
 import com.glory.spark.domain.core.service.SparkResourceService;
-import org.jspecify.annotations.NonNull;
+import jakarta.annotation.Nonnull;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
@@ -26,7 +26,7 @@ import java.util.List;
 public class LocalSparkResourceServiceImpl implements SparkResourceService {
     private SparkExplorer sparkExplorer;
     @Override
-    public SparkCodeBo findBySparkCode(@NonNull String sparkCode, @NonNull String type) {
+    public SparkCodeBo findBySparkCode(@Nonnull String sparkCode, @Nonnull String type) {
         return sparkExplorer.findSparkCodes(sparkCode)
                 .stream()
                 .filter(s->s.getSparkType().getType().equals(type))
@@ -34,17 +34,17 @@ public class LocalSparkResourceServiceImpl implements SparkResourceService {
     }
 
     @Override
-    public List<SparkCodeBo> findSparkCodes(@NonNull String sparkCode) {
+    public List<SparkCodeBo> findSparkCodes(@Nonnull String sparkCode) {
         return sparkExplorer.findSparkCodes(sparkCode);
     }
 
     @Override
-    public SparkTypeBo findBySparkType(@NonNull String sparkType) {
+    public SparkTypeBo findBySparkType(@Nonnull String sparkType) {
         return sparkExplorer.findSparkType(sparkType);
     }
 
     @Override
-    public List<TaskCodeBo> findTaskCodes(@NonNull String sparkCode) {
+    public List<TaskCodeBo> findTaskCodes(@Nonnull String sparkCode) {
         return sparkExplorer.findTaskCodes(sparkCode);
     }
 

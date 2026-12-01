@@ -9,8 +9,6 @@
 package com.glory.spark.core.launcher;
 
 
-import com.glory.foundation.basic.context.BaseContext;
-import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.basic.domain.CompletableFutureWithScopedAdapter;
 import com.glory.spark.core.context.SparkContext;
 import com.glory.spark.core.domain.SparkResult;
@@ -37,13 +35,11 @@ public interface SparkLauncher extends CompletableFutureWithScopedAdapter {
     }
 
     default <T>void asyncTransmit(SparkContext<T> context){
-        BaseContext baseContext = ScopedContext.APP_BASE.get();
-        supplyAsyncWithRun(ScopedContext.APP_BASE,baseContext,()->transmit(context),getExecutor());
+        supplyAsyncWithRun(()->transmit(context),getExecutor());
     }
 
     default <T>void asyncTransmit(String sparkCode,T context){
-        BaseContext baseContext = ScopedContext.APP_BASE.get();
-        supplyAsyncWithRun(ScopedContext.APP_BASE,baseContext,()->transmit(sparkCode,context),getExecutor());
+        supplyAsyncWithRun(()->transmit(sparkCode,context),getExecutor());
     }
 
     Executor getExecutor();

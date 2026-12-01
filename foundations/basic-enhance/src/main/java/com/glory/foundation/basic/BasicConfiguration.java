@@ -9,8 +9,16 @@
 package com.glory.foundation.basic;
 
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.module.SimpleModule;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer;
+import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
+import com.fasterxml.jackson.datatype.jsr310.deser.LocalTimeDeserializer;
+import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateSerializer;
+import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
+import com.fasterxml.jackson.datatype.jsr310.ser.LocalTimeSerializer;
 import com.glory.foundation.basic.context.*;
 import com.glory.foundation.basic.desensitize.condition.DesensitizePredicate;
 import com.glory.foundation.basic.formater.DateFormater;
@@ -21,20 +29,11 @@ import org.apache.catalina.connector.RequestFacade;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
+import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.ext.javatime.deser.LocalDateDeserializer;
-import tools.jackson.databind.ext.javatime.deser.LocalDateTimeDeserializer;
-import tools.jackson.databind.ext.javatime.deser.LocalTimeDeserializer;
-import tools.jackson.databind.ext.javatime.ser.LocalDateSerializer;
-import tools.jackson.databind.ext.javatime.ser.LocalDateTimeSerializer;
-import tools.jackson.databind.ext.javatime.ser.LocalTimeSerializer;
-import tools.jackson.databind.module.SimpleModule;
-import tools.jackson.databind.ser.std.ToStringSerializer;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -146,11 +145,12 @@ public class BasicConfiguration {
 	}
 	@Bean
 	@ConditionalOnMissingBean
-	public JsonMapperBuilderCustomizer jsonMapperBuilderCustomizer(){
-		return (builder)->builder.defaultFormat(JsonFormat.Value.forPattern(dateFormat))
-				.changeDefaultPropertyInclusion(inclusion
-						-> inclusion.withValueInclusion(JsonInclude.Include.NON_NULL))
-				.addModule(initDateFormat());
+	public Jackson2ObjectMapperBuilderCustomizer jsonMapperBuilderCustomizer(){
+		return (builder)-> {
+			builder.simpleDateFormat(dateFormat);
+			builder.serializationInclusion(JsonInclude.Include.NON_NULL);
+			builder.modules(initDateFormat());
+		};
 	}
 	private SimpleModule initDateFormat() {
 		SimpleModule simpleModule = new SimpleModule();

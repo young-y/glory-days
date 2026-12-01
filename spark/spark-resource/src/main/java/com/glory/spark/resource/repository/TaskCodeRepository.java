@@ -11,7 +11,6 @@ package com.glory.spark.resource.repository;
 
 import com.glory.spark.resource.domain.entity.TaskCodeEntity;
 import jakarta.annotation.Nonnull;
-import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;

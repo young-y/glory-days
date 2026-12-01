@@ -15,9 +15,9 @@ import com.glory.magic.snapshot.domain.bo.MagicSnapshotResponse;
 import com.glory.magic.snapshot.domain.entity.MagicSnapshotEntity;
 import com.glory.magic.snapshot.repository.MagicSnapshotRepository;
 import com.glory.magic.snapshot.service.MagicSnapshotService;
+import jakarta.annotation.Nonnull;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Predicate;
-import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
@@ -37,7 +37,7 @@ import java.util.Optional;
 public class MagicSnapshotServiceImpl implements MagicSnapshotService {
     private MagicSnapshotRepository snapshotRepository;
     @Override
-    public MagicSnapshotBo find(@NonNull Long listId) {
+    public MagicSnapshotBo find(@Nonnull Long listId) {
         MagicSnapshotEntity entity = snapshotRepository.findById(listId).orElse(null);
         if (entity != null){
             return DomainFactory.convert( entity, MagicSnapshotBo.class);
@@ -46,7 +46,7 @@ public class MagicSnapshotServiceImpl implements MagicSnapshotService {
     }
 
     @Override
-    public List<MagicSnapshotBo> findByPlanCode(@NonNull String planCode) {
+    public List<MagicSnapshotBo> findByPlanCode(@Nonnull String planCode) {
         List<MagicSnapshotEntity> entities = snapshotRepository.findByPlanCode(planCode);
         if (entities != null && !entities.isEmpty()){
             return entities.stream().map(entity -> DomainFactory.convert( entity, MagicSnapshotBo.class)).toList();
@@ -55,7 +55,7 @@ public class MagicSnapshotServiceImpl implements MagicSnapshotService {
     }
 
     @Override
-    public List<MagicSnapshotBo> findByPlanId(@NonNull Long planId) {
+    public List<MagicSnapshotBo> findByPlanId(@Nonnull Long planId) {
         List<MagicSnapshotEntity> entities = snapshotRepository.findByPlanId(planId);
         if (entities != null && !entities.isEmpty()){
             return entities.stream().map(entity -> DomainFactory.convert( entity, MagicSnapshotBo.class)).toList();
@@ -64,14 +64,14 @@ public class MagicSnapshotServiceImpl implements MagicSnapshotService {
     }
 
     @Override
-    public MagicSnapshotBo save(@NonNull MagicSnapshotBo magicSnapshotBo) {
+    public MagicSnapshotBo save(@Nonnull MagicSnapshotBo magicSnapshotBo) {
         MagicSnapshotEntity entity = DomainFactory.convert(magicSnapshotBo, MagicSnapshotEntity.class);
         entity = snapshotRepository.saveAndFlush(entity);
         return DomainFactory.convert(entity, MagicSnapshotBo.class);
     }
 
     @Override
-    public MagicSnapshotResponse<MagicSnapshotBo> query(@NonNull MagicSnapshotRequest request) {
+    public MagicSnapshotResponse<MagicSnapshotBo> query(@Nonnull MagicSnapshotRequest request) {
         MagicSnapshotResponse<MagicSnapshotBo> response = new MagicSnapshotResponse<>();
         Specification<MagicSnapshotEntity> specification = ((root, query, cb) ->{
             List<Predicate> predicates = new LinkedList<>();

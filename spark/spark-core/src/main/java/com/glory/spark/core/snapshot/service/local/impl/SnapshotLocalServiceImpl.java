@@ -9,7 +9,7 @@
 package com.glory.spark.core.snapshot.service.local.impl;
 
 
-import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.context.AppContext;
 import com.glory.foundation.data.model.domain.converter.DomainFactory;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotBo;
 import com.glory.spark.core.snapshot.domain.bo.SnapshotDetailBo;
@@ -27,7 +27,6 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;
-import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -173,7 +172,7 @@ public class SnapshotLocalServiceImpl implements SnapshotLocalService {
 	@Override
 	public SnapshotResponse<SnapshotDetailBo> findByTaskCode(@Nonnull String taskCode) {
 		SnapshotResponse<SnapshotDetailBo> response = new SnapshotResponse<>();
-		detailRepository.findByTaskCodeAndTenant(taskCode, ScopedContext.getTenantCode()).forEach(d -> {
+		detailRepository.findByTaskCodeAndTenant(taskCode, AppContext.getTenantCode()).forEach(d -> {
 			response.addElement(DomainFactory.convert(d,SnapshotDetailBo.class));
 		});
 		return response;
@@ -192,7 +191,7 @@ public class SnapshotLocalServiceImpl implements SnapshotLocalService {
 
 
 	@Override
-	public SnapshotResponse<SnapshotDetailBo> queryDetails(@NonNull SnapshotRequest request) {
+	public SnapshotResponse<SnapshotDetailBo> queryDetails(@Nonnull SnapshotRequest request) {
 		SnapshotResponse<SnapshotDetailBo> response = new SnapshotResponse<>();
 		Specification<SnapshotDetailEntity> spec = (root, query, cb) -> {
 			List<Predicate> predicates = new LinkedList<>();
@@ -204,7 +203,7 @@ public class SnapshotLocalServiceImpl implements SnapshotLocalService {
 				Optional.ofNullable(request.getSparkCode()).ifPresent(s -> snapshotConditions.add(cb.equal(snapshotRoot.get("sparkCode"), s)));
 				Optional.ofNullable(request.getStartTime()).ifPresent(s -> snapshotConditions.add(cb.lessThan(snapshotRoot.get("processDate"), s)));
 				Optional.ofNullable(request.getEndTime()).ifPresent(s -> snapshotConditions.add(cb.greaterThanOrEqualTo(snapshotRoot.get("processDate"), s)));
-				snapshotQuery.select(snapshotRoot.get("snapshotId")).where( snapshotConditions);
+				snapshotQuery.select(snapshotRoot.get("snapshotId")).where( snapshotConditions.toArray(Predicate[]::new));
 				predicates.add(cb.in(root.get("snapshotId")).value(snapshotQuery));
 			}
 			Optional.ofNullable(request.getTaskCode()).ifPresent(s -> predicates.add(cb.equal(root.get("taskCode"), s)));

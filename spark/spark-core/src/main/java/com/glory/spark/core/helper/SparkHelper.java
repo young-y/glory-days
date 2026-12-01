@@ -10,7 +10,7 @@ package com.glory.spark.core.helper;
 
 
 import com.glory.foundation.client.router.ServiceRouter;
-import org.jspecify.annotations.NonNull;
+import jakarta.annotation.Nonnull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
@@ -93,7 +93,7 @@ public class SparkHelper implements ServiceRouter {
     }
 
     @Override
-    public boolean isCurrentApp(@NonNull String routeAppName) {
+    public boolean isCurrentApp(@Nonnull String routeAppName) {
         return appName.equalsIgnoreCase(routeAppName);
     }
 

@@ -8,13 +8,17 @@
 
 package com.glory.foundation.basic.crypto.annotation;
 
+
+import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.databind.BeanProperty;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.JsonSerializer;
+import com.fasterxml.jackson.databind.SerializerProvider;
+import com.fasterxml.jackson.databind.ser.ContextualSerializer;
 import com.glory.foundation.basic.crypto.CryptoHelper;
 import com.glory.foundation.basic.crypto.domain.CryptoWrapper;
-import tools.jackson.core.JacksonException;
-import tools.jackson.core.JsonGenerator;
-import tools.jackson.databind.BeanProperty;
-import tools.jackson.databind.SerializationContext;
-import tools.jackson.databind.ValueSerializer;
+
+import java.io.IOException;
 import java.util.Objects;
 
 /**
@@ -24,10 +28,29 @@ import java.util.Objects;
  *
  */
 
-public class SecretSerializer extends ValueSerializer<String> {
-
+public class SecretSerializer extends JsonSerializer<String> implements ContextualSerializer {
+	/**
+	 * @param value
+	 * @param gen
+	 * @param serializers
+	 * @throws IOException
+	 */
 	@Override
-	public ValueSerializer<?> createContextual(SerializationContext prov, BeanProperty property) {
+	public void serialize(String value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+
+	}
+
+	/**
+	 * @param prov     Serializer provider to use for accessing config, other serializers
+	 * @param property Method or field that represents the property
+	 *                 (and is used to access value to serialize).
+	 *                 Should be available; but there may be cases where caller cannot provide it and
+	 *                 null is passed instead (in which case impls usually pass 'this' serializer as is)
+	 * @return
+	 * @throws JsonMappingException
+	 */
+	@Override
+	public JsonSerializer<?> createContextual(SerializerProvider prov, BeanProperty property) throws JsonMappingException {
 		if (Objects.isNull(property)){
 			return prov.findNullValueSerializer(null);
 		}
@@ -35,15 +58,10 @@ public class SecretSerializer extends ValueSerializer<String> {
 		if (null !=secret ){
 			return new SecretAnnotationSerializer(new SecretReference(secret,property.getType()));
 		}
-		return prov.findValueSerializer(property.getType());
+		return prov.findValueSerializer(property.getType(),property);
 	}
 
-	@Override
-	public void serialize(String value, JsonGenerator gen, SerializationContext ctxt) throws JacksonException {
-
-	}
-
-	public static class SecretAnnotationSerializer extends ValueSerializer<Object>{
+	public static class SecretAnnotationSerializer extends JsonSerializer<Object>{
 
 		private final SecretReference reference;
 
@@ -52,12 +70,12 @@ public class SecretSerializer extends ValueSerializer<String> {
 		}
 
 		@Override
-		public void serialize(Object value, JsonGenerator gen, SerializationContext ctxt) throws JacksonException {
+		public void serialize(Object value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
 			if (value instanceof String){
-				CryptoWrapper wrapper = CryptoWrapper.of(reference.getSecret(),value.toString());
-				value = CryptoHelper.encrypt(wrapper);
+				CryptoWrapper wrapper = CryptoWrapper.of(reference.getSecret(),value.toString()).setWithPrefix( true);
+				 value = CryptoHelper.encrypt(wrapper);
 			}
-			ctxt.findPrimaryPropertySerializer(reference.getJavaType(),null).serialize(value, gen, ctxt);
+			serializers.findPrimaryPropertySerializer(reference.getJavaType(),null).serialize(value, gen, serializers);
 		}
 	}
 }

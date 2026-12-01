@@ -7,7 +7,7 @@
  */
 package com.glory.foundation.delegate.core;
 
-import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.context.AppContext;
 import com.glory.foundation.delegate.domain.DelegateContext;
 import com.glory.foundation.delegate.domain.DelegateWrapper;
 import org.springframework.util.StringUtils;
@@ -29,7 +29,7 @@ public interface TenantDelegateAdapter<T extends DelegateContext> extends Delega
     default boolean accept(T context){
         String tenant = context.getTenant();
         if (!StringUtils.hasLength( tenant)){
-            tenant = ScopedContext.getTenantCode();
+            tenant = AppContext.getTenantCode();
         }
         return accept(new DelegateWrapper(supportTenants(), tenant));
     }

@@ -8,11 +8,15 @@
 
 package com.glory.foundation.basic.type;
 
-import tools.jackson.core.JacksonException;
-import tools.jackson.core.JsonGenerator;
-import tools.jackson.databind.BeanProperty;
-import tools.jackson.databind.SerializationContext;
-import tools.jackson.databind.ValueSerializer;
+
+import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.databind.BeanProperty;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.JsonSerializer;
+import com.fasterxml.jackson.databind.SerializerProvider;
+import com.fasterxml.jackson.databind.ser.ContextualSerializer;
+
+import java.io.IOException;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -26,10 +30,29 @@ import java.util.function.Function;
  *
  */
 
-public class WithTypeSerializer extends ValueSerializer<Object> {
-
+public class WithTypeSerializer extends JsonSerializer<Object> implements ContextualSerializer {
+	/**
+	 * @param value
+	 * @param gen
+	 * @param provider
+	 * @throws IOException
+	 */
 	@Override
-	public ValueSerializer<?> createContextual(SerializationContext prov, BeanProperty property)  {
+	public void serialize(Object value, JsonGenerator gen, SerializerProvider provider) throws IOException {
+
+	}
+
+	/**
+	 * @param prov     Serializer provider to use for accessing config, other serializers
+	 * @param property Method or field that represents the property
+	 *                 (and is used to access value to serialize).
+	 *                 Should be available; but there may be cases where caller cannot provide it and
+	 *                 null is passed instead (in which case impls usually pass 'this' serializer as is)
+	 * @return
+	 * @throws JsonMappingException
+	 */
+	@Override
+	public JsonSerializer<?> createContextual(SerializerProvider prov, BeanProperty property) throws JsonMappingException {
 		if (Objects.isNull(property)){
 			return prov.findNullValueSerializer(null);
 		}
@@ -56,15 +79,10 @@ public class WithTypeSerializer extends ValueSerializer<Object> {
 			reference.setTransmit(transmit);
 			return  new ObjectWithTypeSerializer(reference);
 		}
-		return prov.findValueSerializer(property.getType());
+		return prov.findValueSerializer(property.getType(),property);
 	}
 
-	@Override
-	public void serialize(Object value, tools.jackson.core.JsonGenerator gen, SerializationContext ctxt) throws JacksonException {
-
-	}
-
-	public static class ObjectWithTypeSerializer extends ValueSerializer<Object>{
+	public static class ObjectWithTypeSerializer extends JsonSerializer<Object>{
 		private final WithTypeReference reference;
 
 		public ObjectWithTypeSerializer(WithTypeReference reference) {
@@ -72,9 +90,9 @@ public class WithTypeSerializer extends ValueSerializer<Object> {
 		}
 
 		@Override
-		public void serialize(Object value, JsonGenerator gen, SerializationContext ctxt) throws JacksonException {
+		public void serialize(Object value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
 			value = reference.getTransmit().apply(value);
-			ctxt.findPrimaryPropertySerializer(reference.getJavaType(),null).serialize(value, gen, ctxt);
+			serializers.findPrimaryPropertySerializer(reference.getJavaType(),null).serialize(value, gen, serializers);
 		}
 	}
 }

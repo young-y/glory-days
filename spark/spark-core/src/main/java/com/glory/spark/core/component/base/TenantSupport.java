@@ -8,7 +8,7 @@
 
 package com.glory.spark.core.component.base;
 
-import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.context.AppContext;
 import com.glory.spark.core.context.SparkContext;
 
 import java.util.List;
@@ -27,7 +27,7 @@ public interface TenantSupport extends Selector{
     }
 
     default boolean match(SparkContext<?> context){
-        return  match(supportTenants(), ScopedContext.getTenantCode());
+        return  match(supportTenants(), AppContext.getTenantCode());
     }
 
 }

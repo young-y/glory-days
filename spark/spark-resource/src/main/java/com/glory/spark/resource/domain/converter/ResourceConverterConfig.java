@@ -9,7 +9,7 @@
 package com.glory.spark.resource.domain.converter;
 
 
-import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.context.AppContext;
 import com.glory.foundation.data.model.domain.converter.DomainConverter;
 import com.glory.foundation.data.model.domain.converter.DomainFactory;
 import com.glory.spark.domain.core.bo.SparkCodeBo;
@@ -72,7 +72,7 @@ public class ResourceConverterConfig {
 				Optional.ofNullable(bo.getSparkType())
 						.ifPresent(sparkType -> entity.setSparkType(DomainFactory.convert(sparkType,SparkTypeEntity.class)));
 				if (!StringUtils.hasLength(entity.getTenant())){
-					entity.setTenant(ScopedContext.getTenantCode());
+					entity.setTenant(AppContext.getTenantCode());
 				}
 				return entity;
 			}
@@ -106,7 +106,7 @@ public class ResourceConverterConfig {
 //				Optional.ofNullable(bo.getSparkCode())
 //						.ifPresent(sparkCode -> entity.setSparkCode(DomainFactory.convert(sparkCode,SparkCodeEntity.class)));
 				if (!StringUtils.hasLength(entity.getTenant())){
-					entity.setTenant(ScopedContext.getTenantCode());
+					entity.setTenant(AppContext.getTenantCode());
 				}
 				return entity;
 			}
@@ -136,7 +136,7 @@ public class ResourceConverterConfig {
 					entity.setType(bo.getType());
 				}
 				if (!StringUtils.hasLength(entity.getTenant())){
-					entity.setTenant(ScopedContext.getTenantCode());
+					entity.setTenant(AppContext.getTenantCode());
 				}
 				return entity;
 			}

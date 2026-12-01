@@ -8,14 +8,13 @@
 
 package com.glory.foundation.basic.formater;
 
+import com.fasterxml.jackson.databind.JavaType;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.Nonnull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
 import org.springframework.util.FileCopyUtils;
-import tools.jackson.databind.JavaType;
-import tools.jackson.databind.ObjectMapper;
-
 import java.io.IOException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;

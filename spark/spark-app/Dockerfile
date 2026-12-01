@@ -2,7 +2,7 @@
 # ==============================
 # Stage 1: 构建与分层提取
 # ==============================
-FROM eclipse-temurin:25-jdk AS builder
+FROM eclipse-temurin:21-jdk AS builder
 WORKDIR /builder
 
 # 先复制依赖描述，利用层缓存
@@ -39,7 +39,7 @@ RUN java -Djarmode=tools -jar application.jar extract --layers --destination ext
 # ==============================
 # Stage 2: 运行
 # ==============================
-FROM eclipse-temurin:25-jre AS runner
+FROM eclipse-temurin:21-jre AS runner
 WORKDIR /application
 
 # 时区与健康检查工具

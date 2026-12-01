@@ -10,7 +10,6 @@ package com.glory.spark.core.component.controller;
 
 
 import com.glory.foundation.basic.context.BaseContext;
-import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.basic.domain.CompletableFutureWithScopedAdapter;
 import com.glory.spark.core.component.base.SparkTypeSupport;
 import com.glory.spark.core.context.SparkContext;
@@ -33,8 +32,7 @@ public interface TypeController extends SparkTypeSupport , CompletableFutureWith
 
     @SuppressWarnings("preview")
     default <T>void asyncProcess(SparkContext<T> context){
-        BaseContext baseContext = ScopedContext.APP_BASE.get();
-        supplyAsyncWithRun(ScopedContext.APP_BASE,baseContext,()->process(context),getExecutor());
+        supplyAsyncWithRun(()->process(context),getExecutor());
 
     }
 

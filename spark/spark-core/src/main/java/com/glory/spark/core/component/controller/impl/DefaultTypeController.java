@@ -9,8 +9,6 @@
 package com.glory.spark.core.component.controller.impl;
 
 
-import com.glory.foundation.basic.context.BaseContext;
-import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.basic.domain.AbstractExecutorAdapter;
 import com.glory.foundation.basic.domain.ResultStatus;
 import com.glory.spark.core.component.controller.TypeController;
@@ -22,7 +20,6 @@ import com.glory.spark.core.delegate.integrator.IntegratorDelegate;
 import com.glory.spark.core.delegate.storage.StorageDelegate;
 import com.glory.spark.core.domain.SparkResult;
 import com.glory.spark.core.domain.SparkTaskSpec;
-import com.glory.spark.core.domain.type.TaskStatus;
 import com.glory.spark.core.exception.ExceptionManager;
 import com.glory.spark.core.snapshot.listener.SnapshotListener;
 import com.glory.spark.domain.core.bo.SparkCodeBo;
@@ -35,7 +32,6 @@ import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 /**
  * @author : YY
@@ -64,8 +60,7 @@ public class DefaultTypeController extends AbstractExecutorAdapter implements Ty
                 if (task.isSync()){//sync task
                     doProcess(task, result);
                 }else {//async task,ignored result
-                    BaseContext baseContext = ScopedContext.APP_BASE.get();
-                    supplyAsyncWithRun(ScopedContext.APP_BASE,baseContext,()->doProcess(task,result),getExecutor());
+                    supplyAsyncWithRun(()->doProcess(task,result),getExecutor());
                 }
             }
         }else {

@@ -19,7 +19,7 @@ import com.glory.spark.resource.domain.bo.ResourceRequest;
 import com.glory.spark.resource.domain.bo.ResourceResponse;
 import com.glory.spark.resource.helper.ResourceHelper;
 import com.glory.spark.resource.service.remote.ResourcesRemoteService;
-import org.jspecify.annotations.NonNull;
+import jakarta.annotation.Nonnull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
@@ -91,7 +91,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	 * @return
 	 */
 	@Override
-	public SparkCodeBo saveSparkCode(@NonNull SparkCodeBo sparkCodeBo) {
+	public SparkCodeBo saveSparkCode(@Nonnull SparkCodeBo sparkCodeBo) {
 		HttpRequestSpec<SparkCodeBo> requestSpec = HttpRequestSpec.Builder.POST()
 				.request(sparkCodeBo)
 				.httpUri(HttpURISpec.Builder.http()
@@ -104,7 +104,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public SparkCodeBo findSparkCode(@NonNull Long listId) {
+	public SparkCodeBo findSparkCode(@Nonnull Long listId) {
 		HttpRequestSpec<SparkCodeBo> requestSpec = HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment(environment)
@@ -117,7 +117,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public SparkCodeBo findSparkCode(@NonNull String code, @NonNull String type) {
+	public SparkCodeBo findSparkCode(@Nonnull String code, @Nonnull String type) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)
@@ -130,7 +130,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public List<SparkCodeBo> findSparkCodesByType(@NonNull Long typeId) {
+	public List<SparkCodeBo> findSparkCodesByType(@Nonnull Long typeId) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment(environment)
@@ -142,7 +142,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public List<SparkCodeBo> findSparkCodesByCode(@NonNull String code) {
+	public List<SparkCodeBo> findSparkCodesByCode(@Nonnull String code) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)
@@ -154,7 +154,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public ResourceResponse<SparkCodeBo> querySparkCodes(@NonNull ResourceRequest request) {
+	public ResourceResponse<SparkCodeBo> querySparkCodes(@Nonnull ResourceRequest request) {
 		return exchange(HttpRequestSpec.Builder.POST()
 				.request( request)
 				.httpUri(HttpURISpec.Builder.http()
@@ -166,7 +166,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public ResourceResponse<SparkCodeBo> deleteSparkCode(@NonNull Long listId, boolean physics) {
+	public ResourceResponse<SparkCodeBo> deleteSparkCode(@Nonnull Long listId, boolean physics) {
 		return exchange(HttpRequestSpec.Builder.POST()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)
@@ -183,7 +183,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	 * @return
 	 */
 	@Override
-	public SparkTypeBo saveSparkType(@NonNull SparkTypeBo sparkTypeBo) {
+	public SparkTypeBo saveSparkType(@Nonnull SparkTypeBo sparkTypeBo) {
 		return exchange(HttpRequestSpec.Builder.POST()
 				.request(sparkTypeBo)
 				.httpUri(HttpURISpec.Builder.http()
@@ -195,7 +195,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public SparkTypeBo findSparkType(@NonNull Long listId) {
+	public SparkTypeBo findSparkType(@Nonnull Long listId) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)
@@ -207,7 +207,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public SparkTypeBo findSparkType(@NonNull String type) {
+	public SparkTypeBo findSparkType(@Nonnull String type) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)
@@ -220,7 +220,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public ResourceResponse<SparkTypeBo> querySparkTypes(@NonNull ResourceRequest request) {
+	public ResourceResponse<SparkTypeBo> querySparkTypes(@Nonnull ResourceRequest request) {
 		return exchange(HttpRequestSpec.Builder.POST()
 				.request( request)
 				.httpUri(HttpURISpec.Builder.http()
@@ -232,7 +232,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public ResourceResponse<SparkTypeBo> deleteSparkType(@NonNull Long listId, boolean physics) {
+	public ResourceResponse<SparkTypeBo> deleteSparkType(@Nonnull Long listId, boolean physics) {
 		return exchange(HttpRequestSpec.Builder.POST()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment(environment)
@@ -249,7 +249,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	 * @return
 	 */
 	@Override
-	public TaskCodeBo saveTaskCode(@NonNull TaskCodeBo taskCodeBo) {
+	public TaskCodeBo saveTaskCode(@Nonnull TaskCodeBo taskCodeBo) {
 		return exchange(HttpRequestSpec.Builder.POST()
 				.request(taskCodeBo)
 				.httpUri(HttpURISpec.Builder.http()
@@ -261,7 +261,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public TaskCodeBo findTaskCode(@NonNull Long listId) {
+	public TaskCodeBo findTaskCode(@Nonnull Long listId) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)
@@ -274,7 +274,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 
 
 	@Override
-	public List<TaskCodeBo> findTaskCodeByCode(@NonNull Long codeId) {
+	public List<TaskCodeBo> findTaskCodeByCode(@Nonnull Long codeId) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)
@@ -286,7 +286,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public List<TaskCodeBo> findTaskCodeByType(@NonNull Long typeId) {
+	public List<TaskCodeBo> findTaskCodeByType(@Nonnull Long typeId) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)
@@ -298,7 +298,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public ResourceResponse<TaskCodeBo> queryTaskCodes(@NonNull ResourceRequest request) {
+	public ResourceResponse<TaskCodeBo> queryTaskCodes(@Nonnull ResourceRequest request) {
 		return exchange(HttpRequestSpec.Builder.POST()
 				.request( request)
 				.httpUri(HttpURISpec.Builder.http()
@@ -310,7 +310,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public ResourceResponse<TaskCodeBo> deleteTaskCode(@NonNull Long listId, boolean physics) {
+	public ResourceResponse<TaskCodeBo> deleteTaskCode(@Nonnull Long listId, boolean physics) {
 		return exchange(HttpRequestSpec.Builder.POST()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)
@@ -323,7 +323,7 @@ public class ResourcesRemoteServiceImpl extends AbstractRestClientService implem
 	}
 
 	@Override
-	public List<TaskCodeBo> findTaskCodeByCode(@NonNull String code) {
+	public List<TaskCodeBo> findTaskCodeByCode(@Nonnull String code) {
 		return exchange(HttpRequestSpec.Builder.GET()
 				.httpUri(HttpURISpec.Builder.http()
 						.environment( environment)

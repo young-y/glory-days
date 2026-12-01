@@ -8,7 +8,7 @@
 
 package com.glory.foundation.data.model;
 
-import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.context.AppContext;
 import com.glory.foundation.data.model.domain.audit.AuditAware;
 import com.glory.foundation.data.model.domain.converter.DomainConverter;
 import com.glory.foundation.data.model.resource.ResourceLoader;
@@ -38,7 +38,7 @@ public class DataModelConfiguration {
 	@ConditionalOnMissingBean
 	public AuditAware auditAware() {
 		return (a) -> {
-			Long userId = ScopedContext.getUserId();
+			Long userId = AppContext.getUserId();
 			Long primaryId = a.getPrimaryId();
 			if (null == primaryId &&(null == a.getCreateBy() || 0 == a.getCreateBy())) {
                 a.setCreateBy(Objects.requireNonNullElseGet(userId, () -> defaultUserId));

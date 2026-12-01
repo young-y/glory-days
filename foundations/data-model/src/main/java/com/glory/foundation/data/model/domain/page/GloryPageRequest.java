@@ -9,7 +9,7 @@
 package com.glory.foundation.data.model.domain.page;
 
 
-import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.context.AppContext;
 import org.springframework.util.StringUtils;
 
 /**
@@ -33,7 +33,7 @@ public class GloryPageRequest {
 	}
 
 	public String getTenant() {
-		return StringUtils.hasLength(tenant)?tenant: ScopedContext.getTenantCode();
+		return StringUtils.hasLength(tenant)?tenant: AppContext.getTenantCode();
 	}
 
 	public void setTenant(String tenant) {

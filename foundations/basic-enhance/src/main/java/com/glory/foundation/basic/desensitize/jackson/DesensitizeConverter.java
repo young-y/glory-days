@@ -8,9 +8,9 @@
 
 package com.glory.foundation.basic.desensitize.jackson;
 
+import com.fasterxml.jackson.databind.util.StdConverter;
 import com.glory.foundation.basic.crypto.domain.CryptoWrapper;
 import com.glory.foundation.basic.desensitize.DesensitizeHelper;
-import tools.jackson.databind.util.StdConverter;
 
 /**
  * @author : YY

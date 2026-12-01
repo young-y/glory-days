@@ -24,7 +24,6 @@ import com.glory.spark.core.exception.SparkException;
 import com.glory.spark.core.launcher.SparkLauncher;
 import com.glory.spark.core.snapshot.listener.SnapshotListener;
 import jakarta.annotation.Nonnull;
-import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -82,7 +81,7 @@ public class DefaultSparkLauncher extends AbstractExecutorAdapter implements Spa
         return result;
     }
 
-    private <E, T> void doProcess(@NonNull SparkContext<T> context, SparkCodeSpec codeSpec, SparkResult<E> result) {
+    private <E, T> void doProcess(@Nonnull SparkContext<T> context, SparkCodeSpec codeSpec, SparkResult<E> result) {
         SparkContext<T> codeContext = codeSpec.copy();
         snapshotListener.capture(codeContext);//log snapshot
         if (typeFilterDelegate.filter(codeContext)){//filter effective and enabled codeSpec

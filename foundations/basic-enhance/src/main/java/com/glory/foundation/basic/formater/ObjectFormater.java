@@ -8,12 +8,11 @@
 
 package com.glory.foundation.basic.formater;
 
+import com.fasterxml.jackson.databind.JavaType;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.json.JsonMapper;
 import jakarta.annotation.Nonnull;
 import org.springframework.util.StringUtils;
-import tools.jackson.databind.JavaType;
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.json.JsonMapper;
-
 import java.io.File;
 import java.net.URL;
 import java.util.List;
@@ -41,10 +40,15 @@ public interface ObjectFormater {
 		String json = null;
 		if (Objects.nonNull(obj)) {
 			ObjectMapper mapper = provide();
-			json = mapper.writeValueAsString(obj);
-			if (trimEmptyJson && ("{}".equals(json) || "[]".equals(json))) {
-				return null;
+			try{
+				json = mapper.writeValueAsString(obj);
+				if (trimEmptyJson && ("{}".equals(json) || "[]".equals(json))) {
+					return null;
+				}
+			}catch (Throwable t){
+				throw new RuntimeException(t);
 			}
+
 		}
 		return json;
 	}

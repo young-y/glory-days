@@ -8,11 +8,11 @@
 
 package com.glory.foundation.basic.desensitize.jackson;
 
+
+import com.fasterxml.jackson.databind.introspect.Annotated;
+import com.fasterxml.jackson.databind.introspect.JacksonAnnotationIntrospector;
 import com.glory.foundation.basic.crypto.domain.CryptoWrapper;
 import com.glory.foundation.basic.desensitize.DesensitizeHelper;
-import tools.jackson.databind.cfg.MapperConfig;
-import tools.jackson.databind.introspect.Annotated;
-import tools.jackson.databind.introspect.JacksonAnnotationIntrospector;
 
 
 /**
@@ -25,22 +25,22 @@ import tools.jackson.databind.introspect.JacksonAnnotationIntrospector;
 public class DesensitizeAnnotationIntrospector extends JacksonAnnotationIntrospector {
 
 	@Override
-	public Object findSerializer(MapperConfig<?> config, Annotated a) {
+	public Object findSerializer(Annotated a) {
 		if (DesensitizeHelper.match(a)){
 			return new DesensitizeSerializer();
 		}
-		return super.findSerializer(config, a);
+		return super.findSerializer(a);
 	}
 
 	@Override
-	public Object findSerializationConverter(MapperConfig<?> config,Annotated a) {
+	public Object findSerializationConverter(Annotated a) {
 		if (DesensitizeHelper.match(a)){
 			CryptoWrapper wrapper = DesensitizeHelper.createContext(a);
 			if (null != wrapper){
 				return new DesensitizeConverter(wrapper);
 			}
 		}
-		return super.findSerializationConverter(config,a);
+		return super.findSerializationConverter(a);
 	}
 
 }

@@ -9,7 +9,7 @@
 package com.glory.magic.core.domain.context;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.context.AppContext;
 import com.glory.foundation.delegate.domain.DelegateContext;
 import com.glory.magic.core.domain.node.CacheEventStorage;
 import com.glory.magic.core.domain.node.ResultKey;
@@ -95,7 +95,7 @@ public class MagicContext extends DelegateContext  {
     }
 
     public String getTenant() {
-        return null==tenant? ScopedContext.getTenantCode():tenant;
+        return null==tenant? AppContext.getTenantCode():tenant;
     }
 
     public void setTenant(String tenant) {

@@ -9,7 +9,7 @@
 package com.glory.spark.core.snapshot.listener;
 
 
-import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.context.AppContext;
 import com.glory.foundation.basic.formater.FormatHelper;
 import com.glory.spark.core.context.SparkContext;
 import com.glory.spark.core.domain.SparkCodeSpec;
@@ -62,7 +62,7 @@ public class DefaultSnapshotListener implements SnapshotListener {
                 Optional.ofNullable(context.getSerialId()).ifPresent(info::setSerialId);
                 info.setAppName(helper.appName());
                 info.setContextPath(helper.getContextPath());
-                info.setTenant(ScopedContext.getTenantCode());
+                info.setTenant(AppContext.getTenantCode());
                 info.setDynamicFields(context.getProperties());
                 info.setSource(source);
                 info.setSaveDetails(false);
@@ -119,8 +119,8 @@ public class DefaultSnapshotListener implements SnapshotListener {
         detail.setDynamicFields(taskDesc.getProperties());
         detail.setType(taskDesc.getType());
         detail.setStatus(TaskStatus.Init);
-		detail.setTraceId(ScopedContext.getTraceId());
-		detail.setTenant(ScopedContext.getTenantCode());
+		detail.setTraceId(AppContext.getTraceId());
+		detail.setTenant(AppContext.getTenantCode());
 		taskDesc.setDetail(detail);
         return detail;
     }

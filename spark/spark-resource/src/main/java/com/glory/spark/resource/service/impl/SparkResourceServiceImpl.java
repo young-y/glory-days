@@ -13,7 +13,7 @@ import com.glory.spark.domain.core.bo.SparkTypeBo;
 import com.glory.spark.domain.core.bo.TaskCodeBo;
 import com.glory.spark.domain.core.service.SparkResourceService;
 import com.glory.spark.resource.service.route.ResourcesRouteService;
-import org.jspecify.annotations.NonNull;
+import jakarta.annotation.Nonnull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -28,22 +28,22 @@ import java.util.List;
 public class SparkResourceServiceImpl implements SparkResourceService {
     private ResourcesRouteService routeService;
     @Override
-    public SparkCodeBo findBySparkCode(@NonNull String sparkCode, @NonNull String type) {
+    public SparkCodeBo findBySparkCode(@Nonnull String sparkCode, @Nonnull String type) {
         return routeService.findSparkCode(sparkCode, type);
     }
 
     @Override
-    public List<SparkCodeBo> findSparkCodes(@NonNull String sparkCode) {
+    public List<SparkCodeBo> findSparkCodes(@Nonnull String sparkCode) {
         return routeService.findSparkCodesByCode(sparkCode);
     }
 
     @Override
-    public SparkTypeBo findBySparkType(@NonNull String sparkType) {
+    public SparkTypeBo findBySparkType(@Nonnull String sparkType) {
         return routeService.findSparkType(sparkType);
     }
 
     @Override
-    public List<TaskCodeBo> findTaskCodes(@NonNull String taskCode) {
+    public List<TaskCodeBo> findTaskCodes(@Nonnull String taskCode) {
         return routeService.findTaskCodeByCode(taskCode);
     }
 

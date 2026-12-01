@@ -8,7 +8,7 @@
 
 package com.glory.foundation.client;
 
-import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.context.AppContext;
 import com.glory.foundation.client.mocker.ClientMocker;
 import com.glory.foundation.client.service.enricher.AuthentificationEnricher;
 import com.glory.foundation.client.service.enricher.AuthorizationSupplier;
@@ -26,7 +26,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.client.ClientHttpRequestInitializer;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
-import org.springframework.web.client.ApiVersionInserter;
 import org.springframework.web.client.RestClient;
 
 import java.time.Duration;
@@ -82,8 +81,8 @@ public class ClientConfiguration {
 	@ConditionalOnMissingBean
 	public ClientHttpRequestInterceptor clientHttpRequestInterceptor() {
 		return (request, body, execution) -> {
-			if (!request.getHeaders().containsHeader(HttpHeaders.AUTHORIZATION)){
-				Optional.ofNullable(ScopedContext.getAuthorization())
+			if (!request.getHeaders().containsKey(HttpHeaders.AUTHORIZATION)){
+				Optional.ofNullable(AppContext.getAuthorization())
 						.ifPresent(auth -> request.getHeaders().setBearerAuth(auth));
 			}
 			return execution.execute(request, body);
@@ -107,7 +106,7 @@ public class ClientConfiguration {
 		builder.defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE);
 		builder.requestInterceptor(clientHttpRequestInterceptor);
 		builder.requestInitializer(clientHttpRequestInitializer);
-		builder.apiVersionInserter(ApiVersionInserter.useHeader(apiVersionHeader));
+//		builder.apiVersionInserter(ApiVersionInserter.useHeader(apiVersionHeader));
 		return builder.build();
 	}
 }

@@ -9,7 +9,7 @@
 package com.glory.spark.resource.service.local.impl;
 
 
-import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.context.AppContext;
 import com.glory.foundation.basic.domain.BooleanEnum;
 import com.glory.foundation.data.model.domain.converter.DomainFactory;
 import com.glory.spark.domain.core.bo.SparkCodeBo;
@@ -30,7 +30,6 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;
-import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,7 +65,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 	@Override
 	@Transactional
 	@CachePut(cacheNames = "sparkCode", key = "#p0.listId",condition = "#p0.listId !=null")
-	public SparkCodeBo saveSparkCode(@NonNull SparkCodeBo sparkCodeBo) {
+	public SparkCodeBo saveSparkCode(@Nonnull SparkCodeBo sparkCodeBo) {
 		SparkCodeEntity entity = DomainFactory.convert(sparkCodeBo, SparkCodeEntity.class);
 		if (entity.getSparkType() != null){
 			SparkTypeEntity typeEntity = updateSparkType(entity.getSparkType());
@@ -88,7 +87,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 
 	@Override
 	@Cacheable(cacheNames = "sparkCode", key = "#p0",unless = "#result ==null")
-	public SparkCodeBo findSparkCode(@NonNull Long listId) {
+	public SparkCodeBo findSparkCode(@Nonnull Long listId) {
 		SparkCodeEntity entity = sparkCodeRepository.findById(listId).orElse( null);
 		if (entity == null) {
 			return null;
@@ -98,11 +97,11 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 
 	@Override
 	@Cacheable(cacheNames = "sparkCode", key = "#p0+'-'+#p1",unless = "#result ==null")
-	public SparkCodeBo findSparkCode(@NonNull String code, @Nonnull String type) {
+	public SparkCodeBo findSparkCode(@Nonnull String code, @Nonnull String type) {
 		ResourceRequest request = new ResourceRequest();
 		request.setSparkCode(code);
 		request.setType(type);
-		request.setTenant(ScopedContext.getTenantCode());
+		request.setTenant(AppContext.getTenantCode());
 		request.setFull(true);
 		ResourceResponse<SparkCodeBo> response = querySparkCodes(request);
 		return response.getElement();
@@ -110,7 +109,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 
 	@Override
 	@Cacheable(cacheNames = "sparkCode", key = "#p0",unless = "#result ==null || #result.size() ==0")
-	public List<SparkCodeBo> findSparkCodesByType(@NonNull Long typeId) {
+	public List<SparkCodeBo> findSparkCodesByType(@Nonnull Long typeId) {
 		List<SparkCodeEntity> entities = sparkCodeRepository.findByTypeId(typeId);
 		if (!CollectionUtils.isEmpty(entities)){
 			return entities.stream().map(entity -> {
@@ -121,8 +120,8 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 	}
 
 	@Override
-	public List<SparkCodeBo> findSparkCodesByCode(@NonNull String code) {
-		List<SparkCodeEntity> entities = sparkCodeRepository.findSparkCodes(code, ScopedContext.getTenantCode());
+	public List<SparkCodeBo> findSparkCodesByCode(@Nonnull String code) {
+		List<SparkCodeEntity> entities = sparkCodeRepository.findSparkCodes(code, AppContext.getTenantCode());
 		if (!CollectionUtils.isEmpty(entities)){
 			return entities.stream().map(entity -> {
                 return DomainFactory.convert(fullSparkCode(entity,true),SparkCodeBo.class);
@@ -132,7 +131,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 	}
 
 	@Override
-	public ResourceResponse<SparkCodeBo> querySparkCodes(@NonNull ResourceRequest request) {
+	public ResourceResponse<SparkCodeBo> querySparkCodes(@Nonnull ResourceRequest request) {
 		ResourceResponse<SparkCodeBo> response = new ResourceResponse<>();
 		Specification<SparkCodeEntity> spec = (root, query, cb)->{
 			List<Predicate> predicates = new LinkedList<>();
@@ -150,7 +149,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 				Optional.ofNullable(request.getStatus()).ifPresent(status -> {
 					subPredicates.add(cb.equal(sparkTypeRoot.get("status"), status));
 				});
-				subquery.select(sparkTypeRoot.get("listId")).where(subPredicates);
+				subquery.select(sparkTypeRoot.get("listId")).where(subPredicates.toArray(new Predicate[0]));
 				predicates.add(cb.in(root.get("typeId")).value(subquery));
 			});
 			Optional.ofNullable(request.getStatus()).ifPresent(status -> {
@@ -195,7 +194,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 	@Transactional
 	@Caching( evict = {@CacheEvict(value = "sparkCode",key = "#p0")
 			,@CacheEvict(value = "taskCode",allEntries = true)})
-	public ResourceResponse<SparkCodeBo> deleteSparkCode(@NonNull Long listId, boolean physics) {
+	public ResourceResponse<SparkCodeBo> deleteSparkCode(@Nonnull Long listId, boolean physics) {
 		if ( physics){
 			taskCodeRepository.deleteByCodeId(listId);
 			sparkCodeRepository.deleteById(listId);
@@ -218,7 +217,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 	@Override
 	@Transactional
 	@CachePut(cacheNames = "sparkType", key = "#p0.listId",condition = "#p0.listId !=null")
-	public SparkTypeBo saveSparkType(@NonNull SparkTypeBo sparkTypeBo) {
+	public SparkTypeBo saveSparkType(@Nonnull SparkTypeBo sparkTypeBo) {
 		SparkTypeEntity entity = DomainFactory.convert(sparkTypeBo, SparkTypeEntity.class);
 		SparkTypeEntity newEntity = sparkTypeRepository.saveAndFlush(entity);
 		//Avoid the problem of inconsistent reading and writing caused by caching.
@@ -229,7 +228,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 
 	@Override
 	@Cacheable(cacheNames = "sparkType", key = "#p0",unless = "#result ==null")
-	public SparkTypeBo findSparkType(@NonNull Long listId) {
+	public SparkTypeBo findSparkType(@Nonnull Long listId) {
 		SparkTypeEntity entity = sparkTypeRepository.findById(listId).orElse( null);
 //		Assert.notNull(entity, "SparkType["+listId+"] can't found..");
 		if (entity == null){
@@ -240,8 +239,8 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 
 	@Override
 	@Cacheable(cacheNames = "sparkType", key = "#p0",unless = "#result ==null")
-	public SparkTypeBo findSparkType(@NonNull String type) {
-		SparkTypeEntity entity = sparkTypeRepository.findByTypeAndTenant(type, ScopedContext.getTenantCode());
+	public SparkTypeBo findSparkType(@Nonnull String type) {
+		SparkTypeEntity entity = sparkTypeRepository.findByTypeAndTenant(type, AppContext.getTenantCode());
 //		Assert.notNull(entity, "SparkTypeEntity["+type+"-"+tenant+"] can't be null.");
 		if (entity != null){
 			return DomainFactory.convert(entity, SparkTypeBo.class);
@@ -250,7 +249,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 	}
 
 	@Override
-	public ResourceResponse<SparkTypeBo> querySparkTypes(@NonNull ResourceRequest request) {
+	public ResourceResponse<SparkTypeBo> querySparkTypes(@Nonnull ResourceRequest request) {
 		ResourceResponse<SparkTypeBo> response = new ResourceResponse<>();
 		Specification<SparkTypeEntity> spec = (root, query, cb)->{
 			List<Predicate> predicates = new LinkedList<>();
@@ -286,7 +285,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 	@Caching( evict = {@CacheEvict(value = "sparkType",key = "#p0")
 			,@CacheEvict(value = "sparkCode",allEntries = true)
 			,@CacheEvict(value = "taskCode",allEntries = true)})
-	public ResourceResponse<SparkTypeBo> deleteSparkType(@NonNull Long listId, boolean physics) {
+	public ResourceResponse<SparkTypeBo> deleteSparkType(@Nonnull Long listId, boolean physics) {
 		if ( physics){
 			taskCodeRepository.findByTypeId(listId).forEach(task -> {
 				taskCodeRepository.delete(task);
@@ -313,7 +312,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 	@Override
 	@Transactional
 	@CachePut(cacheNames = "taskCode", key = "#p0.listId",condition = "#p0.listId !=null")
-	public TaskCodeBo saveTaskCode(@NonNull TaskCodeBo taskCodeBo) {
+	public TaskCodeBo saveTaskCode(@Nonnull TaskCodeBo taskCodeBo) {
 		TaskCodeEntity entity = DomainFactory.convert(taskCodeBo, TaskCodeEntity.class);
 		TaskCodeEntity newEntity = taskCodeRepository.saveAndFlush(entity);
 		//Avoid the problem of inconsistent reading and writing caused by caching.
@@ -324,7 +323,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 
 	@Override
 	@Cacheable(cacheNames = "taskCode", key = "#p0",unless = "#result ==null")
-	public TaskCodeBo findTaskCode(@NonNull Long listId) {
+	public TaskCodeBo findTaskCode(@Nonnull Long listId) {
 		TaskCodeEntity entity = taskCodeRepository.findById(listId).orElse( null);
 //		Assert.notNull(entity, "TaskCode["+listId+"] not found");
 		if (entity == null){
@@ -335,7 +334,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 
 	@Override
 	@Cacheable(cacheNames = "taskCode", key = "#p0",unless = "#result ==null || #result.size() ==0")
-	public List<TaskCodeBo> findTaskCodeByCode(@NonNull Long codeId) {
+	public List<TaskCodeBo> findTaskCodeByCode(@Nonnull Long codeId) {
 		List<TaskCodeEntity> taskCodes = taskCodeRepository.findByCodeId(codeId);
 		if (!CollectionUtils.isEmpty(taskCodes)){
 			return taskCodes.stream()
@@ -346,7 +345,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 
 	@Override
 	@Cacheable(cacheNames = "taskCode", key = "#p0",unless = "#result ==null || #result.size() ==0")
-	public List<TaskCodeBo> findTaskCodeByType(@NonNull Long typeId) {
+	public List<TaskCodeBo> findTaskCodeByType(@Nonnull Long typeId) {
 		List<TaskCodeEntity> taskCodes = taskCodeRepository.findByTypeId(typeId);
 		if (!CollectionUtils.isEmpty(taskCodes)){
 			return taskCodes.stream()
@@ -356,8 +355,8 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 	}
 
 	@Override
-	public List<TaskCodeBo> findTaskCodeByCode(@NonNull String code) {
-		List<TaskCodeEntity> tasks = taskCodeRepository.findByCodeAndTenant(code, ScopedContext.getTenantCode());
+	public List<TaskCodeBo> findTaskCodeByCode(@Nonnull String code) {
+		List<TaskCodeEntity> tasks = taskCodeRepository.findByCodeAndTenant(code, AppContext.getTenantCode());
 		if (null != tasks ){
 			return tasks.stream()
 					.map(entity -> DomainFactory.convert(fullTaskCode(entity,true), TaskCodeBo.class)).toList();
@@ -366,7 +365,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 	}
 
 	@Override
-	public ResourceResponse<TaskCodeBo> queryTaskCodes(@NonNull ResourceRequest request) {
+	public ResourceResponse<TaskCodeBo> queryTaskCodes(@Nonnull ResourceRequest request) {
 		ResourceResponse<TaskCodeBo> response = new ResourceResponse<>();
 		Specification<TaskCodeEntity> spec = (root, query, cb)->{
 			List<Predicate> predicates = new LinkedList<>();
@@ -382,7 +381,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 						codePredicates.add(cb.equal(codeRoot.get("status"), status))
 				);
 				Optional.ofNullable(request.getTenant()).ifPresent(tenant ->codePredicates.add(cb.equal(codeRoot.get("tenant"), tenant)));
-				subquery.select(codeRoot.get("listId")).where(codePredicates);
+				subquery.select(codeRoot.get("listId")).where(codePredicates.toArray(Predicate[]::new));
 				predicates.add(cb.in(root.get("codeId")).value(subquery));
 				}
 			);
@@ -438,7 +437,7 @@ public class ResourcesLocalServiceImpl implements ResourcesLocalService {
 	@Override
 	@Transactional
 	@Caching(evict = {@CacheEvict(value = "taskCode",key = "#p0")})
-	public ResourceResponse<TaskCodeBo> deleteTaskCode(@NonNull Long listId, boolean physics) {
+	public ResourceResponse<TaskCodeBo> deleteTaskCode(@Nonnull Long listId, boolean physics) {
 		if ( physics){
 			taskCodeRepository.deleteById(listId);
 		}else {

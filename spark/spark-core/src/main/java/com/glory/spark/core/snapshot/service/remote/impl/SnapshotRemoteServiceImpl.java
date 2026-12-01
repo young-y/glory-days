@@ -18,7 +18,6 @@ import com.glory.spark.core.snapshot.domain.rest.SnapshotRequest;
 import com.glory.spark.core.snapshot.domain.rest.SnapshotResponse;
 import com.glory.spark.core.snapshot.service.remote.SnapshotRemoteService;
 import jakarta.annotation.Nonnull;
-import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
@@ -58,7 +57,7 @@ public class SnapshotRemoteServiceImpl extends AbstractRestClientService impleme
 	 * @return
 	 */
 	@Override
-	public SnapshotBo saveAndUpdate(@NonNull SnapshotBo bo) {
+	public SnapshotBo saveAndUpdate(@Nonnull SnapshotBo bo) {
 		return exchange(HttpRequestSpec.Builder.POST()
 				.request( bo)
 				.httpUri(HttpURISpec.Builder.http()

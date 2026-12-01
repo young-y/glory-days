@@ -9,11 +9,11 @@
 package com.glory.foundation.basic.crypto.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.JavaType;
 import com.glory.foundation.basic.crypto.CryptoType;
 import com.glory.foundation.basic.crypto.annotation.Secret;
 import com.glory.foundation.basic.desensitize.Desensitize;
 import org.springframework.util.StringUtils;
-import tools.jackson.databind.JavaType;
 
 /**
  * @author YY

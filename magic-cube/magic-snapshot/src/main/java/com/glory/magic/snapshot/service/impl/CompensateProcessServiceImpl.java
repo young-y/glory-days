@@ -15,7 +15,7 @@ import com.glory.magic.domain.service.MagicCompensateService;
 import com.glory.magic.snapshot.domain.entity.MagicSnapshotEntity;
 import com.glory.magic.snapshot.repository.MagicSnapshotRepository;
 import com.glory.magic.snapshot.service.CompensateProcessService;
-import org.jspecify.annotations.NonNull;
+import jakarta.annotation.Nonnull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
@@ -30,7 +30,7 @@ public class CompensateProcessServiceImpl implements CompensateProcessService {
     private MagicSnapshotRepository snapshotRepository;
     private MagicCompensateService compensateService;
     @Override
-    public MagicSnapshotBo process(@NonNull Long listId) {
+    public MagicSnapshotBo process(@Nonnull Long listId) {
         MagicSnapshotEntity entity = snapshotRepository.findById(listId).orElse(null);
         Assert.notNull(entity, "Snapshot[%s] is not exist".formatted(listId));
         Assert.isTrue(entity.getStatus() == MagicStatus.Success, "Compensate snapshot[%s] can't process again .".formatted(listId));

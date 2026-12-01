@@ -8,7 +8,6 @@
 
 package com.glory.foundation.basic.domain;
 
-import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.function.Supplier;
@@ -20,20 +19,26 @@ import java.util.function.Supplier;
  */
 public interface CompletableFutureWithScopedAdapter {
 
-
-    default <T, R,E extends Exception> CompletableFuture<T> supplyAsyncWithCall(ScopedValue<R> scopedKey, R scopedValue, ScopedValue.CallableOp<T,E> callable, Executor executor){
-        return CompletableFuture.supplyAsync(()->{
-            try {
-                return ScopedValue.where(scopedKey,scopedValue).call(callable);
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-
-        }, executor);
+    default <T> CompletableFuture<T> supplyAsyncWithCall(Supplier<T> callable, Executor executor){
+        return CompletableFuture.supplyAsync(callable,executor);
     }
 
-    @SuppressWarnings("preview")
-    default <R> void supplyAsyncWithRun(ScopedValue<R> scopedKey, R scopedValue, Runnable runnable, Executor executor){
-         CompletableFuture.runAsync(()-> ScopedValue.where(scopedKey,scopedValue).run(runnable), executor);
+//    default <T, R,E extends Exception> CompletableFuture<T> supplyAsyncWithCall(ScopedValue<R> scopedKey, R scopedValue, ScopedValue.CallableOp<T,E> callable, Executor executor){
+//        return CompletableFuture.supplyAsync(()->{
+//            try {
+//                return ScopedValue.where(scopedKey,scopedValue).call(callable);
+//            } catch (Exception e) {
+//                throw new RuntimeException(e);
+//            }
+//
+//        }, executor);
+//    }
+
+    default <R> void supplyAsyncWithRun(Runnable runnable, Executor executor){
+        CompletableFuture.runAsync(runnable, executor);
     }
+
+//    default <R> void supplyAsyncWithRun(ScopedValue<R> scopedKey, R scopedValue, Runnable runnable, Executor executor){
+//         CompletableFuture.runAsync(()-> ScopedValue.where(scopedKey,scopedValue).run(runnable), executor);
+//    }
 }

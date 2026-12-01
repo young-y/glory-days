@@ -8,6 +8,7 @@
 
 package com.glory.magic.core.helper;
 
+import com.fasterxml.jackson.databind.type.TypeFactory;
 import com.glory.foundation.basic.formater.DateFormater;
 import com.glory.foundation.basic.formater.ObjectFormater;
 import com.glory.magic.domain.node.MagicNode;
@@ -18,8 +19,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 import org.springframework.util.StringUtils;
-import tools.jackson.databind.type.TypeFactory;
-
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;

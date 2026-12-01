@@ -2,7 +2,7 @@
 # Stage 1: Builder (构建阶段)
 # ============================================================
 # 使用 JDK 21 (Spring Boot 4.x 推荐 LTS 版本)
-FROM eclipse-temurin:25-jdk AS builder
+FROM eclipse-temurin:21-jdk AS builder
 
 WORKDIR /workspace
 
@@ -54,7 +54,7 @@ RUN java -Djarmode=tools -jar application.jar extract --layers --destination ext
 # ============================================================
 # Stage 2: Runner (运行阶段)
 # ============================================================
-FROM eclipse-temurin:25-jre AS runner
+FROM eclipse-temurin:21-jre AS runner
 
 LABEL maintainer="magic cube"
 LABEL description="Magic cube App"

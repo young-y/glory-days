@@ -9,7 +9,6 @@
 package com.glory.spark.core.component.assembler;
 
 import com.glory.foundation.basic.context.AppContext;
-import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.spark.core.context.SparkContext;
 import com.glory.spark.domain.content.bo.SparkContentBo;
 
@@ -28,7 +27,7 @@ public abstract class ContentTaskAssembler<T> implements TaskAssembler<T, SparkC
         contentBo.setSerialId(context.getSerialId());
         contentBo.setSource(context.getSource().getValue());
         contentBo.setSparkCode(context.getSparkCode());
-        contentBo.setTenant(ScopedContext.getTenantCode());
+        contentBo.setTenant(AppContext.getTenantCode());
         contentBo.setStatus(0);
         contentBo.setTaskCode(context.getTaskCode());
         contentBo.setType(context.getType());

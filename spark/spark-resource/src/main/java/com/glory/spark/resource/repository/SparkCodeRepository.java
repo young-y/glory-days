@@ -11,7 +11,6 @@ package com.glory.spark.resource.repository;
 
 import com.glory.spark.resource.domain.entity.SparkCodeEntity;
 import jakarta.annotation.Nonnull;
-import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
@@ -35,9 +34,9 @@ public interface SparkCodeRepository extends JpaRepository<SparkCodeEntity,Long>
     @Query("select c from SparkCodeEntity c where c.code =:code and c.tenant =:tenant and c.typeId in (select t.listId from SparkTypeEntity t where t.type =:type) ")
     SparkCodeEntity findSparkCode(@Param("code") String code , @Param("type") String type ,@Param("tenant") String tenant);
     List<SparkCodeEntity> findByCodeAndTenant(@Nonnull String code , String tenant);
-    void deleteByTypeId(@NonNull Long typeId);
+    void deleteByTypeId(@Nonnull Long typeId);
 
     @Query("select c from SparkCodeEntity c where c.code =:code and c.tenant =:tenant")
-    List<SparkCodeEntity> findSparkCodes(@NonNull @Param("code") String code  , @Param("tenant") String tenant);
-    List<SparkCodeEntity> findByTypeId(@NonNull Long typeId);
+    List<SparkCodeEntity> findSparkCodes(@Nonnull @Param("code") String code  , @Param("tenant") String tenant);
+    List<SparkCodeEntity> findByTypeId(@Nonnull Long typeId);
 }

@@ -18,13 +18,12 @@ import java.io.IOException;
  * @date 2026/9/28
  * @description: TODO
  */
-@SuppressWarnings("preview")
 public class AppContextFilter implements Filter {
     private AppContextInitializer initializer;
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         BaseContext context = initializer.initialize(request);
-        ScopedValue.where(ScopedContext.APP_BASE, context).run(()->{
+//        ScopedValue.where(ScopedContext.APP_BASE, context).run(()->{
             try {
                 chain.doFilter(request, response);
             }catch (Exception e){
@@ -32,7 +31,7 @@ public class AppContextFilter implements Filter {
             }finally {
                 AppContext.clear();
             }
-        });
+//        });
     }
 
     @Autowired

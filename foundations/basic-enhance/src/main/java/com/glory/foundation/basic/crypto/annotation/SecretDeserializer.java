@@ -9,13 +9,17 @@
 package com.glory.foundation.basic.crypto.annotation;
 
 
+import com.fasterxml.jackson.core.JacksonException;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.BeanProperty;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.deser.ContextualDeserializer;
 import com.glory.foundation.basic.crypto.CryptoHelper;
 import com.glory.foundation.basic.crypto.domain.CryptoWrapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import tools.jackson.core.JacksonException;
-import tools.jackson.core.JsonParser;
-import tools.jackson.databind.*;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -27,7 +31,7 @@ import java.util.Objects;
  *
  */
 
-public class SecretDeserializer extends ValueDeserializer<String>  {
+public class SecretDeserializer extends JsonDeserializer<String> implements ContextualDeserializer {
 	/**
 	 * @param p    Parser used for reading JSON content
 	 * @param ctxt Context that can be used to access information about
@@ -37,7 +41,7 @@ public class SecretDeserializer extends ValueDeserializer<String>  {
 	 * @throws JacksonException
 	 */
 	@Override
-	public String deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
+	public String deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JacksonException {
 		return "";
 	}
 
@@ -49,11 +53,12 @@ public class SecretDeserializer extends ValueDeserializer<String>  {
 	 *                 Should be available; but there may be cases where caller cannot provide it and
 	 *                 null is passed instead (in which case impls usually pass 'this' deserializer as is)
 	 * @return
+	 * @throws JsonMappingException
 	 */
 	@Override
-	public ValueDeserializer<?> createContextual(DeserializationContext ctxt, BeanProperty property) {
+	public JsonDeserializer<?> createContextual(DeserializationContext ctxt, BeanProperty property) throws JsonMappingException {
 		if(Objects.nonNull(property)){
-			Secret secret = property.getAnnotation(Secret.class);
+			Secret secret = property.getContextAnnotation(Secret.class);
 			if (null != secret){
 				return new SecretAnnotationDeserializer(new SecretReference(secret, property.getType()));
 			}
@@ -61,7 +66,7 @@ public class SecretDeserializer extends ValueDeserializer<String>  {
 		return ctxt.findContextualValueDeserializer(property.getType(), property);
 	}
 
-	public static class SecretAnnotationDeserializer extends ValueDeserializer<Object>{
+	public static class SecretAnnotationDeserializer extends JsonDeserializer<Object>{
 		private Logger logger = LoggerFactory.getLogger(getClass());
 		private final SecretReference reference;
 
@@ -78,8 +83,8 @@ public class SecretDeserializer extends ValueDeserializer<String>  {
 		 * @throws JacksonException
 		 */
 		@Override
-		public Object deserialize(JsonParser p, DeserializationContext ctxt) throws  JacksonException {
-			ValueDeserializer<Object> deserializer = ctxt.findContextualValueDeserializer(reference.getJavaType(), null);
+		public Object deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JacksonException {
+			JsonDeserializer<Object> deserializer = ctxt.findContextualValueDeserializer(reference.getJavaType(), null);
 			Object object = deserializer.deserialize(p, ctxt);
 			if (Objects.nonNull(object)){
 				Secret secret = reference.getSecret();

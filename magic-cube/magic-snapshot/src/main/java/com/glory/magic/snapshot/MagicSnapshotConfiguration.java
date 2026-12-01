@@ -10,9 +10,9 @@ package com.glory.magic.snapshot;
 
 import com.glory.magic.domain.snapshot.MagicSnapshotBo;
 import com.glory.magic.domain.service.MagicCompensateService;
-import org.jspecify.annotations.NonNull;
+import jakarta.annotation.Nonnull;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.persistence.autoconfigure.EntityScan;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -34,7 +34,7 @@ public class MagicSnapshotConfiguration {
     public MagicCompensateService magicCompensateService(){
         return new MagicCompensateService() {
             @Override
-            public void process(@NonNull MagicSnapshotBo snapshot) {
+            public void process(@Nonnull MagicSnapshotBo snapshot) {
 
             }
         };

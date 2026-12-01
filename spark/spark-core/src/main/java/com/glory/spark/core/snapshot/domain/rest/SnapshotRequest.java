@@ -10,7 +10,7 @@ package com.glory.spark.core.snapshot.domain.rest;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.context.AppContext;
 import com.glory.foundation.data.model.domain.page.GloryPageRequest;
 import com.glory.spark.core.domain.type.RetryStrategy;
 import com.glory.spark.core.domain.type.SourceFrom;
@@ -115,7 +115,7 @@ public class SnapshotRequest extends GloryPageRequest {
 	}
 
 	public String getTenant() {
-		return StringUtils.hasLength(tenant)?tenant: ScopedContext.getTenantCode();
+		return StringUtils.hasLength(tenant)?tenant: AppContext.getTenantCode();
 	}
 
 	public void setTenant(String tenant) {

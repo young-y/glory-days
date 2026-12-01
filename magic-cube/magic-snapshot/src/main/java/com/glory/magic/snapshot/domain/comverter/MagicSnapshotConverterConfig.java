@@ -8,7 +8,7 @@
 
 package com.glory.magic.snapshot.domain.comverter;
 
-import com.glory.foundation.basic.context.ScopedContext;
+import com.glory.foundation.basic.context.AppContext;
 import com.glory.foundation.data.model.domain.converter.DomainConverter;
 import com.glory.magic.domain.snapshot.MagicSnapshotBo;
 import com.glory.magic.snapshot.domain.entity.MagicSnapshotEntity;
@@ -44,7 +44,7 @@ public class MagicSnapshotConverterConfig {
                 MagicSnapshotEntity entity = new MagicSnapshotEntity();
                 BeanUtils.copyProperties(bo,entity,bo.getIgnorePropertiesInSync().toArray(String[]::new));
                 if (entity.getTenant() ==null){
-                    entity.setTenant(ScopedContext.getTenantCode());
+                    entity.setTenant(AppContext.getTenantCode());
                 }
                 return entity;
             }
