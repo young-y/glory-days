@@ -19,6 +19,5 @@
         <module>foundations</module>
         <module>spark</module>
         <module>magic-cube</module>
-        <module>glory-app</module>
     </modules>
 </project>

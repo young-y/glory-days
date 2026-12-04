@@ -6,7 +6,7 @@
  * Vestibulum commodo. Ut rhoncus gravida arcu.
  */
 
-package com.glory.func.app.domain;
+package com.glory.foun.app.domain;
 
 import com.glory.foundation.basic.type.WithType;
 

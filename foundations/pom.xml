@@ -22,7 +22,7 @@
         <module>rest-client</module>
         <module>condition-delegate</module>
         <module>data-model</module>
-        <module>fundation-app</module>
+        <module>foundation-app</module>
     </modules>
     <dependencyManagement>
         <dependencies>

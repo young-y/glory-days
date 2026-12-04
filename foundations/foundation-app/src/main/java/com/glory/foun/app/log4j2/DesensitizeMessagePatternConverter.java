@@ -6,7 +6,7 @@
  * Vestibulum commodo. Ut rhoncus gravida arcu.
  */
 
-package com.glory.func.app.log4j2;
+package com.glory.foun.app.log4j2;
 import com.glory.foundation.basic.desensitize.DesensitizeHelper;
 import org.apache.logging.log4j.core.LogEvent;
 import org.apache.logging.log4j.core.config.Configuration;
