@@ -8,10 +8,8 @@
 
 package com.glory.foundation.basic.domain;
 
-import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
-import java.util.function.Supplier;
 
 /**
  * @author YY

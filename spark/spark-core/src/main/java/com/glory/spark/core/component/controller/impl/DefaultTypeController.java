@@ -55,7 +55,7 @@ public class DefaultTypeController extends AbstractExecutorAdapter implements Ty
 	private SparkTaskGenerator taskGenerator;
     private SparkResourceService resourceService;
     @Override
-    @SuppressWarnings({"preview", "rawtypes", "unchecked"})
+    @SuppressWarnings({"rawtypes", "unchecked"})
     public <T, E> SparkResult<E> process(SparkContext<T> context) {
         List<SparkTaskSpec> list = loadSparkTasks(context);//load task information by sparkCode and type
         SparkResult result = context.getResult();
