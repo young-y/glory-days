@@ -6,7 +6,7 @@
  * Vestibulum commodo. Ut rhoncus gravida arcu.
  */
 
-package com.glory.app;
+package com.glory.func.app;
 
 
 import org.springframework.boot.SpringApplication;
@@ -20,8 +20,8 @@ import org.springframework.cache.annotation.EnableCaching;
  */
 @SpringBootApplication
 @EnableCaching
-public class GloryApplication {
+public class FundationApplication {
     public static void main(String[] args) {
-        SpringApplication.run(GloryApplication.class, args);
+        SpringApplication.run(FundationApplication.class, args);
     }
 }

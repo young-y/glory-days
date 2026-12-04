@@ -1,22 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2026. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+  ~ Morbi non lorem porttitor neque feugiat blandit. Ut vitae ipsum eget quam lacinia accumsan.
+  ~ Etiam sed turpis ac ipsum condimentum fringilla. Maecenas magna.
+  ~ Proin dapibus sapien vel ante. Aliquam erat volutpat. Pellentesque sagittis ligula eget metus.
+  ~ Vestibulum commodo. Ut rhoncus gravida arcu.
+  -->
+
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.glory</groupId>
-        <artifactId>glory-days</artifactId>
+        <groupId>com.glory.foundation</groupId>
+        <artifactId>foundation</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>glory-app</artifactId>
+    <artifactId>fundation-app</artifactId>
 
     <properties>
-        <maven.compiler.source>25</maven.compiler.source>
-        <maven.compiler.target>25</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <spring.boot.version>4.1.2</spring.boot.version>
-        <persistence.version>3.2.0</persistence.version>
         <foundation.version>1.0-SNAPSHOT</foundation.version>
         <mysql.version>9.1.0</mysql.version>
         <liquibase.core.version>4.29.0</liquibase.core.version>

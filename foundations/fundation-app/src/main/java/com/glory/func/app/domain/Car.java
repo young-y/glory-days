@@ -6,7 +6,7 @@
  * Vestibulum commodo. Ut rhoncus gravida arcu.
  */
 
-package com.glory.app.domain;
+package com.glory.func.app.domain;
 
 /**
  * @author YY

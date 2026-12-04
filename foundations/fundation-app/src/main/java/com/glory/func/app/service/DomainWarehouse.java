@@ -6,7 +6,7 @@
  * Vestibulum commodo. Ut rhoncus gravida arcu.
  */
 
-package com.glory.app.service;
+package com.glory.func.app.service;
 
 import java.util.List;
 import java.util.Optional;

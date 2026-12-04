@@ -6,9 +6,9 @@
  * Vestibulum commodo. Ut rhoncus gravida arcu.
  */
 
-package com.glory.app.rest;
+package com.glory.func.app.rest;
 
-import com.glory.app.domain.*;
+import com.glory.func.app.domain.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.*;

@@ -6,14 +6,14 @@
  * Vestibulum commodo. Ut rhoncus gravida arcu.
  */
 
-package com.glory.app.rest;
+package com.glory.func.app.rest;
 
-import com.glory.app.domain.RSACryptoResult;
 import com.glory.foundation.basic.crypto.CryptoType;
 import com.glory.foundation.basic.crypto.annotation.Secret;
 import com.glory.foundation.basic.crypto.domain.CryptoResult;
 import com.glory.foundation.basic.crypto.rsa.RSAKeyGenerator;
 import com.glory.foundation.basic.crypto.rsa.RSAKeyProvider;
+import com.glory.func.app.domain.RSACryptoResult;
 import jakarta.annotation.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

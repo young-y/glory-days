@@ -1,4 +1,3 @@
-package com.glory.app.log4j2;
 /*
  * Copyright (c) 2026. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
  * Morbi non lorem porttitor neque feugiat blandit. Ut vitae ipsum eget quam lacinia accumsan.
@@ -6,6 +5,8 @@ package com.glory.app.log4j2;
  * Proin dapibus sapien vel ante. Aliquam erat volutpat. Pellentesque sagittis ligula eget metus.
  * Vestibulum commodo. Ut rhoncus gravida arcu.
  */
+
+package com.glory.func.app.log4j2;
 import com.glory.foundation.basic.desensitize.DesensitizeHelper;
 import org.apache.logging.log4j.core.LogEvent;
 import org.apache.logging.log4j.core.config.Configuration;
