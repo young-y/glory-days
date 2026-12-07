@@ -10,7 +10,7 @@ glory days定位上从不是一个单一的解决方案，而是许多问题的�
 
 版本
 
-glory days主要依托springboot技术栈，有相关经验的开发人员可快速上手。因springboot版本原因，这里仅支持基于v3.5和v4.1版本，git branch分别是springbootv3.5和springbootv4，可根据需要选择。
+glory days主要依托springboot技术栈，有相关经验的开发人员可快速上手。因springboot版本原因，这里仅支持基于v3.5和v4.2版本，git branch分别是springbootv3.5和springbootv4，可根据需要选择。
 
 模块简介
 
