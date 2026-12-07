@@ -40,11 +40,13 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
-
 /**
  * @author : YY
  * @date : 2025/11/27
@@ -54,8 +56,6 @@ import java.util.concurrent.ThreadFactory;
 @Configuration
 @ComponentScan
 public class BasicConfiguration {
-
-	public static final String DESENSITIZE_ACTIVITY = "DESENSITIZE_ACTIVITY";
 
 	@Value("${spring.jackson.date-format:yyyy-MM-dd HH:mm:ss}")
 	private String dateFormat;
@@ -84,7 +84,7 @@ public class BasicConfiguration {
 	@Bean
 	@ConditionalOnMissingBean
 	public DesensitizePredicate desensitizePredicate(){
-		return ()-> AppContext.get(DESENSITIZE_ACTIVITY, true);
+		return ()-> ScopedContext.getBoolean(ScopedContext.DESENSITIZE_ACTIVITY, true);
 	}
 
 	@Bean
@@ -111,7 +111,12 @@ public class BasicConfiguration {
 				traceId = UUID.randomUUID().toString();
 			}
 			String authorization = ((RequestFacade) request).getHeader("x-glory-authorization");
-			return new BaseContext(traceId, authorization, user, tenant);
+			String activity =((RequestFacade) request).getHeader("x-glory-desensitize-activeity");
+			Map<String, Object> properties = new HashMap<>();
+			properties.put(ScopedContext.TRACE_ID, traceId);
+			properties.put(ScopedContext.AUTHORIZATION, authorization);
+			properties.put(ScopedContext.DESENSITIZE_ACTIVITY, Optional.ofNullable(activity).map(Boolean::parseBoolean).orElse(true));
+			return new BaseContext(user,properties);
 		};
 	}
 
@@ -162,8 +167,8 @@ public class BasicConfiguration {
 		return simpleModule;
 	}
 
-	@Bean
-	@ConditionalOnMissingBean(name = "virtualExecutor")
+	@Bean("gloryExecutor")
+	@ConditionalOnMissingBean(name = "gloryExecutor")
 	public Executor virtualExecutor(){
 		ThreadFactory factory = Thread.ofVirtual().name(virtualThreadNamePrefix, virtualThreadStart).factory();
 		return Executors.newThreadPerTaskExecutor(factory);

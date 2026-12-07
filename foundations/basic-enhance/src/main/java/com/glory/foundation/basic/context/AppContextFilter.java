@@ -23,14 +23,11 @@ public class AppContextFilter implements Filter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         BaseContext context = initializer.initialize(request);
-        AppContext.setContext( context);
         ScopedValue.where(ScopedContext.APP_BASE, context).run(()->{
             try {
                 chain.doFilter(request, response);
             }catch (Exception e){
                 throw new RuntimeException(e);
-            }finally {
-                AppContext.clear();
             }
         });
     }

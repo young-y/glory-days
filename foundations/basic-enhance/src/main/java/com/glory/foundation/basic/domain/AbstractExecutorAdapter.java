@@ -20,7 +20,7 @@ import java.util.concurrent.Executor;
 public class AbstractExecutorAdapter {
     protected Executor executor;
 
-    @Resource(name="virtualExecutor")
+    @Resource(name="gloryExecutor")
     public void setExecutor(Executor executor) {
         this.executor = executor;
     }

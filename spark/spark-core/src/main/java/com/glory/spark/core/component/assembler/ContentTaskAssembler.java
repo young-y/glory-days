@@ -8,7 +8,6 @@
 
 package com.glory.spark.core.component.assembler;
 
-import com.glory.foundation.basic.context.AppContext;
 import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.spark.core.context.SparkContext;
 import com.glory.spark.domain.content.bo.SparkContentBo;

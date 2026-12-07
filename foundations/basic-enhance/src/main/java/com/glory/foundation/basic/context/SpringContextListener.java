@@ -25,8 +25,7 @@ public class SpringContextListener implements ApplicationContextAware, Environme
     }
 
 	/**
-	 * @param environment
-	 */
+     */
 	@Override
 	public void setEnvironment(@NonNull Environment environment) {
 		SpringContext.setEnvironment(environment);

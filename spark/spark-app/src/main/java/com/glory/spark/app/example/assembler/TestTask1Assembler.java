@@ -8,10 +8,8 @@
 
 package com.glory.spark.app.example.assembler;
 
-import com.glory.foundation.basic.context.AppContext;
 import com.glory.spark.core.component.assembler.ContentTaskAssembler;
 import com.glory.spark.domain.content.bo.SparkContentBo;
-import com.glory.spark.core.component.assembler.TaskAssembler;
 import com.glory.spark.core.context.SparkContext;
 import com.glory.spark.core.domain.SparkResult;
 import org.springframework.stereotype.Component;

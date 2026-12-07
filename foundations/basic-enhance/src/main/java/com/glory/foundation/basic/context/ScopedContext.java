@@ -10,24 +10,27 @@ package com.glory.foundation.basic.context;
 
 import org.springframework.util.Assert;
 
-import java.lang.ScopedValue;
+import java.util.Objects;
 
 /**
  * @author YY
  * @date 2026/11/19
  * @description: TODO
  */
-public final class ScopedContext {
+public final class ScopedContext{
+    public static final String TRACE_ID = "traceId";
+    public static final String AUTHORIZATION = "authorization";
+    public static final String DESENSITIZE_ACTIVITY = "desensitizeActivity";
 
     public static final ScopedValue<BaseContext> APP_BASE = ScopedValue.newInstance();
 
     public static String getTenantCode(){
         Assert.isTrue(APP_BASE.isBound(), "APP_BASE is not bound.");
-        return APP_BASE.get().tenant().getCode();
+        return APP_BASE.get().user().getTenant().getCode();
     }
     public static String getAuthorization(){
         Assert.isTrue(APP_BASE.isBound(), "APP_BASE is not bound.");
-        return APP_BASE.get().authorization();
+        return getString(AUTHORIZATION);
     }
     public static Long getUserId(){
         Assert.isTrue(APP_BASE.isBound(), "APP_BASE is not bound.");
@@ -35,8 +38,39 @@ public final class ScopedContext {
     }
     public static String getTraceId(){
         Assert.isTrue(APP_BASE.isBound(), "APP_BASE is not bound.");
-        return APP_BASE.get().traceId();
+        return getString(TRACE_ID);
     }
+
+    public static String getString(String  name){
+        Object value = get(name);
+        return Objects.isNull(value)?null:value.toString();
+    }
+
+    public static Boolean getBoolean(String  name, Boolean dv){
+        Object value = get(name);
+        return Objects.isNull(value)?dv:Boolean.valueOf(value.toString());
+    }
+
+    public static Integer getInteger(String  name, Integer dv){
+        Object value = get(name);
+        return Objects.isNull(value)?dv:Integer.valueOf(value.toString());
+    }
+
+    public static Long getLong(String  name, Long dv){
+        Object value = get(name);
+        return Objects.isNull(value)?dv:Long.valueOf(value.toString());
+    }
+
+    public static Double getDouble(String  name, Double dv){
+        Object value = get(name);
+        return Objects.isNull(value)?dv:Double.valueOf(value.toString());
+    }
+
+    public static Object get(String  name){
+        Assert.isTrue(APP_BASE.isBound(), "APP_BASE is not bound.");
+        return APP_BASE.get().properties().get(name);
+    }
+
 
 }
 

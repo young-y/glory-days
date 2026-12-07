@@ -10,11 +10,6 @@ package com.glory.foundation.client;
 
 import com.glory.foundation.basic.context.ScopedContext;
 import com.glory.foundation.client.mocker.ClientMocker;
-import com.glory.foundation.client.service.enricher.AuthentificationEnricher;
-import com.glory.foundation.client.service.enricher.AuthorizationSupplier;
-import com.glory.foundation.client.service.enricher.HttpRequestEnricher;
-import com.glory.foundation.client.service.wrapper.AuthentificationWrapper;
-import com.glory.foundation.client.service.wrapper.HttpRequestWrapper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -60,23 +55,6 @@ public class ClientConfiguration {
 		};
 	}
 
-	@Bean
-	@Deprecated(since = "SpringBoot 4.2.0")
-	public HttpRequestEnricher httpRequestEnricher() {
-		return new AuthentificationEnricher();
-	}
-
-	@Bean
-	@ConditionalOnMissingBean
-	@Deprecated(since = "SpringBoot 4.2.0")
-	public AuthorizationSupplier authorizationSupplier() {
-		return new AuthorizationSupplier() {
-			@Override
-			public <T, S> AuthentificationWrapper apply(HttpRequestWrapper<T, S> wrapper) {
-				return wrapper.getAuthentification();
-			}
-		};
-	}
 
 	@Bean
 	@ConditionalOnMissingBean

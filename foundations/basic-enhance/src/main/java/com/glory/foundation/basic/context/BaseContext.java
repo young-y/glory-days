@@ -8,6 +8,8 @@
 
 package com.glory.foundation.basic.context;
 
-public record BaseContext(String traceId, String authorization, BaseUser user, BaseTenant tenant){
+import java.util.Map;
+
+public record BaseContext(BaseUser user, Map<String,Object> properties){
 
 }
